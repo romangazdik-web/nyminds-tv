@@ -27,13 +27,14 @@ jobs:
           from pathlib import Path
           import re, json, subprocess
           p=json.loads(Path('package.json').read_text())
-          assert p['version']=='6.0.0',p['version']
+          assert p['version']=='6.1.0',p['version']
           assert p['packageType']=='app'
           assert p['appPath']=='cinematic/index.html'
           assert p['name']=='nyminds-tv'
           assert 'cinematic/' in p['files']
+          assert 'ColorF2Yellow' not in p['keys']
           h=Path('cinematic/index.html').read_text()
-          assert '<title>Nymind OS 6.0 · CINEMATIC</title>' in h
+          assert '<title>Nymind OS 6.1 · CINEMATIC</title>' in h
           assert '<style id="cinematic-inline-core">' in h
           assert '<script id="cinematic-inline-controller">' in h
           assert 'data:image/jpeg;base64,' in h
@@ -42,6 +43,14 @@ jobs:
           assert 'function launchInstalled(mod,target)' in h
           assert 'function refreshRecommendations(force)' in h
           assert 'function openMovie(m)' in h
+          assert '<aside id="side"' not in h
+          assert 'id="navigation" aria-label="Navigace Nymind OS"' in h
+          assert len(re.findall(r'data-slide="[0-3]"',h))==4
+          assert 'heroData=movieData.slice(0)' in h
+          assert "if(selected.zone==='pager')" in h
+          assert 'ColorF2Yellow' not in h
+          assert 'openThemes' not in h
+          assert 'remote-dot yellow' not in h
           assert "nymind_id=" in h and "nymind_type=" in h
           assert "images.metahub.space/background/large/tt15239678/img" in h
           scripts=re.findall(r'<script(?:\s[^>]*)?>(.*?)</script\s*>',h,re.S|re.I)
@@ -52,7 +61,7 @@ jobs:
               subprocess.run(['node','--check',str(file)],check=True)
           legacy=Path('app/index.html').read_text()
           assert 'cinematic/index.html' in legacy
-          print('Validated Nymind OS 6.0, TV inline assets, catalog rotation and IMDb title handoff.')
+          print('Validated Nymind OS 6.1, TV inline assets, catalog rotation and IMDb title handoff.')
           PY
       - name: Render CINEMATIC 1920x1080 regression screenshot
         shell: bash
@@ -60,12 +69,12 @@ jobs:
           set -euo pipefail
           CHROME="$(command -v google-chrome || command -v chromium || true)"
           test -n "$CHROME"
-          "$CHROME" --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --hide-scrollbars --window-size=1920,1080 --virtual-time-budget=3000 --screenshot="$PWD/nymind-os-6.0.png" "file://$PWD/cinematic/index.html" >/tmp/nymind6-chrome.log 2>&1 || { tail -n 60 /tmp/nymind6-chrome.log; exit 1; }
-          test -s nymind-os-6.0.png
+          "$CHROME" --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --hide-scrollbars --window-size=1920,1080 --virtual-time-budget=3000 --screenshot="$PWD/nymind-os-6.1.png" "file://$PWD/cinematic/index.html" >/tmp/nymind6-chrome.log 2>&1 || { tail -n 60 /tmp/nymind6-chrome.log; exit 1; }
+          test -s nymind-os-6.1.png
       - uses: actions/upload-artifact@v4
         with:
-          name: nymind-os-6-full-hd
-          path: nymind-os-6.0.png
+          name: nymind-os-6-1-full-hd
+          path: nymind-os-6.1.png
           if-no-files-found: error
       - name: Publish tag and GitHub release
         env:
@@ -83,7 +92,7 @@ jobs:
             git push origin "refs/tags/${TAG}"
           fi
           if ! gh release view "${TAG}" >/dev/null 2>&1; then
-            gh release create "${TAG}" --target "${GITHUB_SHA}" --title "Nymind OS ${TAG} • CINEMATIC" --notes "Main launcher switched to CINEMATIC TV: HD Dune fanart, four rotating Cinemeta recommendations, direct IMDb title handoff to Nymind Cinema 2.5.26, and TV-safe inlined CSS/JS. Original v5.0 tag remains available for rollback."
+            gh release create "${TAG}" --target "${GITHUB_SHA}" --title "Nymind OS ${TAG} • CINEMATIC" --notes "Nymind OS 6.1: left sidebar replaced with compact top navigation, 4 remote-friendly film pager controls, dynamically selected Full-HD fanart from first of four recommendations, yellow theme shortcut fully disabled on home. Normal app launches, weather atmosphere, RED Home, GREEN switcher, BLUE modules and title handoff are preserved. Rollback: v6.0.0."
           fi
       - name: Purge stable launcher CDN and legacy redirect
         shell: bash
@@ -98,4 +107,4 @@ jobs:
               echo
             done
           done
-          echo "Nymind OS 6.0 stable launcher CDN purge finished."
+          echo "Nymind OS 6.1 stable launcher CDN purge finished."
