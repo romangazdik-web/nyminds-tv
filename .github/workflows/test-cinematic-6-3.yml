@@ -71,8 +71,21 @@ jobs:
           test -n "$CHROME"
           "$CHROME" --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --allow-file-access-from-files --hide-scrollbars --window-size=1920,1080 --virtual-time-budget=7500 --screenshot="$PWD/cinematic-6.3-stage.png" "file://$PWD/cinematic/index.html" >/tmp/nymind63-chrome.log 2>&1 || { tail -n 40 /tmp/nymind63-chrome.log; exit 1; }
           test -s cinematic-6.3-stage.png
+      - name: Render live CDN-served HTML with same-origin sports feed
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE="https://cdn.jsdelivr.net/gh/romangazdik-web/nyminds-tv@cinematic-6-3-stage"
+          curl -L -fsS --max-time 15 "https://purge.jsdelivr.net/gh/romangazdik-web/nyminds-tv@cinematic-6-3-stage/cinematic/index.html" >/dev/null || true
+          curl -L -fsS --max-time 15 "${BASE}/data/sports.json?test=${GITHUB_SHA}" -o /tmp/current-sports.json
+          python3 -c "import json; d=json.load(open('/tmp/current-sports.json')); print('CDN Sports:',d['local_day'],len(d['football']),len(d['nhl']))"
+          CHROME="$(command -v google-chrome || command -v chromium || true)"
+          "$CHROME" --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --hide-scrollbars --window-size=1920,1080 --virtual-time-budget=9000 --screenshot="$PWD/cinematic-6.3-cdn.png" "${BASE}/cinematic/index.html?test=${GITHUB_SHA}" >/tmp/nymind63-cdn.log 2>&1 || { tail -n 40 /tmp/nymind63-cdn.log; exit 1; }
+          test -s cinematic-6.3-cdn.png
       - uses: actions/upload-artifact@v4
         with:
           name: cinematic-6-3-stage-full-hd
-          path: cinematic-6.3-stage.png
+          path: |
+            cinematic-6.3-stage.png
+            cinematic-6.3-cdn.png
           if-no-files-found: error
