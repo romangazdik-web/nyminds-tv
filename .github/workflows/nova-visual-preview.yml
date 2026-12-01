@@ -1,0 +1,74 @@
+name: Nymind NOVA – visual preview (isolated branch)
+on:
+  push:
+    branches: [nova-visual-preview]
+    paths:
+      - package.json
+      - nova/**
+      - .github/workflows/nova-visual-preview.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate separate preview manifest, basic launch & Tizen ES5 syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,re,subprocess
+          p=json.loads(Path('package.json').read_text())
+          assert p['name']=='nymind-nova-preview'
+          assert p['version']=='0.1.0'
+          assert p['appPath']=='nova/index.html'
+          assert p['packageType']=='app'
+          assert p['files']==['nova/']
+          h=Path('nova/index.html').read_text()
+          for value in [
+            '<title>Nymind OS NOVA · Visual Preview 01</title>',
+            'Project Hail Mary','t-live','background:linear-gradient(160deg,#17191e',
+            'scale(.965)','scale(1.105)','setFocus',
+            'function fit()','function launch(repo)','ws://127.0.0.1:8081',
+            'function focusTile(i)','tt12042730','data-repo="tvpin"',
+            'data-repo="StremioK"','data-repo="TizenTube-MojeTV"']:
+            assert value in h,value
+          assert '<link rel="stylesheet"' not in h
+          assert '<script src=' not in h
+          scripts=re.findall(r'<script(?:\s[^>]*)?>(.*?)</script\s*>',h,re.S|re.I)
+          assert len(scripts)==1
+          p=Path('/tmp/nova.js');p.write_text(scripts[0])
+          subprocess.run(['node','--check',str(p)],check=True)
+          print('NOVA standalone visual preview, Tizen remote and ES5 JS validated.')
+          PY
+      - name: Render independent 1920 × 1080 screenshots
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8111 --bind 127.0.0.1 >/tmp/nova-http.log 2>&1 &
+          PID=$!
+          trap "kill $PID 2>/dev/null || true" EXIT
+          sleep 1
+          CHROME="$(command -v google-chrome || command -v chromium || true)"
+          test -n "$CHROME"
+          "$CHROME" --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --hide-scrollbars --window-size=1920,1080 --virtual-time-budget=6500 --screenshot="$PWD/nova-preview-home.png" "http://127.0.0.1:8111/nova/index.html" >/tmp/nova-home-chrome.log 2>&1 || { tail -n 40 /tmp/nova-home-chrome.log; exit 1; }
+          "$CHROME" --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --hide-scrollbars --window-size=1920,1080 --virtual-time-budget=6500 --screenshot="$PWD/nova-preview-live-focused.png" "http://127.0.0.1:8111/nova/index.html?focus=live" >/tmp/nova-live-chrome.log 2>&1 || { tail -n 40 /tmp/nova-live-chrome.log; exit 1; }
+          test -s nova-preview-home.png
+          test -s nova-preview-live-focused.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nymind-nova-preview-01-screenshots
+          path: |
+            nova-preview-home.png
+            nova-preview-live-focused.png
+          if-no-files-found: error
+      - name: Purge ONLY test branch CDN (never main)
+        shell: bash
+        run: |
+          for PATH in package.json nova/index.html; do
+            curl -fsSL --max-time 20 "https://purge.jsdelivr.net/gh/romangazdik-web/nyminds-tv@nova-visual-preview/${PATH}" || echo "Preview purge rate limited: ${PATH}"
+            echo
+          done
