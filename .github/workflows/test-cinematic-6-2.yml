@@ -1,0 +1,63 @@
+name: Validate CINEMATIC 6.2 TV staging
+on:
+  push:
+    branches: [cinematic-6-2-stage]
+    paths:
+      - cinematic/index.html
+      - .github/workflows/test-cinematic-6-2.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate self-contained ES5 and UI navigation
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, subprocess
+          h=Path('cinematic/index.html').read_text()
+          assert '<title>Nymind OS 6.2 · CINEMATIC</title>' in h
+          assert '<style id="cinematic-inline-core">' in h
+          assert 'data:image/jpeg;base64,' in h
+          assert '<script src=' not in h
+          assert '<link rel="stylesheet"' not in h
+          assert 'class="profile"' not in h
+          assert '<div class="remote-hint"' not in h
+          assert 'data-nav="recent"' in h and 'data-nav="discover"' in h
+          assert 'data-nav="game"' not in h and 'data-nav="grid"' not in h
+          assert len(re.findall(r'data-slide="[0-3]"',h))==4
+          assert 'function openRecent()' in h
+          assert "if(selected.zone==='refresh')" in h
+          assert 'id="recs-refresh"' in h and 'function freshSelection()' in h
+          assert 'data-generation' in h and 'data-imdb' in h
+          assert "poster:m.poster||''" in h
+          assert 'current=temperature_2m,weather_code,is_day' in h
+          assert '#scene-weather{display:none!important' in h
+          assert 'PlayStation_5_logo_and_wordmark.svg.png' in h
+          assert 'function launchInstalled(mod,target)' in h
+          assert 'ColorF2Yellow' not in h
+          scripts=re.findall(r'<script(?:\s[^>]*)?>(.*?)</script\s*>',h,re.S|re.I)
+          assert len(scripts)==1
+          path=Path('/tmp/cinematic62.js')
+          path.write_text(scripts[0])
+          subprocess.run(['node','--check',str(path)],check=True)
+          print('Validated CINEMATIC 6.2 controller, poster matching, icon references, weather and remote navigation')
+          PY
+      - name: Render Full HD screenshot on Chromium
+        shell: bash
+        run: |
+          set -euo pipefail
+          CHROME="$(command -v google-chrome || command -v chromium || true)"
+          test -n "$CHROME"
+          "$CHROME" --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --hide-scrollbars --window-size=1920,1080 --virtual-time-budget=6500 --screenshot="$PWD/nymind-cinematic-6.2-stage.png" "file://$PWD/cinematic/index.html" >/tmp/nymind62-stage.log 2>&1 || { tail -n 40 /tmp/nymind62-stage.log; exit 1; }
+          test -s nymind-cinematic-6.2-stage.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cinematic-6-2-preview
+          path: nymind-cinematic-6.2-stage.png
+          if-no-files-found: error
