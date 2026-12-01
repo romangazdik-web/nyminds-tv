@@ -844,6 +844,132 @@ function openQuick(){modal('Přepínání','Kam dál?','Spusť aplikaci rovnou z
  option('Nový výběr filmů','Obnovit doporučené tituly',function(){closeModal();refreshRecommendations(true);showToast('Načítám nový výběr…');}),
  option('Domů','Zavřít nabídku a vrátit se na plochu',function(){closeModal();setFocus('apps',0);})
  ]);}
+
+/* Live data dock — no illustrative or invented song/game titles. */
+function trimLabel(s,n){s=String(s||'');return s.length>n?s.slice(0,n-1)+'…':s;}
+var sportFootball=[],sportNhl=[],sportLoadAt=0,sportSeq=0,sportError=false,radioMetaAt=0;
+function radioDockStatus(){
+ var active=radioPlaying===0&&!audio.paused;
+ modClass($('smart-panel'),'playing',active);
+ text('now-radio-label',active?'SIGNÁL RÁDIO · PŘEHRÁVÁ SE':'SIGNÁL RÁDIO · ONLINE');
+}
+function fetchRadioMetadata(){
+ var now=new Date().getTime();if(radioMetaAt&&now-radioMetaAt<36000)return;radioMetaAt=now;
+ var x=new XMLHttpRequest(),done=false;
+ function fail(){if(done)return;done=true;text('now-track','Signál Rádio');text('now-artist','Skladba nedostupná · OK přehrát');}
+ try{
+  x.open('GET','https://onair.play.cz/json/signal.json',true);x.timeout=7000;
+  x.onreadystatechange=function(){if(x.readyState!==4||done)return;if(x.status!==200)return fail();try{
+   var d=JSON.parse(x.responseText);if(d&&d.data)d=d.data;
+   if(Object.prototype.toString.call(d)==='[object Array]')d=d[0]||{};
+   if(!d||!d.artist||!d.song)return fail();
+   done=true;text('now-track',trimLabel(d.song,39));text('now-artist',trimLabel(d.artist,48));
+  }catch(ignore){fail();}};
+  x.onerror=fail;x.ontimeout=fail;x.send(null);
+ }catch(ignore){fail();}
+}
+function sportDateKey(d){return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());}
+function sportTime(d){return pad(d.getHours())+':'+pad(d.getMinutes());}
+function sportsJson(url,callback){
+ var x=new XMLHttpRequest(),done=false;
+ function finish(o){if(done)return;done=true;callback(o);}
+ try{
+  x.open('GET',url,true);x.timeout=8500;
+  x.onreadystatechange=function(){if(x.readyState!==4)return;if(x.status!==200)return finish(null);try{finish(JSON.parse(x.responseText));}catch(ignore){finish(null);}};
+  x.onerror=function(){finish(null);};x.ontimeout=function(){finish(null);};x.send(null);
+ }catch(ignore){finish(null);}
+}
+function parseSports(obj,league,kind,weight){
+ var rows=[],events=obj&&obj.events||[];
+ for(var i=0;i<events.length;i++){
+  var ev=events[i],c=ev.competitions&&ev.competitions[0],parts=c&&c.competitors||[],home=null,away=null;
+  if(parts.length<2)continue;
+  var dt=new Date(ev.date),now=new Date(),base=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
+  if(!isFinite(dt.getTime())||dt.getTime()<base||dt.getTime()>=base+(kind==='nhl'?34:24)*3600000)continue;
+  for(var j=0;j<parts.length;j++){if(parts[j].homeAway==='home')home=parts[j];if(parts[j].homeAway==='away')away=parts[j];}
+  home=home||parts[0];away=away||parts[1];
+  var status=ev.status&&ev.status.type||{},state=status.state||'pre';
+  var homeName=home.team&&(home.team.shortDisplayName||home.team.displayName||home.team.name)||'Domácí';
+  var awayName=away.team&&(away.team.shortDisplayName||away.team.displayName||away.team.name)||'Hosté';
+  var tomorrow=dt.getDate()!==now.getDate()||dt.getMonth()!==now.getMonth();
+  var score=(state==='in'||state==='post')?String(home.score||'0')+':'+String(away.score||'0'):'';
+  rows.push({id:String(ev.id||league+i),league:league,weight:weight,kind:kind,date:dt.getTime(),
+   label:trimLabel(awayName+' – '+homeName,56),clock:state==='in'?'ŽIVĚ':state==='post'?'KONEC':(tomorrow?'zítra ':'')+sportTime(dt),
+   score:score,live:state==='in',state:state});
+ }
+ return rows;
+}
+function sportSort(a,b){
+ if(a.live!==b.live)return a.live?-1:1;
+ if(a.state==='pre'&&b.state!=='pre')return -1;
+ if(b.state==='pre'&&a.state!=='pre')return 1;
+ return a.weight-b.weight||a.date-b.date;
+}
+function uniqueSports(rows){
+ var seen={},out=[];rows.sort(sportSort);
+ for(var i=0;i<rows.length;i++){if(!seen[rows[i].id]){seen[rows[i].id]=1;out.push(rows[i]);}}
+ return out;
+}
+function sportRowsToDom(id,rows,emptyText){
+ var parent=$(id);if(!parent)return;parent.innerHTML='';
+ if(!rows.length){var empty=document.createElement('span');empty.className='sport-empty';empty.textContent=emptyText;parent.appendChild(empty);return;}
+ for(var i=0;i<Math.min(2,rows.length);i++){
+  var row=rows[i],el=document.createElement('span');el.className='sport-row';
+  var right=document.createElement('span');right.className='score';right.textContent=row.score?row.score+(row.live?' ●':''):row.clock;
+  var name=document.createElement('span');name.className='teams';name.textContent=row.label;
+  el.appendChild(right);el.appendChild(name);parent.appendChild(el);
+ }
+}
+function drawSports(){
+ sportFootball=uniqueSports(sportFootball);sportNhl=uniqueSports(sportNhl);
+ sportRowsToDom('football-lines',sportFootball,sportError?'Rozpis se nepodařilo načíst':'Dnes bez hlavních zápasů');
+ sportRowsToDom('nhl-lines',sportNhl,sportError?'Rozpis se nepodařilo načíst':'Dnes bez NHL');
+ text('sport-status',sportError?'Některé zdroje nejsou dostupné':'Rozpis ESPN · časy pro ČR');
+}
+function loadSports(force){
+ var now=new Date().getTime();if(!force&&sportLoadAt&&now-sportLoadAt<13*60000)return;
+ sportLoadAt=now;
+ var req=++sportSeq,today=new Date(),previous=new Date(today.getTime()-86400000),
+   leagues=[['uefa.champions',0,'Liga mistrů'],['eng.1',1,'Premier League'],['esp.1',2,'La Liga'],['ger.1',3,'Bundesliga'],['ita.1',4,'Serie A'],['cze.1',5,'Česká liga']],
+   football=[],nhl=[],waiting=leagues.length+2,errors=0;
+ function done(){
+  if(--waiting!==0||req!==sportSeq)return;
+  sportFootball=football;sportNhl=nhl;sportError=errors>0;drawSports();
+ }
+ for(var i=0;i<leagues.length;i++){
+  (function(l){sportsJson('https://site.api.espn.com/apis/site/v2/sports/soccer/'+l[0]+'/scoreboard?dates='+sportDateKey(today),function(data){
+    if(req!==sportSeq)return;
+    if(data)football=football.concat(parseSports(data,l[2],'football',l[1]));else errors++;
+    done();
+  });}(leagues[i]));
+ }
+ var days=[sportDateKey(today),sportDateKey(previous)];
+ for(var n=0;n<days.length;n++){
+  (function(date){sportsJson('https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates='+date,function(data){
+    if(req!==sportSeq)return;
+    if(data)nhl=nhl.concat(parseSports(data,'NHL','nhl',0));else errors++;
+    done();
+  });}(days[n]));
+ }
+ text('sport-status','Aktualizuji sportovní program…');
+}
+function openSports(){
+ var items=[],all=[],seen={};
+ for(var i=0;i<sportFootball.length;i++)all.push(sportFootball[i]);
+ for(var j=0;j<sportNhl.length;j++)all.push(sportNhl[j]);
+ all.sort(sportSort);
+ for(var k=0;k<all.length&&items.length<9;k++){
+  var game=all[k];if(seen[game.id])continue;seen[game.id]=1;
+  (function(g){items.push(option((g.kind==='nhl'?'NHL · ':'⚽ ')+trimLabel(g.label,52),
+   g.league+' · '+(g.score||g.clock),function(){status(g.score?'Skóre: '+g.score:'Začátek: '+g.clock);}));}(game));
+ }
+ if(!items.length)items.push(option('Zápasy nejsou dostupné','Dnes bez utkání, nebo zdroj neodpovídá.',function(){loadSports(true);status('Aktualizuji…');}));
+ items.push(option('Obnovit sportovní program','Načíst ověřený rozpis',function(){loadSports(true);status('Obnovuji…');}));
+ items.push(option('Zpět','Domů',closeModal));
+ modal('Sport','Dnes ve sportu','Hlavní fotbalové soutěže a NHL. Časy podle televize.',items);
+}
+function toggleSignalRadio(){if(radioPlaying===0)return toggleRadio();playRadio(0);}
+
 function openRadio(){modal('Rádia','Co si pustíme?','Přehrávač rádií uvnitř Nymind CINEMATIC.',[
  option('Signál Rádio','Přehrát živý stream',function(){playRadio(0);}),
  option('Rock Radio','Přehrát živý stream',function(){playRadio(1);}),
