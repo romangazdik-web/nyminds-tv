@@ -32,7 +32,7 @@ jobs:
             '#seasonal-corner.seasonal-active',
             '.application-section{left:126px!important',
             '.recommendations{left:126px!important',
-            '#topbar{left:145px!important',
+            '#topbar{left:177px!important',
             'function fetchRadioMetadata()','function loadSports(force)',
             'function launchInstalled(mod,target)','function refreshRecommendations(force)']:
             assert value in h,value
