@@ -361,6 +361,9 @@ html,body{background:#050a14!important}
 .pick.featured{border-color:rgba(97,219,207,.59)!important;box-shadow:0 0 0 2px rgba(43,161,151,.14)!important}
 .pick.selected,.pick:focus{border-color:#9be6de!important;box-shadow:0 0 0 3px rgba(42,172,159,.29)!important}
 
+
+/* Always retain a restrained neutral cinematic background even if external art is unavailable. */
+#scene{background:radial-gradient(ellipse at 68% 23%,rgba(27,82,91,.38),transparent 59%),radial-gradient(ellipse at 29% 56%,rgba(65,49,82,.19),transparent 67%),linear-gradient(112deg,#06101d,#10202a 53%,#06101b)!important}
 </style>
 </head>
 <body>
@@ -606,8 +609,12 @@ function showHero(i){
  // Only fall back to catalog art if the high-resolution image is unavailable.
  setHeroPoster(d,imgTicket);
  var hd=imageCandidate(d.imdb,'large');
- var secondary=(typeof d.background==='string'&&/^https:\/\//.test(d.background)&&d.background!==hd)?d.background:'';
- artwork('hero-img',hd,'hero',imgTicket,secondary);
+ var hasCatalogBackground=typeof d.background==='string'&&/^https:\/\//.test(d.background);
+ var primary=hasCatalogBackground?d.background:hd;
+ var secondary=hasCatalogBackground&&d.background!==hd?hd:'';
+ // Start the wallpaper request immediately; no blank panel while the preloader is pending.
+ img.style.backgroundImage='url("'+primary+'")';img.style.opacity='.94';
+ artwork('hero-img',primary,'hero',imgTicket,secondary);
 }
 function posterUrl(imdb){return 'https://images.metahub.space/poster/medium/'+imdb+'/img';}
 function loadThumbnails(){
