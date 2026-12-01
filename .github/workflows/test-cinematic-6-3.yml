@@ -1,0 +1,73 @@
+name: CINEMATIC 6.3 staging safety and Full HD check
+on:
+  push:
+    branches: [cinematic-6-3-stage]
+    paths:
+      - cinematic/index.html
+      - .github/workflows/test-cinematic-6-3.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate embedded ES5 and tested design contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, subprocess
+          h=Path('cinematic/index.html').read_text()
+          for value in [
+              'Nymind OS 6.3 · CINEMATIC','id="smart-panel"','id="now-radio"',
+              'id="football-lines"','id="nhl-lines"','id="sport-overview"',
+              'id="seasonal-corner"','function loadSports(force)',
+              'function fetchRadioMetadata()','function openSports()',
+              'function radioDockStatus()','function toggleSignalRadio()',
+              'function loadThumbnails()','data-generation','data-imdb',
+              'data-nav="sport"','data-nav="live"','skin-holiday.festive',
+              '#scene-shade:after{display:none!important',
+              'function launchInstalled(mod,target)','function refreshRecommendations(force)']:
+              assert value in h,value
+          assert '<script src=' not in h
+          assert '<link rel="stylesheet"' not in h
+          assert 'data:image/jpeg;base64,' in h
+          assert 'ColorF2Yellow' not in h
+          assert len(re.findall(r'data-nav="',h))==5
+          scripts=re.findall(r'<script(?:\s[^>]*)?>(.*?)</script\s*>',h,re.S|re.I)
+          assert len(scripts)==1
+          p=Path('/tmp/cinematic63.js');p.write_text(scripts[0])
+          subprocess.run(['node','--check',str(p)],check=True)
+          print('Passed inline ES5, stable module and TV controls.')
+          PY
+      - name: Probe factual feeds without requiring internet for app startup
+        shell: bash
+        run: |
+          set +e
+          for URL in \
+            "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261201" \
+            "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=20261201" \
+            "https://onair.play.cz/json/signal.json" \
+            "https://onair.play.cz/json/signal-radio.json" \
+            "https://onair.play.cz/json/signalradio.json"; do
+            echo "URL: $URL"
+            curl --max-time 11 --compressed -sS -L -o /tmp/feed.json -w "HTTP %{http_code} SIZE %{size_download} TYPE %{content_type}\n" "$URL"
+            head -c 310 /tmp/feed.json | tr '\n' ' ';echo
+          done
+          exit 0
+      - name: Render Full HD in Chromium
+        shell: bash
+        run: |
+          set -euo pipefail
+          CHROME="$(command -v google-chrome || command -v chromium || true)"
+          test -n "$CHROME"
+          "$CHROME" --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --hide-scrollbars --window-size=1920,1080 --virtual-time-budget=7500 --screenshot="$PWD/cinematic-6.3-stage.png" "file://$PWD/cinematic/index.html" >/tmp/nymind63-chrome.log 2>&1 || { tail -n 40 /tmp/nymind63-chrome.log; exit 1; }
+          test -s cinematic-6.3-stage.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cinematic-6-3-stage-full-hd
+          path: cinematic-6.3-stage.png
+          if-no-files-found: error
