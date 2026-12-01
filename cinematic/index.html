@@ -783,7 +783,7 @@ function handleRemote(e){
  var red=code===403||key==='ColorF0Red',green=code===404||key==='ColorF1Green',blue=code===406||key==='ColorF3Blue';
  var back=code===10009||code===27||key==='BrowserBack';
  var relevant=red||green||blue||back||code===37||code===38||code===39||code===40||code===13;
- if(modalVisible&&modalKind==='Hledat'&&$('search-input')&&document.activeElement===$('search-input')){if(code===13){try{e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();}catch(ignore){}if(e.type==='keydown')searchCatalogQuery();}return;}
+ if(modalVisible&&modalKind==='Hledat'&&$('search-input')&&document.activeElement===$('search-input')){if(back){try{e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();}catch(ignore){}if(e.type==='keydown'){try{$('search-input').blur();}catch(ignore){}closeModal();}return;}if(code===13){try{e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();}catch(ignore){}if(e.type==='keydown')searchCatalogQuery();}return;}
  if(!relevant)return; // Yellow is deliberately unassigned on the main launcher.
  try{e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();}catch(ignore){}
  if(e.type!=='keydown'||e.repeat)return;
