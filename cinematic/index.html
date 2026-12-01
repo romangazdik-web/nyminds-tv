@@ -364,6 +364,58 @@ html,body{background:#050a14!important}
 
 /* Always retain a restrained neutral cinematic background even if external art is unavailable. */
 #scene{background:radial-gradient(ellipse at 68% 23%,rgba(27,82,91,.38),transparent 59%),radial-gradient(ellipse at 29% 56%,rgba(65,49,82,.19),transparent 67%),linear-gradient(112deg,#06101d,#10202a 53%,#06101b)!important}
+
+/* NYMIND 6.4 — television overscan-safe composition and seasonal calendar details.
+   All coordinates refer to the 1920×1080 internal TV surface; no CSS grid or backdrop-filter. */
+#main{left:0!important;width:1920px!important;right:auto!important}
+#topbar{left:145px!important;right:110px!important;top:3px!important;height:118px!important}
+#topbar .brand{top:49px!important;left:0!important;line-height:45px!important;z-index:30}
+#navigation{left:245px!important;top:44px!important;width:725px!important;height:51px!important}
+#navigation .nav-button{height:41px!important;line-height:38px!important;margin:0 3px!important;padding:0 12px!important}
+#navigation .nav-button:focus{border-color:rgba(124,220,207,.5)!important;outline:0!important;box-shadow:none!important}
+#navigation .nav-button.active{border-color:rgba(125,215,203,.27)!important}
+.top-info{top:28px!important;right:0!important}
+.top-time{font-size:61px!important}
+.hero{top:145px!important;height:355px!important}
+.hero-content{left:138px!important;top:19px!important;width:900px!important;max-height:354px!important}
+.hero h1{max-width:895px!important}
+.hero-summary{width:790px!important}
+.hero-actions{top:311px!important}
+.hero-pager{right:139px!important;bottom:-61px!important}
+#smart-panel{right:118px!important;top:190px!important;width:475px!important;height:329px!important}
+#seasonal-corner{position:absolute!important;left:52px!important;top:15px!important;width:91px!important;height:105px!important;z-index:45!important;opacity:0!important;display:none!important;pointer-events:none!important;overflow:visible!important}
+#seasonal-corner.seasonal-active{display:block!important;opacity:.92!important}
+#seasonal-corner.seasonal-hidden{display:none!important;opacity:0!important}
+#seasonal-art{position:absolute;top:0;left:3px;width:89px;height:80px;opacity:.98}
+#seasonal-art svg{display:block;width:100%!important;height:100%!important;overflow:visible;filter:drop-shadow(0 3px 4px rgba(0,0,0,.26))}
+#seasonal-caption{position:absolute;left:0;top:82px;width:103px;text-align:center;white-space:nowrap;line-height:15px;font-size:10px;font-weight:700;letter-spacing:1.1px;color:#eddfce;text-shadow:0 2px 6px rgba(0,0,0,.65)}
+#seasonal-corner:before{content:"";position:absolute;left:5px;top:4px;width:90px;height:84px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(168,115,90,.18),transparent 72%);pointer-events:none}
+#seasonal-corner.seasonal-easter:before,#seasonal-corner.seasonal-spring:before{background:radial-gradient(ellipse,rgba(105,193,171,.17),transparent 72%)}
+#seasonal-corner.seasonal-halloween:before,#seasonal-corner.seasonal-autumn:before{background:radial-gradient(ellipse,rgba(215,130,62,.2),transparent 72%)}
+#seasonal-corner.seasonal-newyear:before,#seasonal-corner.seasonal-kings:before{background:radial-gradient(ellipse,rgba(228,193,129,.22),transparent 72%)}
+#seasonal-corner.seasonal-active #seasonal-art{-webkit-animation:nymindSeasonalSway 9s ease-in-out infinite;animation:nymindSeasonalSway 9s ease-in-out infinite}
+@-webkit-keyframes nymindSeasonalSway{0%,100%{-webkit-transform:translateY(0)}50%{-webkit-transform:translateY(2px)}}
+@keyframes nymindSeasonalSway{0%,100%{transform:translateY(0)}50%{transform:translateY(2px)}}
+/* Keep the six applications entirely inside visible physical TV bounds. */
+.application-section{left:126px!important;right:112px!important;top:562px!important;height:171px!important;overflow:visible!important}
+.app-row{white-space:nowrap!important}
+.app-tile{width:259px!important;height:155px!important;margin-right:15px!important;border-radius:21px!important}
+.app-tile strong{font-size:20px!important}
+.app-tile .app-caption{font-size:12px!important}
+.app-tile .app-icon-bg{margin:11px auto 0!important;height:72px!important}
+.app-tile.selected,.app-tile:focus{box-shadow:0 0 0 3px rgba(69,182,168,.33),0 12px 30px rgba(0,0,0,.32)!important}
+.recommendations{left:126px!important;right:113px!important;top:758px!important;height:259px!important}
+.recs-head h2{font-size:27px!important;letter-spacing:-.7px!important}
+.recs{top:53px!important;height:212px!important;overflow:visible!important;white-space:nowrap!important}
+.pick{width:395px!important;height:205px!important;margin-right:16px!important;border-radius:20px!important;overflow:hidden!important;background:#111b2b!important;border:1px solid rgba(151,192,194,.22)!important;box-shadow:0 10px 24px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.07)!important}
+.pick .pick-image{width:100%!important;height:100%!important;background-position:center 34%!important;background-size:cover!important;opacity:1!important}
+.pick .pick-image:after{background:linear-gradient(0deg,rgba(3,8,18,.97) 0%,rgba(3,8,18,.62) 26%,rgba(3,8,18,.02) 80%)!important}
+.pick .pick-bottom{left:21px!important;right:19px!important;bottom:19px!important;z-index:8!important}
+.pick .pick-bottom strong{font-size:23px!important;line-height:1.18!important;max-height:61px!important;font-weight:750!important;letter-spacing:-.35px!important}
+.pick .pick-bottom small{display:inline-block!important;margin-top:8px!important;padding:4px 9px!important;border:1px solid rgba(206,228,228,.14)!important;border-radius:10px!important;background:rgba(5,16,24,.45)!important;font-size:12px!important;color:#d9e8e9!important;text-shadow:0 2px 3px rgba(0,0,0,.2)!important}
+.pick.featured{border-color:rgba(112,216,205,.57)!important;box-shadow:0 0 0 2px rgba(41,162,150,.22),0 12px 27px rgba(0,0,0,.3)!important}
+.pick.selected,.pick:focus{border-color:#9de8db!important;box-shadow:0 0 0 3px rgba(62,183,164,.29),0 15px 32px rgba(0,0,0,.39)!important}
+
 </style>
 </head>
 <body>
