@@ -1,5 +1,18 @@
 # Nymind OS – CHANGELOG
 
+## v6.4.0 — 1. prosince 2026
+
+- **Bezpečné okraje Samsungu:** posun loga, horní nabídky a filmového obsahu dovnitř televizní plochy, aby první písmena a karty nebyly useknuté vlivem ořezu či overscanu.
+- **Automatické sezónní ozdoby:** decentní tematický roh má skutečný kalendář s ilustracemi SVG uloženými přímo v aplikaci, bez dalších stahování a bez celoplošných animací.
+- **Každý prosincový týden jiná ozdoba:** 1.–7. 12. baňka; 8.–14. 12. hvězda; 15.–21. 12. rolničky; 22.–26. 12. perníček. Motivy se automaticky přepínají podle data a obnovují také při běhu aplikace.
+- **Další svátky:** Velikonoce (pohyblivé datum správně vypočtené i pro další roky), Halloween (dýně), podzimní listy, Nový rok, Tři králové, Valentýn a krátké jarní, zimní či letní akcenty.
+- **Filmům více prostoru:** spodní čtyři doporučení mají vyšší, bohatší karty s širšími náhledy, čitelnějším kontrastem a výraznějším, ale stále jemným zvýrazněním.
+- **Zachováno:** tmavý Quiet Vice styl, čtyři funkční filmové přepínače, dynamický fanart, Nymind Cinema, LIVE/IPTV, TizenTube, Signál Rádio a aktuální sportovní přehled fotbalu/NHL.
+- **Kompatibilita:** vlastní inline SVG + ES5 pro Samsung Tizen 3, bez externích grafických knihoven.
+- **Ověření:** GitHub Actions kontrola JavaScriptu, datového kalendáře včetně týdnů adventu a Velikonoc, 1920×1080 skutečné vykreslení na HTTP serveru. Reálné ovládání je nutné potvrdit na Samsungu.
+- **Rollback:** předchozí stabilní vydání `v6.3.0`.
+
+---
 ## v6.3.0 — 1. prosince 2026
 
 - **Nové „Quiet Vice“ prostředí:** tmavé filmové pozadí s jemnými tyrkysovými, lehce korálovými akcenty bez přehnaných efektů. Plynulejší delší gradient pod řadu aplikací; zachované čtyři funkční filmové přepínače.

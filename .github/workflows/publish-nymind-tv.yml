@@ -27,14 +27,14 @@ jobs:
           from pathlib import Path
           import re, json, subprocess
           p=json.loads(Path('package.json').read_text())
-          assert p['version']=='6.3.0',p['version']
+          assert p['version']=='6.4.0',p['version']
           assert p['packageType']=='app'
           assert p['appPath']=='cinematic/index.html'
           assert p['name']=='nyminds-tv'
           assert 'cinematic/' in p['files']
           assert 'ColorF2Yellow' not in p['keys']
           h=Path('cinematic/index.html').read_text()
-          assert '<title>Nymind OS 6.3 · CINEMATIC</title>' in h
+          assert '<title>Nymind OS 6.4 · CINEMATIC</title>' in h
           assert '<style id="cinematic-inline-core">' in h
           assert '<script id="cinematic-inline-controller">' in h
           assert 'data:image/jpeg;base64,' in h
@@ -43,6 +43,15 @@ jobs:
           assert 'function launchInstalled(mod,target)' in h
           assert 'function refreshRecommendations(force)' in h
           assert 'function openMovie(m)' in h
+          assert 'id="seasonal-art"' in h and 'id="seasonal-caption"' in h
+          assert 'function easterSunday(y)' in h
+          assert 'function getSeasonalTheme(date)' in h
+          assert 'function updateSeasonalDecoration()' in h
+          assert 'function seasonalDrawing(key)' in h
+          assert '#seasonal-corner.seasonal-active' in h
+          assert '#topbar{left:177px!important' in h
+          assert '.application-section{left:126px!important' in h
+          assert '.recommendations{left:126px!important' in h
           assert 'id="smart-panel"' in h
           assert 'id="now-radio"' in h
           assert 'id="football-lines"' in h and 'id="nhl-lines"' in h
@@ -88,20 +97,43 @@ jobs:
               subprocess.run(['node','--check',str(file)],check=True)
           legacy=Path('app/index.html').read_text()
           assert 'cinematic/index.html' in legacy
-          print('Validated Nymind OS 6.3, TV inline assets, catalog rotation and IMDb title handoff.')
+          print('Validated Nymind OS 6.4, TV inline assets, catalog rotation and IMDb title handoff.')
           PY
+      - name: Regression-test seasonal calendar and four December variants
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'JS'
+          const fs=require('fs'),vm=require('vm');
+          const html=fs.readFileSync('cinematic/index.html','utf8');
+          const a=html.indexOf('/* Calendar-driven ornaments:');
+          const b=html.indexOf('function loadWeather(',a);
+          if(a<0||b<=a)throw Error('Missing calendar module');
+          const ctx={Date:Date,Math:Math};vm.createContext(ctx);
+          vm.runInContext(html.slice(a,b),ctx);
+          const cases=[[2026,12,1,'advent1'],[2026,12,8,'advent2'],[2026,12,15,'advent3'],
+            [2026,12,24,'advent4'],[2026,10,31,'halloween'],[2026,4,5,'easter'],
+            [2027,3,28,'easter'],[2027,2,14,'heart'],[2027,1,1,'newyear'],[2027,5,12,null]];
+          for(const [year,month,day,expected] of cases){
+            const result=ctx.getSeasonalTheme(new Date(year,month-1,day,12));
+            const id=result?result.id:null;
+            if(id!==expected)throw Error('Wrong season on '+year+'-'+month+'-'+day+': '+id);
+            if(result&&!ctx.seasonalDrawing(id).includes('<svg'))throw Error('Missing SVG for '+id);
+          }
+          console.log('Christmas weekly motifs, Easter and Halloween regression checks passed.');
+          JS
       - name: Render CINEMATIC 1920x1080 regression screenshot
         shell: bash
         run: |
           set -euo pipefail
           CHROME="$(command -v google-chrome || command -v chromium || true)"
           test -n "$CHROME"
-          "$CHROME" --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --hide-scrollbars --window-size=1920,1080 --virtual-time-budget=3000 --screenshot="$PWD/nymind-os-6.3.png" "file://$PWD/cinematic/index.html" >/tmp/nymind6-chrome.log 2>&1 || { tail -n 60 /tmp/nymind6-chrome.log; exit 1; }
-          test -s nymind-os-6.3.png
+          "$CHROME" --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --hide-scrollbars --window-size=1920,1080 --virtual-time-budget=3000 --screenshot="$PWD/nymind-os-6.4.png" "file://$PWD/cinematic/index.html" >/tmp/nymind6-chrome.log 2>&1 || { tail -n 60 /tmp/nymind6-chrome.log; exit 1; }
+          test -s nymind-os-6.4.png
       - uses: actions/upload-artifact@v4
         with:
-          name: nymind-os-6-3-full-hd
-          path: nymind-os-6.3.png
+          name: nymind-os-6-4-full-hd
+          path: nymind-os-6.4.png
           if-no-files-found: error
       - name: Publish tag and GitHub release
         env:
@@ -119,7 +151,7 @@ jobs:
             git push origin "refs/tags/${TAG}"
           fi
           if ! gh release view "${TAG}" >/dev/null 2>&1; then
-            gh release create "${TAG}" --target "${GITHUB_SHA}" --title "Nymind OS ${TAG} • Quiet Vice CINEMATIC" --notes "Nymind OS 6.3: redesigned TV home inspired by the approved mockup with restrained GTA turquoise, quieter black/navy app tiles and simple white icons, the original PS5 logo, 60px clock, smoother cinematic hero gradient and full-width movie artworks. Added dark interactive now-playing Signál Rádio metadata and real football-then-NHL reminder. Sports data comes from ESPN and refreshes hourly using a same-origin GitHub JSON cache with CDN fallback (no imaginary scores). Occasional subtle Christmas decoration, no falling snow. Existing Cinema/IPTV/TizenTube navigation preserved. Rollback: v6.2.0."
+            gh release create "${TAG}" --target "${GITHUB_SHA}" --title "Nymind OS ${TAG} • Seasonal CINEMATIC" --notes "Nymind OS 6.4: repaired physical TV overscan margins and header spacing, improved full-width film tiles, and added automatic discreet corner ornaments for all four December Advent weeks (bauble, star, bells, gingerbread), movable Easter, Halloween, autumn and other seasonal moments. No full-screen snow or manual setup needed. Preserved original module, Cinema/IPTV/TizenTube navigation, Signál Radio and ESPN sports dock. Rollback: v6.3.0."
           fi
       - name: Purge stable launcher CDN and legacy redirect
         shell: bash
@@ -134,4 +166,4 @@ jobs:
               echo
             done
           done
-          echo "Nymind OS 6.3 stable launcher CDN purge finished."
+          echo "Nymind OS 6.4 stable launcher CDN purge finished."

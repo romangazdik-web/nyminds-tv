@@ -1,7 +1,7 @@
 {
   "name": "nyminds-tv",
-  "version": "6.3.0",
-  "description": "Nymind OS 6.3 CINEMATIC Quiet Vice: refined deep-dark film UI with subtle turquoise, simple 1-color app icons, smoother hero fanart, calm occasional Christmas accents, larger clock, interactive Signál Rádio live song panel and real ESPN football/NHL fixtures via hourly GitHub cache. Original module identity retained.",
+  "version": "6.4.0",
+  "description": "Nymind OS 6.4 CINEMATIC: safer Samsung TV margins for logo, menu and movie cards; calendar-driven quiet seasonal ornaments (4 rotating December Advent artworks, Easter, Halloween, autumn, spring, New Year) and richer full-width film recommendations. Preserves Cinema, IPTV, Signál Rádio, ESPN sports and Tizen 3 compatibility.",
   "packageType": "app",
   "appName": "Nymind OS",
   "appPath": "cinematic/index.html",
