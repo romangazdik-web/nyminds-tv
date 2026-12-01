@@ -31,7 +31,7 @@ jobs:
           for value in [
             '<title>Nymind OS NOVA · Visual Preview 01</title>',
             'Project Hail Mary','t-live','background:linear-gradient(160deg,#17191e',
-            'scale(.965)','scale(1.105)','setFocus',
+            'scale(.965)','scale(1.105)','focusTile',
             'function fit()','function launch(repo)','ws://127.0.0.1:8081',
             'function focusTile(i)','tt12042730','data-repo="tvpin"',
             'data-repo="StremioK"','data-repo="TizenTube-MojeTV"']:
