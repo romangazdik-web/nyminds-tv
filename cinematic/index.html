@@ -984,7 +984,7 @@ function openSports(){
  var items=[],all=[],seen={};
  for(var i=0;i<sportFootball.length;i++)all.push(sportFootball[i]);
  for(var j=0;j<sportNhl.length;j++)all.push(sportNhl[j]);
- all.sort(sportSort);
+ // Keep football before NHL in the detailed sport menu, regardless of league ranking.
  for(var k=0;k<all.length&&items.length<9;k++){
   var game=all[k];if(seen[game.id])continue;seen[game.id]=1;
   (function(g){items.push(option((g.kind==='nhl'?'NHL · ':'⚽ ')+trimLabel(g.label,52),
