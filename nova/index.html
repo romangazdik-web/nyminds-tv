@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#070a10">
+<title>Nymind OS NOVA · Visual Preview 01</title>
+<style>
+/* NOVA VISUAL PREVIEW 01 — New standalone TV UI; compatible with Tizen 3 / Chromium 47.
+   No framework, no heavyweight shaders, CSS grid or backdrop-filter. 1920x1080 canvas. */
+*{box-sizing:border-box}
+html,body{height:100%;width:100%;overflow:hidden;margin:0;padding:0;background:#05070c;color:#fff;font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif}
+button{font-family:inherit;-webkit-tap-highlight-color:transparent;cursor:pointer}
+#nova{position:absolute;top:0;left:0;width:1920px;height:1080px;overflow:hidden;background:#080b13;-webkit-transform-origin:0 0;transform-origin:0 0;outline:0}
+#scenery{position:absolute;inset:0;top:0;left:0;width:1920px;height:1080px;pointer-events:none;overflow:hidden}
+#scenery-base{position:absolute;top:0;left:0;width:1920px;height:1080px;background:radial-gradient(ellipse at 76% 18%,rgba(203,112,64,.28),transparent 36%),radial-gradient(ellipse at 52% 38%,rgba(85,57,79,.28),transparent 52%),#090d17}
+#scenery-film{position:absolute;top:-35px;left:0;width:1920px;height:905px;background-image:url("https://images.metahub.space/background/large/tt12042730/img");background-size:cover;background-position:center 23%;opacity:.94}
+#scenery-film:after{content:"";position:absolute;inset:0;top:0;left:0;right:0;bottom:0;background:linear-gradient(90deg,rgba(6,9,16,.91) 0%,rgba(6,8,15,.72) 24%,rgba(7,8,14,.18) 49%,rgba(7,8,14,.10) 71%,rgba(5,8,15,.70) 100%),linear-gradient(0deg,#080b12 0%,rgba(7,10,17,.92) 12%,rgba(7,10,17,.61) 29%,rgba(5,8,16,.05) 76%)}
+#scenery-final{position:absolute;top:0;left:0;width:1920px;height:1080px;background:linear-gradient(0deg,#080b12 0%,rgba(8,11,18,.97) 2%,rgba(8,11,18,.91) 9%,rgba(8,11,18,.39) 26%,rgba(8,11,18,0) 48%),radial-gradient(ellipse at 22% 64%,rgba(84,39,71,.13),transparent 53%)}
+#ambient-glow{position:absolute;top:0;left:0;width:1920px;height:1080px;background:radial-gradient(ellipse at 82% 17%,rgba(239,136,68,.10),transparent 34%),radial-gradient(ellipse at 30% 63%,rgba(165,61,83,.09),transparent 40%),radial-gradient(ellipse at 87% 75%,rgba(54,130,137,.09),transparent 38%)}
+#lights{position:absolute;top:0;left:0;width:440px;height:145px;opacity:.67}
+#lights:before{content:"";position:absolute;top:30px;left:42px;width:9px;height:9px;border-radius:100%;background:#ffcf89;box-shadow:28px 11px 2px #eaa067,65px 4px 1px #ffbd7c,94px 17px 3px #f4ac6c,129px 9px 1px #f5d09c,160px 17px 3px #ed9269,190px 10px 2px #faad80,224px 16px 3px #e9b18b}
+#lights:after{content:"";position:absolute;top:36px;left:42px;width:240px;height:44px;background:radial-gradient(ellipse,rgba(233,135,63,.15),transparent 74%)}
+#brand{position:absolute;top:58px;left:89px;z-index:11;color:#fff;font-size:27px;font-weight:700;letter-spacing:-.7px;line-height:35px;text-shadow:0 2px 9px rgba(0,0,0,.4)}
+#brand em{font-weight:400;font-style:normal;color:rgba(255,255,255,.77)}
+#brand:after{content:"";position:absolute;left:0;top:42px;width:31px;height:2px;background:#eaa892;border-radius:2px;box-shadow:0 0 14px rgba(248,130,107,.4)}
+#nav{position:absolute;left:309px;top:51px;height:54px;width:713px;z-index:10;padding:5px 13px;background:rgba(16,18,29,.77);border:1px solid rgba(238,232,230,.16);border-radius:29px;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.21)}
+.nav-item{display:inline-block;height:42px;line-height:40px;padding:0 18px;font-size:14px;font-weight:600;letter-spacing:.1px;color:#c5c6cf;vertical-align:middle;border-radius:22px;border:1px solid transparent;white-space:nowrap}
+.nav-item.selected{background:rgba(244,178,180,.15);border-color:rgba(236,161,179,.24);color:#fff}
+.nav-item svg{width:17px;height:17px;vertical-align:-3px;margin-right:8px;stroke:currentColor}
+#top-right{position:absolute;top:45px;right:88px;z-index:9;white-space:nowrap}
+#top-weather{display:inline-block;vertical-align:middle;margin-right:22px;color:#ece3e7;text-align:right;font-size:13px;font-weight:600}
+#top-weather small{display:block;color:#a7a5b4;font-size:10px;font-weight:500;line-height:18px}
+#clock{display:inline-block;vertical-align:middle;font-size:50px;line-height:65px;font-weight:600;letter-spacing:-2.1px}
+#seasonal{position:absolute;left:46px;top:3px;z-index:9;width:110px;height:45px;pointer-events:none;opacity:.9}
+#seasonal svg{width:100%;height:100%}
+#preview-tag{position:absolute;right:88px;top:121px;z-index:12;font-size:11px;letter-spacing:1.6px;color:rgba(233,226,228,.55);font-weight:700}
+#hero{position:absolute;left:94px;top:181px;z-index:6;width:1080px}
+#hero-kicker{display:inline-block;padding:8px 14px 7px;border-radius:15px;background:rgba(158,58,80,.34);border:1px solid rgba(246,164,159,.38);color:#ffe7e0;font-size:12px;letter-spacing:1.5px;font-weight:800}
+#hero-title{font-size:76px;line-height:1.07;font-weight:720;letter-spacing:-3.7px;margin:17px 0 14px;text-shadow:0 5px 29px rgba(0,0,0,.48);max-width:1060px}
+#hero-meta{font-size:16px;line-height:25px;font-weight:600;color:#ddd9d8;letter-spacing:.2px}
+#hero-desc{font-size:20px;line-height:1.4;max-width:780px;margin:22px 0 0;color:#e5e3e3;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+#hero-actions{margin-top:30px;white-space:nowrap}
+.hero-btn{display:inline-block;vertical-align:middle;height:57px;line-height:54px;padding:0 27px;background:rgba(16,21,30,.71);border:1px solid rgba(237,218,216,.27);border-radius:16px;color:#f4f2f1;font-size:17px;font-weight:700;box-shadow:0 8px 25px rgba(0,0,0,.19)}
+.hero-btn:first-child{background:linear-gradient(105deg,#ffb5a2 0%,#ffb4c6 56%,#f0a3ba 100%);color:#241920;border-color:rgba(255,205,202,.65);box-shadow:0 0 26px rgba(218,118,114,.17),0 10px 22px rgba(0,0,0,.24);margin-right:10px}
+.hero-btn svg{display:inline-block;vertical-align:-5px;width:21px;height:21px;margin-right:7px;stroke:currentColor}
+.hero-btn:focus{outline:none;border-color:#fff;box-shadow:0 0 0 3px rgba(255,220,210,.35)}
+#preview-panel{position:absolute;top:175px;right:93px;width:407px;height:393px;z-index:8;border-radius:26px;background:linear-gradient(150deg,rgba(9,10,16,.98),rgba(14,15,23,.97));border:1px solid rgba(254,235,222,.16);box-shadow:0 23px 65px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.055);padding:23px 23px}
+#preview-panel:before{content:"";position:absolute;top:12px;left:12px;right:12px;height:66px;background:radial-gradient(ellipse at 68% 0%,rgba(236,128,103,.095),transparent 75%);pointer-events:none}
+.panel-topline{font-size:11px;color:#e2b2ab;letter-spacing:1.6px;font-weight:800;margin:3px 0 12px}
+#onair{height:96px;position:relative;padding-left:68px}
+#onair .onair-icon{position:absolute;left:0;top:6px;display:block;width:52px;height:52px;border-radius:17px;background:linear-gradient(145deg,#322533,#241e31);border:1px solid rgba(255,222,215,.12);text-align:center;line-height:52px;color:#e5bbb3}
+#onair .onair-icon svg{vertical-align:-9px;width:28px;height:28px;stroke:currentColor}
+#onair .station-name{font-size:20px;font-weight:700;color:#fff;margin-top:3px}
+#onair .song-state{font-size:13px;margin-top:7px;line-height:17px;color:#afb1be}
+#onair .equalizer{position:absolute;top:19px;right:2px;white-space:nowrap}
+#onair .equalizer b{display:inline-block;background:#d68e95;opacity:.8;width:3px;margin-left:4px;vertical-align:bottom;height:9px;border-radius:3px}
+#onair .equalizer b:nth-child(2){height:16px}
+#onair .equalizer b:nth-child(3){height:24px}
+#onair .equalizer b:nth-child(4){height:14px}
+#onair .equalizer b:nth-child(5){height:21px}
+.panel-divider{height:1px;background:linear-gradient(90deg,rgba(255,255,255,.15),rgba(255,255,255,.04));margin:0 0 20px}
+.sport-head{font-size:13px;font-weight:800;letter-spacing:1px;color:#f3e5e4;margin-bottom:12px}
+.sport-head em{font-style:normal;font-size:10px;float:right;color:#9da1ad;font-weight:600;letter-spacing:1.2px}
+.sport-line{height:41px;padding:8px 12px 8px 10px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.035);border-radius:10px;margin-bottom:9px}
+.sport-line strong{font-size:14px;line-height:22px;font-weight:600}
+.sport-line span{float:right;color:#d4a9aa;line-height:22px;font-size:12px;font-weight:700}
+.sport-line .ball{font-size:19px;color:#d7ad99;vertical-align:-2px;margin-right:8px}
+.panel-bottom{position:absolute;bottom:15px;left:23px;font-size:10px;color:#858693;letter-spacing:.4px}
+#apps{position:absolute;left:88px;top:633px;width:1760px;height:185px;z-index:15;white-space:nowrap}
+.app-tile{position:relative;display:inline-block;vertical-align:middle;text-align:center;width:271px;height:157px;margin-right:18px;padding:17px 7px 10px;border-radius:25px;border:1px solid rgba(255,255,255,.15);background:linear-gradient(145deg,#302634,#1a1b29 68%,#101722);color:#fff;outline:none;overflow:visible;box-shadow:0 15px 25px rgba(0,0,0,.27),inset 0 1px rgba(255,255,255,.15);-webkit-transform:scale(.965);transform:scale(.965);-webkit-transform-origin:50% 50%;transform-origin:50% 50%;-webkit-transition:-webkit-transform .28s ease, box-shadow .28s ease,border-color .28s ease;transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;z-index:1}
+.app-tile:last-child{margin-right:0}
+.app-tile:before{content:"";position:absolute;left:6px;right:6px;top:2px;height:61px;border-radius:22px 22px 60% 60%;background:linear-gradient(0deg,transparent,rgba(255,255,255,.12));pointer-events:none;opacity:.78}
+.app-tile .app-icon{height:56px;width:72px;margin:4px auto 10px;display:block;position:relative;z-index:3;fill:none;stroke:#f6eeec;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.app-tile .app-icon svg{width:100%;height:100%}
+.app-tile strong{display:block;font-size:22px;letter-spacing:-.5px;line-height:26px;font-weight:700;position:relative;z-index:3}
+.app-tile small{display:block;color:#b8aeb6;margin-top:6px;font-size:12px;position:relative;z-index:3}
+.app-tile.t-cinema{background:linear-gradient(145deg,#63363f 0%,#392733 48%,#171923 100%);border-color:rgba(252,193,177,.18)}
+.app-tile.t-live{background:linear-gradient(160deg,#17191e 0%,#111319 50%,#080b10 100%);border-color:rgba(234,236,237,.18);box-shadow:inset 0 1px rgba(255,255,255,.19),0 17px 28px rgba(0,0,0,.34)}
+.app-tile.t-live:before{top:0;left:9px;right:9px;height:69px;background:linear-gradient(170deg,rgba(255,255,255,.135),rgba(255,255,255,.02) 45%,transparent 77%);opacity:.85}
+.app-tile.t-tube{background:linear-gradient(150deg,#422831 0%,#2c1f2c 52%,#171725 100%)}
+.app-tile.t-radio{background:linear-gradient(150deg,#303449 0%,#202638 60%,#121825 100%)}
+.app-tile.t-ps5{background:linear-gradient(150deg,#243348,#192437 60%,#0b1424 100%)}
+.app-tile.t-modules{background:linear-gradient(150deg,#28283b,#1b2032 55%,#111725 100%)}
+.app-tile:focus,.app-tile.is-focused{z-index:25;-webkit-transform:scale(1.105) translateY(-9px);transform:scale(1.105) translateY(-9px);border-color:rgba(255,234,228,.85);box-shadow:0 0 0 3px rgba(255,196,185,.24),0 29px 59px rgba(0,0,0,.54),inset 0 1px rgba(255,255,255,.29)}
+.app-tile.t-live:focus,.app-tile.t-live.is-focused{background:linear-gradient(153deg,#25292e 0%,#161a20 56%,#070a0e 100%);border-color:rgba(238,241,241,.90);box-shadow:0 0 0 4px rgba(244,249,250,.21),0 30px 67px rgba(0,0,0,.75),inset 0 1px rgba(255,255,255,.29)}
+.app-tile.t-live:focus:before,.app-tile.t-live.is-focused:before{background:linear-gradient(165deg,rgba(255,255,255,.25),rgba(255,255,255,.025) 65%,transparent)}
+.app-tile .ps5-original{max-width:125px;max-height:51px;height:49px;object-fit:contain;display:block;margin:7px auto 12px;filter:invert(1) brightness(3)}
+.app-tile .ps5-backup{display:none;line-height:55px;font-weight:900;font-size:37px;letter-spacing:-2px}
+#picks{position:absolute;top:830px;left:96px;right:97px;height:218px;z-index:12}
+#picks-head{height:39px;line-height:30px;font-size:25px;letter-spacing:-.6px;font-weight:650;color:#fff;margin:0 0 7px}
+#picks-head:before{content:"";display:inline-block;width:3px;height:23px;margin-right:16px;background:linear-gradient(0deg,#e48087,#ffc6a5);vertical-align:-4px;border-radius:4px}
+#picks-caption{display:inline-block;margin-left:15px;color:#a8a6ac;font-size:13px;font-weight:500;letter-spacing:.2px}
+#picks-list{white-space:nowrap;height:180px}
+.pick{display:inline-block;vertical-align:top;position:relative;width:418px;height:184px;margin-right:16px;border:1px solid rgba(255,255,255,.21);border-radius:19px;overflow:hidden;background:linear-gradient(125deg,#2c2029,#181d2b);box-shadow:0 15px 30px rgba(0,0,0,.27)}
+.pick:last-child{margin-right:0}
+.pick-image{position:absolute;inset:0;left:0;top:0;right:0;bottom:0;background-size:cover;background-position:center 33%;opacity:.96}
+.pick:after{content:"";position:absolute;left:0;right:0;top:0;bottom:0;background:linear-gradient(0deg,rgba(3,5,12,.96) 1%,rgba(3,5,12,.55) 34%,rgba(3,5,12,.04) 76%);pointer-events:none}
+.pick-title{position:absolute;bottom:39px;left:21px;right:17px;z-index:2;font-size:22px;line-height:25px;font-weight:750;text-shadow:0 4px 7px rgba(0,0,0,.75)}
+.pick-meta{position:absolute;bottom:17px;left:21px;z-index:2;font-size:12px;color:#dddde1;font-weight:600;text-shadow:0 2px 5px rgba(0,0,0,.85)}
+.pick:nth-child(1){border-color:rgba(244,183,181,.48)}
+.pick:nth-child(1) .pick-image{background-image:url("https://images.metahub.space/background/medium/tt12003946/img")}
+.pick:nth-child(2) .pick-image{background-image:url("https://images.metahub.space/background/medium/tt2560140/img")}
+.pick:nth-child(3) .pick-image{background-image:url("https://images.metahub.space/background/medium/tt12042730/img")}
+.pick:nth-child(4) .pick-image{background-image:url("https://images.metahub.space/background/medium/tt12324366/img")}
+#toast{display:none;position:absolute;z-index:60;bottom:90px;left:50%;width:650px;margin-left:-325px;padding:17px 25px;background:rgba(9,12,20,.96);border:1px solid rgba(252,227,214,.34);border-radius:14px;text-align:center;color:#fff;font-size:18px;box-shadow:0 18px 42px rgba(0,0,0,.5)}
+#toast.visible{display:block}
+#preview-note{position:absolute;left:0;bottom:0;width:100%;height:3px;background:linear-gradient(90deg,transparent,rgba(255,162,165,.3) 26%,rgba(88,174,181,.22) 70%,transparent);pointer-events:none}
+</style>
+</head>
+<body>
+<main id="nova" tabindex="-1" aria-label="Nymind Nova – grafický náhled">
+ <div id="scenery"><div id="scenery-base"></div><div id="scenery-film"></div><div id="scenery-final"></div><div id="ambient-glow"></div><div id="lights"></div></div>
+ <div id="seasonal" aria-hidden="true">
+   <svg viewBox="0 0 120 48"><path d="M6 17c30 7 61 6 106-7" stroke="#847d5d" stroke-width="2" fill="none"/><circle cx="30" cy="27" r="10" fill="#bc6858"/><path d="M30 15v-8M29 36c9-4 16-8 20-16" stroke="#e9b58e" stroke-width="2" fill="none"/><circle cx="71" cy="16" r="4" fill="#eaba8c"/><circle cx="99" cy="14" r="3" fill="#dd907b"/></svg>
+ </div>
+ <div id="brand">Nymind <em>OS</em></div>
+ <div id="nav" aria-label="Návrh horní nabídky – zatím neaktivní">
+   <span class="nav-item selected"><svg viewBox="0 0 24 24" fill="none"><path d="M3 11 12 4l9 7v9H5v-9M9 20v-6h6v6"/></svg>Domů</span>
+   <span class="nav-item"><svg viewBox="0 0 24 24" fill="none"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg>Hledat</span>
+   <span class="nav-item"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16v13H4zM10 21h4"/></svg>TV</span>
+   <span class="nav-item"><svg viewBox="0 0 24 24" fill="none"><path d="M6 4h12v5c0 3-3 5-6 5s-6-2-6-5zM12 14v4M7 21h10"/></svg>Sport</span>
+   <span class="nav-item"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6v5h-5M4 18v-5h5M5 10a7 7 0 0 1 12-4l3 5M19 14a7 7 0 0 1-12 4l-3-5"/></svg>Nový výběr</span>
+ </div>
+ <div id="top-right"><span id="top-weather">☾ &nbsp; Večerní atmosféra<small id="date">Prosinec · Nymind Nova</small></span><span id="clock">20:30</span></div>
+ <div id="preview-tag">NOVA · VIZUÁLNÍ NÁHLED</div>
+ <section id="hero">
+   <span id="hero-kicker">◆ &nbsp; DOPORUČUJEME</span>
+   <h1 id="hero-title">Project Hail Mary</h1>
+   <div id="hero-meta">Dobrodružný &nbsp;·&nbsp; Komedie &nbsp;·&nbsp; Sci-fi &nbsp;·&nbsp; 2026</div>
+   <p id="hero-desc">Vědecký učitel se probouzí sám na vesmírné lodi. Jak se mu vrací paměť, zjišťuje, že jeho mise může rozhodnout o osudu celé Země.</p>
+   <div id="hero-actions">
+    <button type="button" class="hero-btn" data-demo="1"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.1"><path d="m8 4 12 8-12 8z"/></svg>Přehrát film</button>
+    <button type="button" class="hero-btn" data-demo="1"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg>Detail filmu</button>
+   </div>
+ </section>
+ <aside id="preview-panel" aria-label="Design informačního panelu">
+   <div class="panel-topline">TEĎ HRAJE</div>
+   <div id="onair">
+     <span class="onair-icon"><svg viewBox="0 0 28 28" fill="none" stroke-width="2"><path d="M11 20V6l13-3v14"/><circle cx="7" cy="20" r="4"/><circle cx="20" cy="17" r="4"/></svg></span>
+     <div class="station-name">Rádio Signál</div><div class="song-state">Ukázka panelu přehrávání</div>
+     <span class="equalizer"><b></b><b></b><b></b><b></b><b></b></span>
+   </div>
+   <div class="panel-divider"></div>
+   <div class="sport-head">DNES VE SPORTU <em>GRAFICKÁ UKÁZKA</em></div>
+   <div class="sport-line"><strong><span class="ball">⚽</span> Hlavní fotbalové zápasy</strong><span>PROGRAM</span></div>
+   <div class="sport-line"><strong><span class="ball">◈</span> NHL</strong><span>ROZPIS</span></div>
+   <div class="sport-line"><strong><span class="ball">✦</span> Sportovní přehled</strong><span>POZDĚJI</span></div>
+   <div class="panel-bottom">V NÁHLEDU JSOU ÚDAJE ZÁMĚRNĚ NEAKTIVNÍ</div>
+ </aside>
+ <section id="apps" aria-label="Aplikace">
+  <button class="app-tile t-cinema" data-repo="StremioK" data-name="Cinema" aria-label="Spustit Nymind Cinema">
+   <span class="app-icon"><svg viewBox="0 0 72 56" fill="none"><rect x="11" y="20" width="50" height="31" rx="5"/><path d="M12 20 9 10l49-7 4 12-50 9M24 8l8 13M43 6l8 12M31 30l14 7-14 8z"/></svg></span><strong>Cinema</strong><small>Filmy a seriály</small>
+  </button>
+  <button class="app-tile t-live" data-repo="tvpin" data-name="Živá TV" aria-label="Spustit Nymind LIVE">
+   <span class="app-icon"><svg viewBox="0 0 72 56" fill="none"><rect x="10" y="14" width="52" height="36" rx="7"/><path d="M25 5 36 14 48 5M27 29l8 9 13-16"/></svg></span><strong>Živá TV</strong><small>Kanály a program</small>
+  </button>
+  <button class="app-tile t-tube" data-repo="TizenTube-MojeTV" data-name="TizenTube" aria-label="Spustit TizenTube">
+   <span class="app-icon"><svg viewBox="0 0 72 56" fill="none"><rect x="9" y="12" width="54" height="38" rx="10"/><path d="m29 23 16 8-16 9z"/></svg></span><strong>TizenTube</strong><small>Videa bez reklam</small>
+  </button>
+  <button class="app-tile t-radio" data-demo="1" data-name="Rádia" aria-label="Rádia – pouze náhled">
+   <span class="app-icon"><svg viewBox="0 0 72 56" fill="none"><rect x="12" y="18" width="48" height="32" rx="7"/><path d="M16 17 54 8M23 27h17M23 34h17"/><circle cx="47" cy="36" r="6"/></svg></span><strong>Rádia</strong><small>Hudba a stanice</small>
+  </button>
+  <button class="app-tile t-ps5" data-demo="1" data-name="PlayStation" aria-label="PS5 – pouze náhled">
+   <img class="ps5-original" alt="PlayStation 5" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/PlayStation_5_logo_and_wordmark.svg/500px-PlayStation_5_logo_and_wordmark.svg.png" onerror="this.style.display='none';this.nextSibling.style.display='block';"><span class="ps5-backup">PS5</span>
+   <strong>PlayStation 5</strong><small>Herní konzole</small>
+  </button>
+  <button class="app-tile t-modules" data-demo="1" data-name="Aplikace" aria-label="Moduly – pouze náhled">
+   <span class="app-icon"><svg viewBox="0 0 72 56" fill="none"><rect x="11" y="8" width="20" height="18" rx="5"/><rect x="41" y="8" width="20" height="18" rx="5"/><rect x="11" y="34" width="20" height="18" rx="5"/><rect x="41" y="34" width="20" height="18" rx="5"/></svg></span><strong>Aplikace</strong><small>Moje moduly</small>
+  </button>
+ </section>
+ <section id="picks" aria-label="Grafické náhledy doporučení">
+   <h2 id="picks-head">Nový výběr pro tebe <small id="picks-caption">FILMY A SERIÁLY · UKÁZKA</small></h2>
+   <div id="picks-list">
+    <div class="pick"><div class="pick-image"></div><span class="pick-title">Violent Night</span><span class="pick-meta">Akční · Komedie · 2022</span></div>
+    <div class="pick"><div class="pick-image"></div><span class="pick-title">Attack on Titan</span><span class="pick-meta">Anime · Akční · 2013</span></div>
+    <div class="pick"><div class="pick-image"></div><span class="pick-title">Project Hail Mary</span><span class="pick-meta">Sci-fi · Dobrodružný · 2026</span></div>
+    <div class="pick"><div class="pick-image"></div><span class="pick-title">Percy Jackson a Olympané</span><span class="pick-meta">Fantasy · Dobrodružný · 2023</span></div>
+   </div>
+ </section>
+ <div id="toast" role="status"></div>
+ <div id="preview-note"></div>
+</main>
+<script>
+(function(){
+'use strict';
+var root=document.getElementById('nova'),tiles=document.querySelectorAll('.app-tile'),focusIndex=0,lastKeyAt=0,toastTimer=0,launchBusy=false;
+function fit(){
+ var w=window.innerWidth||1920,h=window.innerHeight||1080;
+ var s=Math.min(w/1920,h/1080);if(!isFinite(s)||s<=0)s=1;
+ root.style.webkitTransform='scale('+s+')';root.style.transform='scale('+s+')';
+ root.style.left=((w-1920*s)/2)+'px';root.style.top=((h-1080*s)/2)+'px';
+}
+function pad(n){return n<10?'0'+n:String(n);}
+function updateClock(){
+ var d=new Date();document.getElementById('clock').textContent=pad(d.getHours())+':'+pad(d.getMinutes());
+ var days=['neděle','pondělí','úterý','středa','čtvrtek','pátek','sobota'];
+ document.getElementById('date').textContent=days[d.getDay()]+' · '+d.getDate()+'. '+(d.getMonth()+1)+'.';
+}
+function toast(msg){
+ var node=document.getElementById('toast');node.textContent=msg;node.className='visible';
+ clearTimeout(toastTimer);toastTimer=setTimeout(function(){node.className='';},2900);
+}
+function focusTile(i){
+ focusIndex=(i+tiles.length)%tiles.length;
+ for(var j=0;j<tiles.length;j++){
+  var cls=tiles[j].className.replace(/\s+is-focused/g,'');
+  tiles[j].className=cls+(j===focusIndex?' is-focused':'');
+ }
+ try{tiles[focusIndex].focus();}catch(e){}
+}
+function launch(repo){
+ if(!repo)return toast('Tato funkce bude dostupná až v plné verzi.');
+ if(launchBusy)return;launchBusy=true;toast('Hledám '+repo+' v TizenBrew…');
+ var ws,done=false,timeout=setTimeout(function(){finish('TizenBrew neodpovídá.');},7800);
+ function finish(msg){if(done)return;done=true;launchBusy=false;clearTimeout(timeout);try{if(ws)ws.close();}catch(e){}if(msg)toast(msg);}
+ try{
+  ws=new WebSocket('ws://127.0.0.1:8081');
+  ws.onerror=function(){finish('TizenBrew není dostupný.');};
+  ws.onopen=function(){ws.send(JSON.stringify({type:4,payload:false}));};
+  ws.onmessage=function(e){
+   if(done)return;var data;try{data=JSON.parse(e.data);}catch(ignore){return;}
+   if(data.type!==4||Object.prototype.toString.call(data.payload)!=='[object Array]')return;
+   var list=data.payload,mod=null;
+   for(var k=0;k<list.length;k++){
+    var fullname=String(list[k].fullName||'').toLowerCase();
+    if(fullname.indexOf('romangazdik-web/'+repo.toLowerCase())>=0){mod=list[k];break;}
+   }
+   if(!mod)return finish('Modul '+repo+' není nainstalovaný.');
+   var url=mod.appPath||mod.websiteURL;
+   if(!url)return finish('Chybí spouštěcí adresa modulu.');
+   try{ws.send(JSON.stringify({type:5,payload:mod}));}catch(err){return finish('Nepodařilo se přepnout modul.');}
+   done=true;launchBusy=false;clearTimeout(timeout);
+   if(!mod.evaluateScriptOnDocumentStart){
+    setTimeout(function(){window.location.href=url;},400);
+   }else{
+    var routed=false;ws.onmessage=function(e2){
+     if(routed)return;var v;try{v=JSON.parse(e2.data);}catch(ignored){return;}
+     if(v.type===5){routed=true;window.location.href=url;}
+    };
+    setTimeout(function(){if(!routed)window.location.href=url;},1700);
+   }
+  };
+ }catch(e){finish('Nepodařilo se připojit k TizenBrew.');}
+}
+function selectCurrent(){var t=tiles[focusIndex];launch(t.getAttribute('data-repo'));}
+document.addEventListener('keydown',function(e){
+ var key=e.keyCode||e.which||0;
+ if(key!==37&&key!==38&&key!==39&&key!==40&&key!==13&&key!==10009&&key!==27)return;
+ try{e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();}catch(ignore){}
+ if(e.type!=='keydown'||e.repeat)return;
+ var now=new Date().getTime();if(now-lastKeyAt<95)return;lastKeyAt=now;
+ if(key===37||key===38){focusTile(focusIndex-1);return;}
+ if(key===39||key===40){focusTile(focusIndex+1);return;}
+ if(key===13){selectCurrent();return;}
+ if(key===10009||key===27){focusTile(0);return;}
+},true);
+for(var i=0;i<tiles.length;i++){
+ (function(index){tiles[index].onclick=function(){focusTile(index);selectCurrent();};tiles[index].onmouseenter=function(){focusTile(index);};}(i));
+}
+var demos=document.querySelectorAll('[data-demo="1"].hero-btn');
+for(var j=0;j<demos.length;j++)demos[j].onclick=function(){toast('NOVA je zatím jen vizuální ukázka.');};
+window.addEventListener('resize',fit);
+fit();updateClock();setInterval(updateClock,30000);
+var search=(window.location.search||'');focusTile(search.indexOf('focus=live')>=0?1:0);
+})();
+</script>
+</body>
+</html>
