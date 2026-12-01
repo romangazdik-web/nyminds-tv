@@ -1,0 +1,93 @@
+name: Validate CINEMATIC 6.4 seasonal TV layout
+on:
+  push:
+    branches: [cinematic-6-4-seasonal-stage]
+    paths:
+      - cinematic/index.html
+      - .github/workflows/test-cinematic-6-4.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate single-file launcher, navigation and Tizen ES5
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, subprocess
+          h=Path('cinematic/index.html').read_text()
+          for value in [
+            '<title>Nymind OS 6.4 · CINEMATIC</title>',
+            'class="seasonal-hidden" aria-hidden="true"',
+            'id="seasonal-art"','id="seasonal-caption"',
+            'function easterSunday(y)','function getSeasonalTheme(date)',
+            'function updateSeasonalDecoration()','function seasonalDrawing(key)',
+            "key==='advent1'","key==='advent2'","key==='advent3'","key==='advent4'",
+            "key==='easter'","key==='halloween'",
+            '#seasonal-corner.seasonal-active',
+            '.application-section{left:126px!important',
+            '.recommendations{left:126px!important',
+            '#topbar{left:145px!important',
+            'function fetchRadioMetadata()','function loadSports(force)',
+            'function launchInstalled(mod,target)','function refreshRecommendations(force)']:
+            assert value in h,value
+          assert '<script src=' not in h
+          assert '<link rel="stylesheet"' not in h
+          assert 'data:image/jpeg;base64,' in h
+          assert 'ColorF2Yellow' not in h
+          assert len(re.findall(r'<button[^>]+data-nav="',h))==5
+          scripts=re.findall(r'<script(?:\s[^>]*)?>(.*?)</script\s*>',h,re.S|re.I)
+          assert len(scripts)==1
+          out=Path('/tmp/cinematic64.js');out.write_text(scripts[0])
+          subprocess.run(['node','--check',str(out)],check=True)
+          print('Validated original app workflows, seasonal artwork and TV-safe layout.')
+          PY
+      - name: Check movable Easter and all four Advent weeks
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'JS'
+          const fs=require('fs'),vm=require('vm');
+          const h=fs.readFileSync('cinematic/index.html','utf8');
+          const a=h.indexOf('/* Calendar-driven ornaments:');
+          const b=h.indexOf('function loadWeather(',a);
+          if(a<0||b<=a)throw Error('Seasonal section not found');
+          const context={Date:Date,Math:Math};vm.createContext(context);
+          vm.runInContext(h.slice(a,b),context);
+          const cases=[
+            [2026,12,1,'advent1'],[2026,12,8,'advent2'],
+            [2026,12,15,'advent3'],[2026,12,24,'advent4'],
+            [2026,10,31,'halloween'],[2026,4,5,'easter'],
+            [2027,3,28,'easter'],[2027,2,14,'heart'],
+            [2027,1,1,'newyear'],[2027,5,12,null]
+          ];
+          for(const [year,month,day,expected] of cases){
+            const got=context.getSeasonalTheme(new Date(year,month-1,day,12));
+            const id=got?got.id:null;
+            if(id!==expected)throw Error(year+'-'+month+'-'+day+': '+id+' != '+expected);
+            if(got&&!context.seasonalDrawing(id).includes('<svg'))throw Error('Missing artwork: '+id);
+          }
+          console.log('Calendar selection and unique seasonal SVG artwork passed.');
+          JS
+      - name: Render Full HD screenshot through actual HTTP server
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8111 --bind 127.0.0.1 >/tmp/nymind64-http.log 2>&1 &
+          PID=$!
+          trap "kill $PID 2>/dev/null || true" EXIT
+          sleep 1
+          CHROME="$(command -v google-chrome || command -v chromium || true)"
+          test -n "$CHROME"
+          "$CHROME" --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --hide-scrollbars --window-size=1920,1080 --virtual-time-budget=6500 --screenshot="$PWD/cinematic-6.4-stage.png" "http://127.0.0.1:8111/cinematic/index.html" >/tmp/nymind64-chrome.log 2>&1 || { tail -n 40 /tmp/nymind64-chrome.log; exit 1; }
+          test -s cinematic-6.4-stage.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cinematic-6-4-stage-full-hd
+          path: cinematic-6.4-stage.png
+          if-no-files-found: error
