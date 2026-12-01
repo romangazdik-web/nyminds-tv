@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <meta name="theme-color" content="#080d1c">
-<title>Nymind OS 6.1 · CINEMATIC</title>
+<title>Nymind OS 6.2 · CINEMATIC</title>
 
 
 <style id="cinematic-inline-core">
@@ -189,6 +189,61 @@ button{appearance:none;-webkit-appearance:none}
 .pick.selected,.pick:focus{border:3px solid #ebddff!important;box-shadow:0 0 0 4px rgba(153,108,243,.46);z-index:3}
 #hero-img{background-image:none;opacity:0}
 
+
+/* NYMIND 6.2 – polish for Samsung Tizen 3 / Chromium 47: no CSS grid or backdrop-filter */
+#scene-weather{display:none!important;background:none!important;-webkit-animation:none!important;animation:none!important}
+#topbar{left:75px!important;right:82px!important}
+#navigation{left:235px!important;width:664px!important;padding:3px 6px!important}
+#navigation .nav-button{width:156px!important;margin:0 2px!important}
+#navigation .nav-text{font-size:13px!important}
+.top-info{right:0!important}
+#weather-icon{height:44px;width:44px;display:inline-block;vertical-align:middle;margin-right:12px!important;font-size:0!important}
+#weather-icon svg{display:block;width:44px;height:44px}
+.weather-data{margin-right:22px!important}
+.weather-data small{max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.date{font-size:16px!important;margin-right:23px!important}
+.top-time{font-size:37px!important}
+.hero{height:421px!important;top:118px!important}
+.hero-content{top:15px!important;left:92px!important;width:830px!important;max-height:405px!important}
+.hero-badge{font-size:12px!important;padding:6px 13px!important}
+.hero h1{font-size:57px!important;line-height:1.04!important;letter-spacing:-2.5px!important;height:121px!important;max-width:830px!important;overflow:hidden!important;margin:12px 0 4px!important}
+.hero-meta{font-size:17px!important;margin:0!important}
+.hero-summary{font-size:18px!important;line-height:1.33!important;width:720px!important;max-height:50px!important;overflow:hidden!important;margin:11px 0 0!important}
+.hero-actions{position:absolute!important;left:0!important;top:307px!important;margin:0!important;height:55px!important;white-space:nowrap!important;z-index:11}
+.hero .button{height:52px!important;line-height:52px!important;font-size:16px!important;padding:0 24px!important;border-radius:26px!important}
+.hero .button.secondary{margin-left:10px!important}
+.hero .button .button-icon{height:20px!important;width:20px!important;vertical-align:-5px!important;margin-right:8px!important}
+.application-section{top:555px!important;z-index:6!important}
+.app-tile{height:181px!important;border-radius:28px!important;border:1px solid rgba(255,255,255,.28)!important;box-shadow:inset 0 2px 3px rgba(255,255,255,.20),0 12px 37px rgba(0,0,0,.32)!important}
+.app-tile:before{content:"";position:absolute;left:24px;right:24px;top:-44px;height:154px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.31),transparent 65%);z-index:1}
+.app-tile:after{top:104px!important;left:-20px!important;width:310px!important;height:170px!important;border-color:rgba(255,255,255,.06)!important;box-shadow:none!important}
+.app-tile.cinema{background:linear-gradient(145deg,#4933b6,#7445fa 64%,#201d59)!important}
+.app-tile.live{background:linear-gradient(145deg,#046080,#168dcc 62%,#122b66)!important}
+.app-tile.tube{background:linear-gradient(145deg,#ae2846,#fc4d55 62%,#66152a)!important}
+.app-tile.radio{background:linear-gradient(145deg,#6a277b,#cb58ce 60%,#482663)!important}
+.app-tile.ps5{background:linear-gradient(145deg,#121a39,#263b76 60%,#080f2b)!important}
+.app-tile.modules{background:linear-gradient(145deg,#303e6d,#5366a1 62%,#232c52)!important}
+.app-tile .app-icon-bg{height:100px!important;width:142px!important;margin:10px auto 0!important}
+.app-tile .app-icon{height:91px!important;width:91px!important;stroke:none!important;margin:0!important;filter:drop-shadow(0 11px 12px rgba(5,9,38,.22))}
+.app-tile strong{font-size:22px!important;position:relative;z-index:3}
+.app-tile .app-caption{font-size:12px!important;position:relative;z-index:3}
+.app-tile.selected,.app-tile:focus{border:3px solid #fff!important;box-shadow:0 0 0 5px rgba(162,122,254,.43),0 14px 40px rgba(10,8,36,.50)!important}
+.ps5-official{position:relative;z-index:3;display:block;width:158px;height:auto;max-height:88px;margin:12px 0 0 -7px;object-fit:contain;filter:invert(1) brightness(3) drop-shadow(0 3px 4px rgba(0,0,0,.25))}
+.ps5-fallback{font-size:60px;font-weight:900;color:#fff;letter-spacing:-8px;margin-top:12px}
+.recommendations{top:765px!important;height:276px!important}
+.recs-head h2{font-size:27px!important;margin-top:3px!important}
+.recs-refresh{position:absolute;top:-1px;right:2px;height:40px;padding:0 20px;border-radius:20px;background:rgba(88,93,154,.25);border:1px solid rgba(217,215,253,.42);color:#e8e7ff;font-size:13px;font-weight:800;letter-spacing:1px}
+.recs-refresh:focus,.recs-refresh.selected{outline:none;border:2px solid #fff;color:#fff;background:rgba(138,124,206,.46);box-shadow:0 0 0 3px rgba(161,134,247,.28)}
+.recs{top:53px!important}
+.pick{height:194px!important;background:linear-gradient(115deg,#27334a,#111b33 75%)!important}
+.pick:after{content:"";position:absolute;top:0;bottom:0;right:0;width:58%;background:radial-gradient(ellipse at 70% 70%,rgba(107,106,181,.24),transparent 70%);pointer-events:none}
+.pick .pick-image{left:0;top:0;bottom:0;right:auto;width:143px!important;height:100%;opacity:1!important;display:block;background-color:#2a344b!important;background-size:cover!important;background-position:center top!important;border-right:1px solid rgba(255,255,255,.12)}
+.pick .pick-image:after{background:linear-gradient(90deg,transparent 58%,rgba(13,20,40,.35) 100%)!important}
+.pick .pick-symbol{display:none!important}
+.pick .pick-bottom{left:166px!important;right:14px!important;bottom:28px!important}
+.pick .pick-bottom strong{font-size:19px!important;line-height:1.18!important;max-height:71px!important;overflow:hidden!important}
+.pick .pick-bottom small{font-size:12px!important;line-height:1.3!important;margin-top:8px!important;color:#cbd2e0}
+#scene-shade:after{top:355px!important;height:318px!important}
 </style>
 </head>
 <body>
@@ -200,9 +255,9 @@ button{appearance:none;-webkit-appearance:none}
       <div class="brand"><span class="brand-name">Nymind</span><span class="brand-light">OS</span><span class="brand-version">CINEMATIC</span></div>
       <nav id="navigation" aria-label="Navigace Nymind OS"><button type="button" class="nav-button active" data-nav="home" aria-label="Domů"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7v9a1 1 0 0 1-1 1h-5v-7h-4v7H5a1 1 0 0 1-1-1z"/></g></svg><span class="nav-text">Domů</span></button>
 <button type="button" class="nav-button" data-nav="search" aria-label="Hledat"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></g></svg><span class="nav-text">Hledat</span></button>
-<button type="button" class="nav-button" data-nav="grid" aria-label="Aplikace"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h7v7H4zM13 5h7v7h-7zM4 14h7v6H4zM13 14h7v6h-7z"/></g></svg><span class="nav-text">Aplikace</span></button>
-<button type="button" class="nav-button" data-nav="game" aria-label="PlayStation"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9h8c3 0 4 1 5 5l1 4c.4 2-1.5 3-3 2l-3.5-3H8.5L5 20c-1.5 1-3.4 0-3-2l1-4c1-4 2-5 5-5Z"/><path d="M7 11v5m-2.5-2.5h5M16 12h.01M19 15h.01"/></g></svg><span class="nav-text">PS5</span></button></nav>
-      <div class="top-info"><span id="weather-icon">☁</span><span class="weather-data"><strong id="temperature">-- °C</strong><small>Uherský Brod</small></span><span class="top-divider"></span><span class="date" id="date">Dnes</span><span class="top-time" id="clock">--:--</span><span class="profile"><span>R</span></span></div>
+<button type="button" class="nav-button" data-nav="recent" aria-label="Nedávné"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l-3 2M4 5 2 7"/></g></svg><span class="nav-text">Nedávné</span></button>
+<button type="button" class="nav-button" data-nav="discover" aria-label="Nový výběr"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6v5h-5M4 18v-5h5M5 10a7 7 0 0 1 12-4l3 5M19 14a7 7 0 0 1-12 4l-3-5"/></g></svg><span class="nav-text">Nový výběr</span></button></nav>
+      <div class="top-info"><span id="weather-icon" aria-label="Počasí">☁</span><span class="weather-data"><strong id="temperature">-- °C</strong><small id="weather-description">Uherský Brod</small></span><span class="top-divider"></span><span class="date" id="date">Dnes</span><span class="top-time" id="clock">--:--</span></div>
     </header>
     <section class="hero" id="hero" aria-label="Doporučený obsah">
       <div class="hero-content">
@@ -210,21 +265,21 @@ button{appearance:none;-webkit-appearance:none}
         <h1 id="hero-title">Duna: Část druhá</h1>
         <div class="hero-meta" id="hero-meta">Sci-fi &nbsp; · &nbsp; Dobrodružný &nbsp; · &nbsp; 2024</div>
         <p class="hero-summary" id="hero-desc">Paul Atreides se vydává na cestu pomsty a bojuje o osud celého Arrakisu.</p>
-        <div class="hero-actions"><button type="button" class="button primary" data-action="hero-play"><svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m8 4 12 8-12 8z"/></g></svg><span>Přejít do Cinema</span></button><button type="button" class="button secondary" data-action="hero-info"><svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.3"/></g></svg><span>Více informací</span></button></div>
+        <div class="hero-actions"><button type="button" class="button primary" data-action="hero-play"><svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m8 4 12 8-12 8z"/></g></svg><span>Otevřít Cinema</span></button><button type="button" class="button secondary" data-action="hero-info"><svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.3"/></g></svg><span>Detail filmu</span></button></div>
       </div>
       <div class="hero-pager" id="hero-pager" aria-label="Přepínání čtyř doporučených titulů"><span class="pager-caption" id="pager-caption">FILM 01 / 04</span><button type="button" class="pager-dot active" data-slide="0" aria-label="První film"></button><button type="button" class="pager-dot" data-slide="1" aria-label="Druhý film"></button><button type="button" class="pager-dot" data-slide="2" aria-label="Třetí film"></button><button type="button" class="pager-dot" data-slide="3" aria-label="Čtvrtý film"></button></div>
     </section>
-    <section class="application-section"><div class="app-row" id="apps"><button type="button" class="app-tile cinema selected" data-app="cinema" aria-label="Cinema"><div class="app-icon-bg"><svg class="app-icon" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 8 2 4l18-3 1 6-18 3zM6 3l4 6m4-7 4 5M8 11h9"/></g></svg></div><strong>Cinema</strong><span class="app-caption">Filmy a seriály</span></button>
-<button type="button" class="app-tile live" data-app="live" aria-label="Živá TV"><div class="app-icon-bg"><svg class="app-icon" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="15" rx="2"/><path d="M7 22h10m-5-2v2"/></g></svg></div><strong>Živá TV</strong><span class="app-caption">Kanály a EPG</span></button>
-<button type="button" class="app-tile tube" data-app="tube" aria-label="TizenTube"><div class="app-icon-bg"><svg class="app-icon" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5.5 3-5.5 3z"/></g></svg></div><strong>TizenTube</strong><span class="app-caption">Videa bez reklam</span></button>
-<button type="button" class="app-tile radio" data-app="radio" aria-label="Rádia"><div class="app-icon-bg"><svg class="app-icon" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13M9 7l11-2"/><ellipse cx="6" cy="18.5" rx="3" ry="2"/><ellipse cx="17" cy="16.5" rx="3" ry="2"/></g></svg></div><strong>Rádia</strong><span class="app-caption">Signál · Rock Radio</span></button>
-<button type="button" class="app-tile ps5" data-app="ps5" aria-label="PS5"><div class="app-icon-bg"><svg class="app-icon" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v18L3 19.6V7.7c0-2 1.7-3.2 5-4.7ZM11 7.5l10 3.5v3.3l-7.3 2.2v1.6L21 16v3l-10 2v-3.6l6.7-2.1-6.7-2.2V7.5Z"/></g></svg></div><strong>PS5</strong><span class="app-caption">Herní konzole</span></button>
-<button type="button" class="app-tile modules" data-app="modules" aria-label="Aplikace"><div class="app-icon-bg"><svg class="app-icon" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></g></svg></div><strong>Aplikace</strong><span class="app-caption">Další moduly</span></button></div></section>
-    <section class="recommendations"><div class="recs-head"><h2 id="recs-title">Doporučujeme na večer</h2><span class="recs-hint">↻ OBNOVIT VÝBĚR</span></div><div class="recs" id="recs"><button type="button" class="pick" data-pick="dune" aria-label="Duna: Část druhá"><span class="pick-image" id="thumb-dune"><span class="pick-symbol">✦</span></span><span class="pick-bottom"><strong>Duna: Část druhá</strong><small>2024 · sci-fi</small></span></button>
+    <section class="application-section"><div class="app-row" id="apps"><button type="button" class="app-tile cinema selected" data-app="cinema" aria-label="Cinema"><div class="app-icon-bg"><svg class="app-icon playful" viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="cine-a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fce8ff"/><stop offset="1" stop-color="#beaaff"/></linearGradient></defs><rect x="14" y="35" width="68" height="46" rx="13" fill="#ffffff30" stroke="url(#cine-a)" stroke-width="5"/><path d="M18 37L13 23q-2-8 7-10l53-8q8-1 10 7l4 15Z" fill="#e5d6ff" stroke="#fff9" stroke-width="2"/><path d="M26 11 42 32M49 8 64 29M73 5 84 26" stroke="#6244d0" stroke-width="7"/><path d="m43 43 23 14-23 14z" fill="#fff"/><path d="M29 79h42" stroke="#d7ccff" stroke-width="3"/> </svg></div><strong>Cinema</strong><span class="app-caption">Filmy a seriály</span></button>
+<button type="button" class="app-tile live" data-app="live" aria-label="Živá TV"><div class="app-icon-bg"><svg class="app-icon playful" viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="live-a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b8f5ff"/><stop offset="1" stop-color="#3cbbf1"/></linearGradient></defs><path d="M26 13 48 30 69 13" stroke="#c6f7ff" stroke-width="5" stroke-linecap="round" fill="none"/><rect x="9" y="28" width="78" height="53" rx="18" fill="url(#live-a)" stroke="#dffbff" stroke-width="3"/><rect x="19" y="38" width="51" height="34" rx="9" fill="#0b537d"/><path d="M27 60 39 48l10 9 10-12" stroke="#bce9ff" stroke-width="4" fill="none"/><circle cx="77" cy="46" r="4" fill="#13668b"/><circle cx="77" cy="61" r="4" fill="#13668b"/><path d="M40 82v7m18-7v7" stroke="#b8f5ff" stroke-width="4"/></svg></div><strong>Živá TV</strong><span class="app-caption">Kanály a EPG</span></button>
+<button type="button" class="app-tile tube" data-app="tube" aria-label="TizenTube"><div class="app-icon-bg"><svg class="app-icon playful" viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="tube-a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb5a7"/><stop offset="1" stop-color="#ff333f"/></linearGradient></defs><rect x="6" y="18" width="84" height="60" rx="22" fill="url(#tube-a)" stroke="#ffe0db" stroke-width="3"/><path d="m41 33 26 15-26 15Z" fill="#fff"/><circle cx="73" cy="26" r="5" fill="#ffd7cc"/></svg></div><strong>TizenTube</strong><span class="app-caption">Videa bez reklam</span></button>
+<button type="button" class="app-tile radio" data-app="radio" aria-label="Rádia"><div class="app-icon-bg"><svg class="app-icon playful" viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="radio-a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8b8fb"/><stop offset="1" stop-color="#bd64e5"/></linearGradient></defs><rect x="12" y="19" width="72" height="60" rx="19" fill="url(#radio-a)" stroke="#ffdefe" stroke-width="3"/><path d="M27 58V43M38 66V33M49 59V42M60 69V29M71 56V46" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="78" cy="20" r="5" fill="#fff2"/></svg></div><strong>Rádia</strong><span class="app-caption">Signál · Rock Radio</span></button>
+<button type="button" class="app-tile ps5" data-app="ps5" aria-label="PS5"><div class="app-icon-bg"><img class="ps5-official" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/PlayStation_5_logo_and_wordmark.svg/500px-PlayStation_5_logo_and_wordmark.svg.png" alt="PlayStation 5 – originální logo" onerror="this.style.display='none';this.nextSibling.style.display='block';"><span class="ps5-fallback" style="display:none">PS5</span></div><strong>PS5</strong><span class="app-caption">Herní konzole</span></button>
+<button type="button" class="app-tile modules" data-app="modules" aria-label="Aplikace"><div class="app-icon-bg"><svg class="app-icon playful" viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="apps-a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e4edff"/><stop offset="1" stop-color="#9fb4fc"/></linearGradient></defs><rect x="10" y="11" width="34" height="34" rx="11" fill="url(#apps-a)"/><rect x="52" y="11" width="34" height="34" rx="11" fill="#bac9fb"/><rect x="10" y="53" width="34" height="34" rx="11" fill="#cfdcff"/><rect x="52" y="53" width="34" height="34" rx="11" fill="#829df4"/><path d="M27 21v15m-7-8h14M60 28h17M24 70h10M69 62v17" stroke="#485ca9" stroke-width="4" stroke-linecap="round"/></svg></div><strong>Aplikace</strong><span class="app-caption">Další moduly</span></button></div></section>
+    <section class="recommendations"><div class="recs-head"><h2 id="recs-title">Doporučujeme na večer</h2><button type="button" class="recs-refresh" id="recs-refresh" aria-label="Načíst jiná doporučení">↻ &nbsp; NOVÝ VÝBĚR</button></div><div class="recs" id="recs"><button type="button" class="pick" data-pick="dune" aria-label="Duna: Část druhá"><span class="pick-image" id="thumb-dune"><span class="pick-symbol">✦</span></span><span class="pick-bottom"><strong>Duna: Část druhá</strong><small>2024 · sci-fi</small></span></button>
 <button type="button" class="pick" data-pick="last" aria-label="The Last of Us"><span class="pick-image" id="thumb-last"><span class="pick-symbol">✦</span></span><span class="pick-bottom"><strong>The Last of Us</strong><small>2023 · seriál</small></span></button>
 <button type="button" class="pick" data-pick="stranger" aria-label="Stranger Things"><span class="pick-image" id="thumb-stranger"><span class="pick-symbol">✦</span></span><span class="pick-bottom"><strong>Stranger Things</strong><small>2016 · seriál</small></span></button>
 <button type="button" class="pick" data-pick="chernobyl" aria-label="Černobyl"><span class="pick-image" id="thumb-chernobyl"><span class="pick-symbol">✦</span></span><span class="pick-bottom"><strong>Černobyl</strong><small>2019 · minisérie</small></span></button></div></section>
-    <div class="remote-hint"><span class="remote-dot red"></span>DOMŮ <span class="remote-dot green"></span>PŘEPÍNÁNÍ <span class="remote-dot blue"></span>MODULY <span class="hint-tail">← → NAVIGACE &nbsp; • &nbsp; OK SPUSTIT</span></div>
+
   </main>
   <div class="overlay hidden" id="overlay" aria-hidden="true"><div class="overlay-frost"></div><div class="dialog"><div class="dialog-top"><span id="dialog-kicker">NYMIND / RYCHLÁ NABÍDKA</span><span id="dialog-page">01 / 06</span></div><h2 id="dialog-title">Kam dál?</h2><p id="dialog-subtitle">Vyber šipkami a potvrď OK.</p><div class="dialog-items" id="dialog-items"></div><p class="dialog-status" id="dialog-status"></p><div class="dialog-bottom">↑ ↓ VÝBĚR &nbsp; / &nbsp; OK POTVRDIT <span>ZPĚT = ZAVŘÍT</span></div></div></div>
   <div class="toast hidden" id="toast"></div>
@@ -240,13 +295,13 @@ button{appearance:none;-webkit-appearance:none}
 'use strict';
 var $=function(id){return document.getElementById(id);};
 var shell=$('os'), appNodes=document.querySelectorAll('#apps .app-tile'),
-    navNodes=document.querySelectorAll('#navigation .nav-button'),pickNodes=document.querySelectorAll('#recs .pick'),pagerNodes=document.querySelectorAll('#hero-pager .pager-dot');
+    navNodes=document.querySelectorAll('#navigation .nav-button'),pickNodes=document.querySelectorAll('#recs .pick'),pagerNodes=document.querySelectorAll('#hero-pager .pager-dot'),refreshNode=$('recs-refresh');
 var heroNodes=document.querySelectorAll('.hero-actions .button');
 var selected={zone:'apps',app:0,nav:0,pick:0,action:0,pager:0};
 var modalKind='', modalOptions=[], modalIndex=0, modalVisible=false, switching=false, running=false;
 var theme='auto', actualTheme='night', weatherCode=null, weatherTemp=null, weatherLoading=false;
 var modules=[], moduleWaiters=[], moduleRequesting=false;
-var heroIndex=0, currentHeroMeta=null, lastKeyAt=0, imgTicket=0, selectedTitle='dune', recSignature='';
+var heroIndex=0, currentHeroMeta=null, lastKeyAt=0, imgTicket=0, selectedTitle='dune', recSignature='', thumbGeneration=0,weatherIsDay=null;
 var featuredMovie={id:'dune',imdb:'tt15239678',type:'movie',title:'Duna: Část druhá',short:'Sci-fi · Dobrodružný · 2024',desc:'Paul Atreides se spojuje s Fremeny a pokračuje v cestě, která rozhodne o osudu Arrakisu.',year:'2024'};
 var fallbackPool=[
  {imdb:'tt15239678',type:'movie',title:'Duna: Část druhá',year:'2024'},
@@ -282,16 +337,55 @@ function text(id,value){var e=$(id);if(e)e.textContent=value;}
 function modClass(el,base,on){if(!el)return;var s=el.className.replace(new RegExp('(?:^|\\s)'+base+'(?=\\s|$)','g'),'');el.className=s+(on?' '+base:'');}
 function fit(){var w=window.innerWidth||1920,h=window.innerHeight||1080,scale=Math.min(w/1920,h/1080);if(!isFinite(scale)||scale<=0)scale=1;shell.style.webkitTransform='scale('+scale+')';shell.style.transform='scale('+scale+')';shell.style.left=(w-1920*scale)/2+'px';shell.style.top=(h-1080*scale)/2+'px';}
 function pad(n){return n<10?'0'+n:''+n;}
-function updateClock(){var d=new Date(),days=['Ne','Po','Út','St','Čt','Pá','So'],months=['ledna','února','března','dubna','května','června','července','srpna','září','října','listopadu','prosince'];text('clock',pad(d.getHours())+':'+pad(d.getMinutes()));text('date',days[d.getDay()]+' '+d.getDate()+'. '+months[d.getMonth()]);if(theme==='auto')applyTheme();}
+function updateClock(){var d=new Date(),days=['Ne','Po','Út','St','Čt','Pá','So'],months=['ledna','února','března','dubna','května','června','července','srpna','září','října','listopadu','prosince'];text('clock',pad(d.getHours())+':'+pad(d.getMinutes()));text('date',days[d.getDay()]+' '+d.getDate()+'. '+months[d.getMonth()]);applyTheme();updateWeatherIcon();}
 function showToast(msg){var box=$('toast');box.textContent=msg;box.className='toast';clearTimeout(showToast.timer);showToast.timer=setTimeout(function(){box.className='toast hidden';},3500);}
-function fmtWeather(c){if(c===0)return 'Jasno';if(c>=1&&c<=3)return 'Oblačno';if(c>=45&&c<=48)return 'Mlha';if(isSnow(c))return 'Sněžení';if(isRain(c))return 'Déšť';return 'Počasí';}
+function fmtWeather(c){
+ if(c===0)return 'Jasno';
+ if(c===1||c===2)return 'Polojasno';
+ if(c===3)return 'Zataženo';
+ if(c>=45&&c<=48)return 'Mlha';
+ if(isSnow(c))return 'Sněžení';
+ if(isRain(c))return 'Déšť';
+ if(c>=95)return 'Bouřka';
+ return 'Počasí';
+}
 function isSnow(c){return c>=71&&c<=77||c===85||c===86;}
 function isRain(c){return c>=51&&c<=67||c>=80&&c<=82||c>=95&&c<=99;}
+function weatherDay(){
+ if(weatherIsDay===0)return false;if(weatherIsDay===1)return true;
+ var hour=(new Date()).getHours();return hour>=7&&hour<18;
+}
+function iconGraphic(what){
+ var sun='<circle cx="19" cy="17" r="7"/><path d="M19 2v5M19 27v5M4 17h5M29 17h5M8 6l4 4M26 24l4 4M30 6l-4 4M12 24l-4 4"/>';
+ var moon='<path d="M27 4C13 8 13 24 28 28A15 15 0 1 1 27 4Z"/>';
+ var cloud='<path d="M13 29H32a7 7 0 0 0 .4-14A10 10 0 0 0 13 16a7 7 0 0 0 0 13Z"/>';
+ var rays='<path d="M15 30l-3 6M24 30l-3 6M33 30l-3 6"/>';
+ var flakes='<path d="M13 33h6m-3-3v6M26 33h6m-3-3v6"/>';
+ var part=weatherDay()?sun:moon,inside='';
+ if(what==='clear')inside=part;
+ else if(what==='part')inside='<g transform="translate(-2 -2)">'+part+'</g><g fill="#e8f1ff22">'+cloud+'</g>';
+ else if(what==='cloud'||what==='fog')inside=cloud+(what==='fog'?'<path d="M10 34h25M15 38h20"/>':'');
+ else if(what==='rain')inside=cloud+rays;
+ else if(what==='snow')inside=cloud+flakes;
+ else if(what==='storm')inside=cloud+'<path d="M26 27l-7 9h7l-4 7"/>';
+ return '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g fill="none" stroke="#e8f0fc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+inside+'</g></svg>';
+}
+function updateWeatherIcon(){
+ var code=weatherCode,kind='cloud';
+ if(code===0)kind='clear';else if(code===1||code===2)kind='part';
+ else if(code>=45&&code<=48)kind='fog';
+ else if(code>=95)kind='storm';
+ else if(isSnow(code))kind='snow';
+ else if(isRain(code))kind='rain';
+ else if(code===3)kind='cloud';
+ var node=$('weather-icon');if(node){node.innerHTML=iconGraphic(kind);node.setAttribute('aria-label',fmtWeather(code)+(!weatherDay()?' v noci':''));}
+ if(code!==null)text('weather-description',fmtWeather(code)+' · Uherský Brod');
+}
 function getAutoTheme(){var d=new Date(),mo=d.getMonth(),day=d.getDate();if((mo===11&&day>=1)||(mo===0&&day<=6))return 'holiday';if(weatherCode!==null&&isSnow(weatherCode))return 'snow';if(weatherCode!==null&&isRain(weatherCode))return 'rain';return 'night';}
 function applyTheme(){actualTheme=getAutoTheme();shell.className='skin-'+actualTheme;}
 function loadWeather(){if(weatherLoading)return;weatherLoading=true;try{
- var x=new XMLHttpRequest();x.open('GET','https://api.open-meteo.com/v1/forecast?latitude=49.025&longitude=17.647&current=temperature_2m,weather_code&timezone=Europe%2FPrague',true);x.timeout=9000;
- x.onreadystatechange=function(){if(x.readyState!==4)return;weatherLoading=false;if(x.status!==200)return;try{var d=JSON.parse(x.responseText),w=d.current;if(!w||typeof w.temperature_2m!=='number')return;weatherTemp=w.temperature_2m;weatherCode=w.weather_code;text('temperature',Math.round(weatherTemp)+' °C');text('weather-icon',isSnow(weatherCode)?'❄':isRain(weatherCode)?'☂':weatherCode===0?'☀':'☁');applyTheme();}catch(ignore){}};
+ var x=new XMLHttpRequest();x.open('GET','https://api.open-meteo.com/v1/forecast?latitude=49.025&longitude=17.647&current=temperature_2m,weather_code,is_day&timezone=Europe%2FPrague',true);x.timeout=9000;
+ x.onreadystatechange=function(){if(x.readyState!==4)return;weatherLoading=false;if(x.status!==200)return;try{var d=JSON.parse(x.responseText),w=d.current;if(!w||typeof w.temperature_2m!=='number')return;weatherTemp=w.temperature_2m;weatherCode=w.weather_code;weatherIsDay=typeof w.is_day==='number'?w.is_day:null;text('temperature',Math.round(weatherTemp)+' °C');updateWeatherIcon();applyTheme();}catch(ignore){}};
  x.onerror=function(){weatherLoading=false;};x.ontimeout=function(){weatherLoading=false;};x.send(null);
  }catch(ignore){weatherLoading=false;}}
 function imageCandidate(imdb,size){return 'https://images.metahub.space/background/'+size+'/'+imdb+'/img';}
@@ -340,10 +434,33 @@ function showHero(i){
  var secondary=(typeof d.background==='string'&&/^https:\/\//.test(d.background)&&d.background!==hd)?d.background:'';
  artwork('hero-img',hd,'hero',imgTicket,secondary);
 }
+function posterUrl(imdb){return 'https://images.metahub.space/poster/medium/'+imdb+'/img';}
 function loadThumbnails(){
+ thumbGeneration++;
+ var generation=thumbGeneration;
  for(var i=0;i<movieData.length;i++){
-   var d=movieData[i];
-   artwork('thumb-'+i,safeBackground(d.background,d.imdb,'medium'),'thumb',0);
+   (function(slot,d){
+     var imageEl=$('thumb-'+slot);
+     if(!imageEl)return;
+     var expectedId=d.imdb;
+     var preferred=(typeof d.poster==='string'&&/^https:\/\//.test(d.poster))?d.poster:posterUrl(expectedId);
+     var alternative=posterUrl(expectedId);
+     var image=new Image(),triedFallback=false;
+     imageEl.setAttribute('data-imdb',expectedId);
+     imageEl.setAttribute('data-generation',String(generation));
+     imageEl.style.backgroundImage='linear-gradient(145deg,#5a6386,#202c47)';
+     image.onload=function(){
+       // Shared card DOM can be recycled while older images are still downloading.
+       if(generation!==thumbGeneration||imageEl.getAttribute('data-imdb')!==expectedId||imageEl.getAttribute('data-generation')!==String(generation))return;
+       imageEl.style.backgroundImage='url("'+image.src+'")';
+     };
+     image.onerror=function(){
+       if(generation!==thumbGeneration||imageEl.getAttribute('data-imdb')!==expectedId)return;
+       if(!triedFallback&&preferred!==alternative){triedFallback=true;image.src=alternative;return;}
+       imageEl.style.backgroundImage='linear-gradient(145deg,#545d83,#1b2846)';
+     };
+     image.src=preferred;
+   }(i,movieData[i]));
  }
 }
 function normalizeCatalog(m,type){
@@ -353,7 +470,7 @@ function normalizeCatalog(m,type){
  year=year?year[0]:'';
  var genres=Object.prototype.toString.call(m.genres)==='[object Array]'?m.genres.slice(0,2):[];
  return {id:m.id,imdb:m.id,type:t,title:String(m.name).slice(0,105),
-   year:year,background:m.background||'',
+   year:year,background:m.background||'',poster:m.poster||'',
    short:(genres.length?genres.join(' · '):t==='movie'?'Film':'Seriál')+(year?' · '+year:''),
    desc:(m.description||'Otevři informace a podrobnosti o tomto titulu v Nymind Cinema.').slice(0,250)};
 }
@@ -361,7 +478,7 @@ function fallbackCatalog(){
  var a=[];for(var i=0;i<fallbackPool.length;i++){
    var x=fallbackPool[i];a.push({id:x.imdb,imdb:x.imdb,type:x.type,title:x.title,
    short:(x.type==='series'?'Seriál':'Film')+' · '+x.year,desc:'Více informací a přehrávání najdeš v Nymind Cinema.',
-   year:x.year,background:''});
+   year:x.year,background:'',poster:''});
  }return a;
 }
 function seedFor(id,bucket){
@@ -396,7 +513,7 @@ function paintRecommendations(pool){
    b.setAttribute('data-pick',d.id);b.setAttribute('aria-label',d.title);
    var label=b.querySelector('.pick-bottom strong');if(label)label.textContent=d.title;
    var meta=b.querySelector('.pick-bottom small');if(meta)meta.textContent=d.short;
-   var img=b.querySelector('.pick-image');if(img){img.id='thumb-'+i;img.style.backgroundImage='';}
+   var img=b.querySelector('.pick-image');if(img){img.id='thumb-'+i;img.setAttribute('data-imdb',d.imdb);img.style.backgroundImage='linear-gradient(145deg,#545d83,#1b2846)';}
  }
  text('recs-title','Nový výběr pro tebe');
  var hint=document.querySelector('.recs-hint');if(hint)hint.textContent='↻ OBNOVIT VÝBĚR';
@@ -444,8 +561,30 @@ function refreshRecommendations(force){
  }
  fetchCatalog('movie',finished);fetchCatalog('series',finished);
 }
-function storeRecent(app){try{localStorage.setItem('nymind.cinematic.lastApp',app);}catch(ignore){}}
-function getRecent(){try{return localStorage.getItem('nymind.cinematic.lastApp')||'cinema';}catch(ignore){return 'cinema';}}
+function storeRecent(app){
+ if(!app||app==='modules')return;
+ try{
+   var history=JSON.parse(localStorage.getItem('nymind.cinematic.recent.v2')||'[]');
+   if(Object.prototype.toString.call(history)!=='[object Array]')history=[];
+   var output=[app];for(var i=0;i<history.length&&output.length<6;i++)if(history[i]!==app)output.push(history[i]);
+   localStorage.setItem('nymind.cinematic.recent.v2',JSON.stringify(output));
+ }catch(ignore){}
+}
+function getRecent(){
+ try{var list=JSON.parse(localStorage.getItem('nymind.cinematic.recent.v2')||'[]');if(Object.prototype.toString.call(list)==='[object Array]')return list;}catch(ignore){}
+ return [];
+}
+function openRecent(){
+ var rec=getRecent(),items=[];
+ for(var i=0;i<rec.length;i++){
+   for(var j=0;j<appDefinitions.length;j++){
+     if(appDefinitions[j].id===rec[i]){(function(id,label){items.push(option(label,'Znovu otevřít aplikaci',function(){openApp(id);}));}(rec[i],appDefinitions[j].name));break;}
+   }
+ }
+ if(!items.length)items.push(option('Zatím nic','Spusť některou z aplikací, pak se tu objeví.',closeModal));
+ items.push(option('Zpět','Domovská obrazovka',closeModal));
+ modal('Nedávné','Naposledy spuštěné','Historie aplikací otevřených z Nymind OS (nikoliv sledovaných filmů).',items);
+}
 function setFocus(zone,i){
  if(!zone)zone='apps';
  if(zone==='apps')selected.app=(i+appNodes.length)%appNodes.length;
@@ -458,7 +597,8 @@ function setFocus(zone,i){
  for(var b=0;b<navNodes.length;b++)modClass(navNodes[b],'active',zone==='nav'&&b===selected.nav);
  for(var c=0;c<pickNodes.length;c++)modClass(pickNodes[c],'selected',zone==='recs'&&c===selected.pick);
  for(var d=0;d<heroNodes.length;d++)modClass(heroNodes[d],'current',zone==='hero'&&d===selected.action);
- var node=zone==='apps'?appNodes[selected.app]:zone==='nav'?navNodes[selected.nav]:zone==='recs'?pickNodes[selected.pick]:zone==='pager'?pagerNodes[selected.pager]:heroNodes[selected.action];
+ modClass(refreshNode,'selected',zone==='refresh');
+ var node=zone==='apps'?appNodes[selected.app]:zone==='nav'?navNodes[selected.nav]:zone==='recs'?pickNodes[selected.pick]:zone==='pager'?pagerNodes[selected.pager]:zone==='refresh'?refreshNode:heroNodes[selected.action];
  if(node)try{node.focus();}catch(ignore){}
 }
 function option(name,subtitle,action){return {name:name,detail:subtitle||'',action:action};}
@@ -474,7 +614,7 @@ function drawModal(){var list=$('dialog-items');list.innerHTML='';
  text('dialog-page',pad(modalIndex+1)+' / '+pad(Math.max(1,modalOptions.length)));
 }
 function chooseModal(){var m=modalOptions[modalIndex];if(m&&m.action)m.action();}
-function closeModal(){modalVisible=false;modalKind='';$('overlay').className='overlay hidden';$('overlay').setAttribute('aria-hidden','true');setFocus(selected.zone,selected.zone==='apps'?selected.app:selected.zone==='nav'?selected.nav:selected.zone==='recs'?selected.pick:selected.zone==='pager'?selected.pager:selected.action);}
+function closeModal(){modalVisible=false;modalKind='';$('overlay').className='overlay hidden';$('overlay').setAttribute('aria-hidden','true');setFocus(selected.zone,selected.zone==='apps'?selected.app:selected.zone==='nav'?selected.nav:selected.zone==='recs'?selected.pick:selected.zone==='pager'?selected.pager:selected.zone==='refresh'?0:selected.action);}
 function status(msg){if(modalVisible)text('dialog-status',msg);else showToast(msg);}
 function matchesModule(m,repo){var full=(''+(m.fullName||'')).toLowerCase(),name=(''+(m.name||'')).toLowerCase(),needle=('romangazdik-web/'+repo).toLowerCase();return full.indexOf(needle)>=0||name.indexOf(needle)>=0;}
 function chooseStableModule(repo){var matches=[];for(var i=0;i<modules.length;i++)if(matchesModule(modules[i],repo))matches.push(modules[i]);if(!matches.length)return null;
@@ -549,7 +689,8 @@ function openPs5(){modal('PlayStation','Herní režim','PS5 je připojená na HD
 function openApp(id){storeRecent(id);if(id==='cinema')return launchRepo('StremioK');if(id==='live')return launchRepo('tvpin');if(id==='tube')return launchRepo('TizenTube-MojeTV');if(id==='radio')return openRadio();if(id==='ps5')return openPs5();if(id==='modules')return openAllModules();}
 function openMovie(m){if(m&&/^tt[0-9]{6,10}$/.test(m.imdb||''))return launchRepo('StremioK',m);launchRepo('StremioK');}
 function openInfo(){openMovie(currentHeroMeta);}
-function doNav(id){if(id==='home'){closeModal();setFocus('apps',0);return;}if(id==='search')return modal('Hledat','Co hledáš?','Vyhledávání filmů a seriálů je dostupné v Nymind Cinema.',[option('Hledat v Nymind Cinema','Otevřít aplikaci Cinema',function(){launchRepo('StremioK');}),option('Zavřít','Vrátit se domů',closeModal)]);if(id==='grid')return openQuick();if(id==='game')return openPs5();}
+function freshSelection(){refreshRecommendations(true);showToast('Doporučení byla obměněna.');}
+function doNav(id){if(id==='home'){closeModal();showHero(0);setFocus('apps',0);return;}if(id==='search')return modal('Hledat','Co hledáš?','Vyhledávání filmů a seriálů otevře Nymind Cinema.',[option('Otevřít vyhledávání v Cinema','Přejít do filmového katalogu',function(){launchRepo('StremioK');}),option('Zpět','Vrátit se domů',closeModal)]);if(id==='recent')return openRecent();if(id==='discover'){freshSelection();setFocus('recs',0);return;}}
 function handleClick(node,fn){if(node)node.onclick=fn;}
 function handleRemote(e){
  var code=e.keyCode||e.which||0,key=e.key||'';
@@ -569,7 +710,9 @@ function handleRemote(e){
    if(selected.zone==='apps')return openApp(appDefinitions[selected.app].id);
    if(selected.zone==='nav')return doNav(navNodes[selected.nav].getAttribute('data-nav'));
    if(selected.zone==='recs')return openMovie(movieData[selected.pick]);
-   if(selected.zone==='hero'||selected.zone==='pager')return openMovie(currentHeroMeta);
+   if(selected.zone==='refresh'){freshSelection();return;}
+   if(selected.zone==='hero')return selected.action===0?launchRepo('StremioK'):openMovie(currentHeroMeta);
+   if(selected.zone==='pager')return openMovie(currentHeroMeta);
  }
  if(selected.zone==='nav'){
    if(code===37)return setFocus('nav',selected.nav-1);
@@ -594,8 +737,13 @@ function handleRemote(e){
    if(code===40){setFocus('recs',Math.min(selected.app,3));showHero(selected.pick);return;}
  }
  else if(selected.zone==='recs'){
+   if(code===39&&selected.pick===pickNodes.length-1)return setFocus('refresh',0);
    if(code===37||code===39){setFocus('recs',selected.pick+(code===39?1:-1));showHero(selected.pick);return;}
    if(code===38)return setFocus('apps',Math.min(selected.pick,5));
+ }
+ else if(selected.zone==='refresh'){
+   if(code===37||code===40)return setFocus('recs',pickNodes.length-1);
+   if(code===38)return setFocus('nav',3);
  }
 }
 function registerKeys(){try{if(window.tizen&&tizen.tvinputdevice){var keys=['ColorF0Red','ColorF1Green','ColorF3Blue'];for(var i=0;i<keys.length;i++)try{tizen.tvinputdevice.registerKey(keys[i]);}catch(ignore){}}}catch(ignore){}}
@@ -603,8 +751,8 @@ for(var n=0;n<appNodes.length;n++){(function(i){handleClick(appNodes[i],function
 for(var j=0;j<navNodes.length;j++){(function(i){handleClick(navNodes[i],function(){setFocus('nav',i);doNav(navNodes[i].getAttribute('data-nav'));});}(j));}
 for(var k=0;k<pickNodes.length;k++){(function(i){handleClick(pickNodes[i],function(){setFocus('recs',i);openMovie(movieData[i]);});}(k));}
 for(var pi=0;pi<pagerNodes.length;pi++){(function(i){handleClick(pagerNodes[i],function(){showHero(i);setFocus('pager',i);});}(pi));}
-for(var l=0;l<heroNodes.length;l++){(function(i){handleClick(heroNodes[i],function(){setFocus('hero',i);openMovie(currentHeroMeta);});}(l));}
-var refreshHint=document.querySelector('.recs-hint');if(refreshHint){refreshHint.onclick=function(){refreshRecommendations(true);};refreshHint.style.cursor='pointer';}
+for(var l=0;l<heroNodes.length;l++){(function(i){handleClick(heroNodes[i],function(){setFocus('hero',i);if(i===0)launchRepo('StremioK');else openMovie(currentHeroMeta);});}(l));}
+if(refreshNode){refreshNode.onclick=function(){setFocus('refresh',0);freshSelection();};}
 window.addEventListener('keydown',handleRemote,true);window.addEventListener('keypress',handleRemote,true);window.addEventListener('keyup',handleRemote,true);
 window.addEventListener('resize',fit,false);
 registerKeys();fit();updateClock();applyTheme();recPool=fallbackCatalog();paintRecommendations(recPool);setFocus('apps',0);refreshRecommendations(false);
