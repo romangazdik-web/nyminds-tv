@@ -1,7 +1,7 @@
 {
   "name": "nyminds-tv",
-  "version": "6.1.0",
-  "description": "Nymind OS 6.1 CINEMATIC: compact top navigation replaces left panel; four interactive film indicators; Full HD fanart follows the selected recommendation, starting with the first of four; yellow remote key disabled. Auto seasonal atmospheres, app switching, IPTV and Cinema preserved.",
+  "version": "6.2.0",
+  "description": "Nymind OS 6.2 CINEMATIC: smarter day/night weather, clean cinematic hero layout, true Cinemeta poster-to-title association, functional search/refresh/recent, modern playful app marks and official PS5 logo, no unnecessary UI. Preserves main module identity and installed apps.",
   "packageType": "app",
   "appName": "Nymind OS",
   "appPath": "cinematic/index.html",
