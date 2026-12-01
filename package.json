@@ -1,7 +1,7 @@
 {
   "name": "nyminds-tv",
-  "version": "6.2.0",
-  "description": "Nymind OS 6.2 CINEMATIC: smarter day/night weather, clean cinematic hero layout, true Cinemeta poster-to-title association, functional search/refresh/recent, modern playful app marks and official PS5 logo, no unnecessary UI. Preserves main module identity and installed apps.",
+  "version": "6.3.0",
+  "description": "Nymind OS 6.3 CINEMATIC Quiet Vice: refined deep-dark film UI with subtle turquoise, simple 1-color app icons, smoother hero fanart, calm occasional Christmas accents, larger clock, interactive Signál Rádio live song panel and real ESPN football/NHL fixtures via hourly GitHub cache. Original module identity retained.",
   "packageType": "app",
   "appName": "Nymind OS",
   "appPath": "cinematic/index.html",

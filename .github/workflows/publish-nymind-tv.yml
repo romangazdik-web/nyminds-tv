@@ -27,14 +27,14 @@ jobs:
           from pathlib import Path
           import re, json, subprocess
           p=json.loads(Path('package.json').read_text())
-          assert p['version']=='6.2.0',p['version']
+          assert p['version']=='6.3.0',p['version']
           assert p['packageType']=='app'
           assert p['appPath']=='cinematic/index.html'
           assert p['name']=='nyminds-tv'
           assert 'cinematic/' in p['files']
           assert 'ColorF2Yellow' not in p['keys']
           h=Path('cinematic/index.html').read_text()
-          assert '<title>Nymind OS 6.2 · CINEMATIC</title>' in h
+          assert '<title>Nymind OS 6.3 · CINEMATIC</title>' in h
           assert '<style id="cinematic-inline-core">' in h
           assert '<script id="cinematic-inline-controller">' in h
           assert 'data:image/jpeg;base64,' in h
@@ -43,6 +43,19 @@ jobs:
           assert 'function launchInstalled(mod,target)' in h
           assert 'function refreshRecommendations(force)' in h
           assert 'function openMovie(m)' in h
+          assert 'id="smart-panel"' in h
+          assert 'id="now-radio"' in h
+          assert 'id="football-lines"' in h and 'id="nhl-lines"' in h
+          assert 'function fetchRadioMetadata()' in h
+          assert 'function loadSports(force)' in h
+          assert 'function loadSportsDirect(force)' in h
+          assert '@main/data/sports.json' in h
+          assert 'function openSports()' in h
+          assert '#scene-shade:after{display:none!important' in h
+          assert 'skin-holiday.festive' in h
+          sports=json.loads(Path('data/sports.json').read_text())
+          assert isinstance(sports['football'],list) and isinstance(sports['nhl'],list)
+          subprocess.run(['python3','-m','py_compile','scripts/update-sports.py'],check=True)
           assert 'class="profile"' not in h
           assert '<div class="remote-hint"' not in h
           assert 'id="recs-refresh"' in h
@@ -55,7 +68,7 @@ jobs:
           assert 'PlayStation_5_logo_and_wordmark.svg.png' in h
           assert 'id="hero-poster"' in h
           assert 'function tryHeroMetadata(d,ticket)' in h
-          assert 'data-nav="recent"' in h and 'data-nav="discover"' in h
+          assert 'data-nav="live"' in h and 'data-nav="sport"' in h and 'data-nav="discover"' in h
           assert 'data-nav="game"' not in h and 'data-nav="grid"' not in h
           assert '<aside id="side"' not in h
           assert 'id="navigation" aria-label="Navigace Nymind OS"' in h
@@ -75,7 +88,7 @@ jobs:
               subprocess.run(['node','--check',str(file)],check=True)
           legacy=Path('app/index.html').read_text()
           assert 'cinematic/index.html' in legacy
-          print('Validated Nymind OS 6.2, TV inline assets, catalog rotation and IMDb title handoff.')
+          print('Validated Nymind OS 6.3, TV inline assets, catalog rotation and IMDb title handoff.')
           PY
       - name: Render CINEMATIC 1920x1080 regression screenshot
         shell: bash
@@ -83,12 +96,12 @@ jobs:
           set -euo pipefail
           CHROME="$(command -v google-chrome || command -v chromium || true)"
           test -n "$CHROME"
-          "$CHROME" --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --hide-scrollbars --window-size=1920,1080 --virtual-time-budget=3000 --screenshot="$PWD/nymind-os-6.2.png" "file://$PWD/cinematic/index.html" >/tmp/nymind6-chrome.log 2>&1 || { tail -n 60 /tmp/nymind6-chrome.log; exit 1; }
-          test -s nymind-os-6.2.png
+          "$CHROME" --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --hide-scrollbars --window-size=1920,1080 --virtual-time-budget=3000 --screenshot="$PWD/nymind-os-6.3.png" "file://$PWD/cinematic/index.html" >/tmp/nymind6-chrome.log 2>&1 || { tail -n 60 /tmp/nymind6-chrome.log; exit 1; }
+          test -s nymind-os-6.3.png
       - uses: actions/upload-artifact@v4
         with:
-          name: nymind-os-6-2-full-hd
-          path: nymind-os-6.2.png
+          name: nymind-os-6-3-full-hd
+          path: nymind-os-6.3.png
           if-no-files-found: error
       - name: Publish tag and GitHub release
         env:
@@ -106,7 +119,7 @@ jobs:
             git push origin "refs/tags/${TAG}"
           fi
           if ! gh release view "${TAG}" >/dev/null 2>&1; then
-            gh release create "${TAG}" --target "${GITHUB_SHA}" --title "Nymind OS ${TAG} • CINEMATIC" --notes "Nymind OS 6.2: remove unused R profile, real day/night weather SVG icons, remove all fullscreen snowfall, fix hero button overlap, eliminate mismatched film poster races by IMDb ID and poster URLs, show sharp hero poster fallback, functioning Refresh button, new top navigation (Home/Search/Recent/New picks) with TV search, playful custom app icons and the genuine PS5 wordmark. Existing Cinema/IPTV/TizenTube navigation preserved. Rollback: v6.1.0."
+            gh release create "${TAG}" --target "${GITHUB_SHA}" --title "Nymind OS ${TAG} • Quiet Vice CINEMATIC" --notes "Nymind OS 6.3: redesigned TV home inspired by the approved mockup with restrained GTA turquoise, quieter black/navy app tiles and simple white icons, the original PS5 logo, 60px clock, smoother cinematic hero gradient and full-width movie artworks. Added dark interactive now-playing Signál Rádio metadata and real football-then-NHL reminder. Sports data comes from ESPN and refreshes hourly using a same-origin GitHub JSON cache with CDN fallback (no imaginary scores). Occasional subtle Christmas decoration, no falling snow. Existing Cinema/IPTV/TizenTube navigation preserved. Rollback: v6.2.0."
           fi
       - name: Purge stable launcher CDN and legacy redirect
         shell: bash
@@ -114,11 +127,11 @@ jobs:
           set -euo pipefail
           VERSION="$(node -p "require('./package.json').version")"
           for REV in "" "@main" "@latest" "@v$VERSION"; do
-            for FILE in package.json cinematic/index.html app/index.html; do
+            for FILE in package.json cinematic/index.html app/index.html data/sports.json; do
               URL="https://purge.jsdelivr.net/gh/romangazdik-web/nyminds-tv$REV/$FILE"
               echo "$URL"
               curl --max-time 15 -fsSL "$URL" || echo "Purge may be rate-limited: $URL"
               echo
             done
           done
-          echo "Nymind OS 6.2 stable launcher CDN purge finished."
+          echo "Nymind OS 6.3 stable launcher CDN purge finished."

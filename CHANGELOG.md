@@ -1,5 +1,19 @@
 # Nymind OS – CHANGELOG
 
+## v6.3.0 — 1. prosince 2026
+
+- **Nové „Quiet Vice“ prostředí:** tmavé filmové pozadí s jemnými tyrkysovými, lehce korálovými akcenty bez přehnaných efektů. Plynulejší delší gradient pod řadu aplikací; zachované čtyři funkční filmové přepínače.
+- **Aplikace:** všechny běžné ikony jsou jednoduché bílé kontury na tlumených tmavých kartách. PS5 zachovává originální logo a textovou zálohu. Aktivní karta má decentní tyrkysové zvýraznění.
+- **Horní navigace:** Domů, Hledat, TV, Sport a Nový výběr; odstraněné rušivé bílé obrysy. Hodiny jsou výrazně větší.
+- **Pravý tmavý panel:** Signál Rádio nabízí skutečná právě hraná jména skladby a interpreta přes PLAY.CZ OnAir (když data nelze načíst, zobrazuje to zřetelně). Tlačítko umožňuje zapnout či pozastavit stream. Sport ukazuje dnešní nejdůležitější fotbalové soutěže a následně NHL, české časy a dostupná živá/final skóre.
+- **Spolehlivý sport:** hodinový GitHub Actions proces stahuje skutečný rozpis z ESPN a publikuje `data/sports.json`. TV načítá stejnooriginový JSON, případně CDN zálohu a až nakonec přímý zdroj, takže nemusí mít povolený CORS přístup ke sportovním API.
+- **Vánoční nálada:** jen velmi jemná výzdoba o prosincových víkendech nebo 23.–26. prosince, bez padajícího sněhu přes celou televizi.
+- **Spodní filmové karty:** plnoplošné široké obrázky odpovídající IMDb ID vybraného titulu; při chybě správný plakát nebo tmavý neutralní pozadí, žádné záměny filmů.
+- **Kompatibilita:** HTML/CSS/JavaScript v jednom dokumentu; ES5 pro Samsung Tizen 3 / Chromium 47, původní modul a ostatní aplikace zachovány.
+- **Ověření:** GitHub Actions syntax/validace, 1920×1080 headless render, PLAY.CZ a ESPN API smoke test i same-origin sportovní JSON. Reálné ovládání musí ještě potvrdit Samsung TV.
+- **Rollback:** oficiální vydání `v6.2.0`.
+
+---
 ## v6.2.0 — 1. prosince 2026
 
 - **Nové horní ovládání:** odstraněny duplicitní položky PS5 a Aplikace; nyní Domů, Hledat, Nedávné a Nový výběr. Hledat nabízí zadání názvu přes TV klávesnici a výsledky Cinemeta, Nedávné ukazuje aplikace skutečně spuštěné z Nymind OS.
