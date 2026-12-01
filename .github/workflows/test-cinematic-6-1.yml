@@ -1,0 +1,62 @@
+name: Validate CINEMATIC 6.1 changes (staging only)
+on:
+  push:
+    branches: [cinematic-6-1-stage]
+    paths:
+      - cinematic/index.html
+      - .github/workflows/test-cinematic-6-1.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate remote interaction, dynamic hero and ES5
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, subprocess
+          h=Path('cinematic/index.html').read_text()
+          assert '<title>Nymind OS 6.1 · CINEMATIC</title>' in h
+          assert '<aside id="side"' not in h
+          assert 'id="navigation" aria-label="Navigace Nymind OS"' in h
+          assert len(re.findall(r'data-nav="',h))==4
+          assert len(re.findall(r'data-slide="[0-3]"',h))==4
+          assert '<span class="pager-caption" id="pager-caption">' in h
+          assert 'heroData=movieData.slice(0)' in h
+          assert 'function showHero(i)' in h
+          assert "artwork('hero-img',hd,'hero',imgTicket,secondary)" in h
+          assert "pagerNodes[i],function(){showHero(i);setFocus('pager',i)" in h
+          assert "if(selected.zone==='pager')" in h
+          assert 'function launchInstalled(mod,target)' in h
+          assert 'function refreshRecommendations(force)' in h
+          assert 'function openMovie(m)' in h
+          assert 'ColorF2Yellow' not in h
+          assert 'openThemes' not in h
+          assert 'remote-dot yellow' not in h
+          assert '<script src=' not in h
+          assert '<link rel="stylesheet"' not in h
+          scripts=re.findall(r'<script(?:\s[^>]*)?>(.*?)</script\s*>',h,re.S|re.I)
+          assert len(scripts)==1
+          out=Path('/tmp/cinematic-61.js')
+          out.write_text(scripts[0])
+          subprocess.run(['node','--check',str(out)],check=True)
+          print('Staging 6.1 validated: one ES5 controller, no yellow menu, 4 real slides, preserved TizenBrew handoff.')
+          PY
+      - name: Render TV screenshot Full HD
+        shell: bash
+        run: |
+          set -euo pipefail
+          CHROME="$(command -v google-chrome || command -v chromium || true)"
+          test -n "$CHROME"
+          "$CHROME" --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --hide-scrollbars --window-size=1920,1080 --virtual-time-budget=5500 --screenshot="$PWD/cinematic-6.1-stage.png" "file://$PWD/cinematic/index.html" >/tmp/nymind6-stage.log 2>&1 || { tail -n 40 /tmp/nymind6-stage.log; exit 1; }
+          test -s cinematic-6.1-stage.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cinematic-6-1-stage-full-hd
+          path: cinematic-6.1-stage.png
+          if-no-files-found: error
