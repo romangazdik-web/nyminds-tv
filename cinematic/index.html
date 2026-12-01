@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <meta name="theme-color" content="#080d1c">
-<title>Nymind OS 6.3 · CINEMATIC</title>
+<title>Nymind OS 6.4 · CINEMATIC</title>
 
 
 <style id="cinematic-inline-core">
@@ -391,15 +391,7 @@ html,body{background:#050a14!important}
       <div class="hero-pager" id="hero-pager" aria-label="Přepínání čtyř doporučených titulů"><span class="pager-caption" id="pager-caption">FILM 01 / 04</span><button type="button" class="pager-dot active" data-slide="0" aria-label="První film"></button><button type="button" class="pager-dot" data-slide="1" aria-label="Druhý film"></button><button type="button" class="pager-dot" data-slide="2" aria-label="Třetí film"></button><button type="button" class="pager-dot" data-slide="3" aria-label="Čtvrtý film"></button></div>
     </section>
     
-  <div id="seasonal-corner" aria-hidden="true">
-    <svg viewBox="0 0 245 92" xmlns="http://www.w3.org/2000/svg">
-      <g fill="none" stroke-linecap="round">
-        <path d="M0 5 C56 18 94 28 207 4" stroke="#314c40" stroke-width="5"/>
-        <path d="M15 8l-5 34 21-27M29 14l-2 34 23-31M46 15l-1 35 20-30M63 16l3 30 15-29M85 17l-2 28 19-24M116 15l-6 22 17-25M139 12l-4 19 14-22" stroke="#557a5e" stroke-width="8" opacity=".8"/>
-        <circle cx="18" cy="23" r="4" fill="#e1ae6d"/><circle cx="60" cy="18" r="4" fill="#ffd7a3"/><circle cx="93" cy="17" r="3" fill="#efb2a1"/><circle cx="126" cy="13" r="4" fill="#f3d9b0"/>
-      </g>
-    </svg>
-  </div>
+  <div id="seasonal-corner" class="seasonal-hidden" aria-hidden="true"><div id="seasonal-art"></div><span id="seasonal-caption"></span></div>
   <div id="smart-panel" role="group" aria-label="Rádio a dnešní sport">
     <button id="now-radio" class="panel-radio" type="button" aria-label="Rádio Signál: přehrát nebo pozastavit">
       <span class="panel-station-icon" aria-hidden="true">♫</span>
@@ -531,8 +523,58 @@ function updateWeatherIcon(){
  if(code!==null)text('weather-description',fmtWeather(code)+' · Uherský Brod');
 }
 function getAutoTheme(){var d=new Date(),mo=d.getMonth(),day=d.getDate();if((mo===11&&day>=1)||(mo===0&&day<=6))return 'holiday';if(weatherCode!==null&&isSnow(weatherCode))return 'snow';if(weatherCode!==null&&isRain(weatherCode))return 'rain';return 'night';}
-function isFestiveDay(){var d=new Date(),mo=d.getMonth(),day=d.getDate();return (mo===11&&(day>=23&&day<=26||d.getDay()===0||d.getDay()===6))||(mo===0&&day===1);}
-function applyTheme(){actualTheme=getAutoTheme();shell.className='skin-'+actualTheme+(actualTheme==='holiday'&&isFestiveDay()?' festive':'');}
+/* Calendar-driven ornaments: Samsung 2017 compatible, no animation across the screen. */
+function easterSunday(y){
+ var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),
+ g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,
+ l=(32+2*e+2*i-h-k+700)%7,m=Math.floor((a+11*h+22*l)/451),v=h+l-7*m+114;
+ return new Date(y,Math.floor(v/31)-1,v%31+1,12);
+}
+function getSeasonalTheme(date){
+ var mo=date.getMonth()+1,day=date.getDate(),y=date.getFullYear();
+ if(mo===12&&day<=26){var w=Math.min(4,Math.floor((day-1)/7)+1);
+   return {id:'advent'+w,label:'ADVENT '+['I.','II.','III.','IV.'][w-1]+' TÝDEN'};}
+ if(mo===12&&day>=27||mo===1&&day<=3)return {id:'newyear',label:'NOVÝ ROK'};
+ if(mo===1&&day>=4&&day<=6)return {id:'kings',label:'TŘI KRÁLOVÉ'};
+ if(mo===2&&day>=11&&day<=14)return {id:'heart',label:'VALENTÝN'};
+ var easter=easterSunday(y),today=new Date(y,mo-1,day,12),diff=Math.round((today.getTime()-easter.getTime())/86400000);
+ if(diff>=-7&&diff<=1)return {id:'easter',label:'VELIKONOCE'};
+ if(mo===10&&day>=24&&day<=31)return {id:'halloween',label:'HALLOWEEN'};
+ if(mo===9&&day>=20||mo===10&&day<=20)return {id:'autumn',label:'PODZIM'};
+ if(mo===3&&day>=20&&day<=26)return {id:'spring',label:'VÍTÁME JARO'};
+ if(mo===6&&day>=20&&day<=26)return {id:'summer',label:'LÉTO'};
+ if(mo===1&&day>=15&&day<=21)return {id:'winter',label:'ZIMNÍ ČAS'};
+ return null;
+}
+function seasonalDrawing(key){
+ var p='',leaf='<path d="M5 8Q31 3 58 13Q75 17 95 8" stroke="#688567" stroke-width="4" fill="none"/>'+
+ '<path d="M18 10l-11 20 17-11M35 10l-9 24 20-18M55 15l-6 21 18-17M74 13l-2 17 14-17" stroke="#7ea37a" stroke-width="5" stroke-linecap="round" fill="none"/>';
+ if(key==='advent1')p=leaf+'<path d="M51 15v20" stroke="#ebcc91" stroke-width="2"/><circle cx="51" cy="55" r="20" fill="#a6404c" stroke="#ebbe8f" stroke-width="3"/><circle cx="51" cy="55" r="13" fill="none" stroke="#e9a98b" stroke-width="2"/><path d="M43 40q8-11 16 0" stroke="#fff1d2" stroke-width="3" fill="none"/><circle cx="44" cy="49" r="3" fill="#fff2cc"/>';
+ else if(key==='advent2')p=leaf+'<path d="M51 14v20" stroke="#e9c78d" stroke-width="2"/><path d="M50 35 58 51 77 53 63 65 67 83 50 75 33 83 37 65 23 53 42 51Z" fill="#e0b56d" stroke="#ffdda6" stroke-width="2"/><circle cx="19" cy="47" r="3" fill="#f3c98d"/><circle cx="81" cy="40" r="3" fill="#f3c98d"/>';
+ else if(key==='advent3')p=leaf+'<path d="M35 14v26M67 15v24" stroke="#e8ce9a" stroke-width="2"/><path d="M19 66q3-25 16-28 15 1 17 28zM49 66q2-26 16-28 16 1 18 28Z" fill="#e2aa59" stroke="#ffdd9e" stroke-width="2"/><circle cx="35" cy="69" r="5" fill="#ffd9ad"/><circle cx="65" cy="69" r="5" fill="#ffd9ad"/><path d="M48 33c-12-17-24-9-11 1l11 6c13-23 27-18 17-4l-17 4Z" fill="#b94854"/>';
+ else if(key==='advent4')p=leaf+'<path d="M51 16v18" stroke="#f3d9ad" stroke-width="2"/><path d="M38 43q-9-3-10 7-1 8 8 10l-4 13q5 7 11 2l8-8 9 8q6 4 10-3l-5-13q12-3 7-12-5-8-13-3-2-12-10-12-8 0-11 11Z" fill="#ae704e" stroke="#e3b58a" stroke-width="3"/><path d="M41 49q10 8 20 0M41 65l3 5M60 66l-3 5" stroke="#ffefdf" stroke-width="3" fill="none"/><circle cx="45" cy="44" r="2" fill="#fff"/><circle cx="56" cy="44" r="2" fill="#fff"/>';
+ else if(key==='halloween')p='<path d="M50 17q-7-10 4-16M50 18q-12-12-24-4" stroke="#89a672" stroke-width="5" fill="none"/><ellipse cx="50" cy="55" rx="35" ry="28" fill="#d77d33" stroke="#f4b65d" stroke-width="3"/><path d="M34 30Q17 52 33 78M67 30Q82 53 66 78" stroke="#b65d28" stroke-width="4" fill="none"/><path d="m31 51 9-9 8 12zm20 2 9-11 8 10Z" fill="#281927"/><path d="M29 64q21 19 42 0l-7 11-10-5-7 5-10-5Z" fill="#281927"/>';
+ else if(key==='easter')p='<path d="M11 75Q42 36 83 12M18 63l-9-19M27 50l-5-20M52 34l11-19" stroke="#afbc8d" stroke-width="4" fill="none"/><ellipse cx="37" cy="60" rx="19" ry="25" fill="#bc8db8" stroke="#f7cce1" stroke-width="3"/><ellipse cx="68" cy="58" rx="19" ry="25" fill="#77b8a9" stroke="#cef2d9" stroke-width="3"/><path d="M21 58q17-13 33 0M21 68q17-12 33 0M51 56q17-15 33 0M51 68q17-12 33 0" stroke="#fff4e1" stroke-width="4" fill="none"/>';
+ else if(key==='newyear'||key==='kings')p='<path d="M50 5v75M12 43h77M24 17l52 52M77 16 24 70" stroke="#d2a968" stroke-width="3"/><path d="M50 24 57 42 75 45 58 56 60 76 50 67 39 76 42 56 24 45 43 42Z" fill="#f1c97e" stroke="#ffebbc" stroke-width="2"/><circle cx="14" cy="15" r="3" fill="#ffdec0"/>';
+ else if(key==='heart')p='<path d="M50 76C11 48 13 27 30 23q13-3 20 12 7-15 20-12 18 4 20 24Q87 59 50 76Z" fill="#c56c82" stroke="#ffc3c2" stroke-width="3"/><path d="M35 35q-8 2-8 13" stroke="#fff1ea" stroke-width="4" fill="none" stroke-linecap="round"/>';
+ else if(key==='autumn')p='<path d="M25 14q-4 32 19 56M75 10Q66 39 44 70" stroke="#9e8d70" stroke-width="3" fill="none"/><path d="M21 15q21 3 25 27Q17 38 21 15Z" fill="#ce824b"/><path d="M80 10Q62 14 55 38 79 31 80 10Z" fill="#e2a35f"/><path d="M43 43Q66 57 43 79 31 63 43 43Z" fill="#a36c52"/>';
+ else if(key==='spring')p='<path d="M48 37v45M48 64Q26 48 19 57q3 14 29 15M48 65q21-24 34-13-6 14-34 20" fill="#6ba588" stroke="#8ac4a2" stroke-width="2"/><path d="M48 40Q28 19 38 11q10-8 16 13 14-20 23-10 7 11-18 29Z" fill="#d7a4be" stroke="#ffe0e8" stroke-width="3"/>';
+ else if(key==='summer')p='<circle cx="50" cy="45" r="24" fill="#e8ba6e" stroke="#ffe0ab" stroke-width="3"/><path d="M50 6v10M50 74v10M11 45h11M78 45h11M22 18l8 8M70 65l8 8M22 75l8-8M70 24l8-8" stroke="#edcb88" stroke-width="4"/>';
+ else if(key==='winter')p='<path d="M50 9v74M14 46h72M25 21l50 50M76 21 25 71" stroke="#b0dbe7" stroke-width="4"/><path d="M42 16l8 8 8-8M42 76l8-9 8 9M19 38l9 8-9 9M81 38l-9 8 9 9" stroke="#d6f1f5" stroke-width="3" fill="none"/>';
+ return '<svg viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+p+'</svg>';
+}
+var activeSeasonKey='';
+function updateSeasonalDecoration(){
+ var holder=$('seasonal-corner'),art=$('seasonal-art'),caption=$('seasonal-caption');
+ if(!holder||!art||!caption)return;
+ var selection=getSeasonalTheme(new Date()),id=selection?selection.id:'none';
+ if(id===activeSeasonKey)return;
+ activeSeasonKey=id;
+ if(!selection){holder.className='seasonal-hidden';art.innerHTML='';caption.textContent='';return;}
+ art.innerHTML=seasonalDrawing(selection.id);caption.textContent=selection.label;
+ holder.className='seasonal-active seasonal-'+selection.id;
+}
+function applyTheme(){actualTheme=getAutoTheme();shell.className='skin-'+actualTheme;updateSeasonalDecoration();}
 function loadWeather(){if(weatherLoading)return;weatherLoading=true;try{
  var x=new XMLHttpRequest();x.open('GET','https://api.open-meteo.com/v1/forecast?latitude=49.025&longitude=17.647&current=temperature_2m,weather_code,is_day&timezone=Europe%2FPrague',true);x.timeout=9000;
  x.onreadystatechange=function(){if(x.readyState!==4)return;weatherLoading=false;if(x.status!==200)return;try{var d=JSON.parse(x.responseText),w=d.current;if(!w||typeof w.temperature_2m!=='number')return;weatherTemp=w.temperature_2m;weatherCode=w.weather_code;weatherIsDay=typeof w.is_day==='number'?w.is_day:null;text('temperature',Math.round(weatherTemp)+' °C');updateWeatherIcon();applyTheme();}catch(ignore){}};
