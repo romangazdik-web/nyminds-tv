@@ -443,7 +443,7 @@ var $=function(id){return document.getElementById(id);};
 var shell=$('os'), appNodes=document.querySelectorAll('#apps .app-tile'),
     navNodes=document.querySelectorAll('#navigation .nav-button'),pickNodes=document.querySelectorAll('#recs .pick'),pagerNodes=document.querySelectorAll('#hero-pager .pager-dot'),refreshNode=$('recs-refresh');
 var heroNodes=document.querySelectorAll('.hero-actions .button');
-var selected={zone:'apps',app:0,nav:0,pick:0,action:0,pager:0};
+var selected={zone:'apps',app:0,nav:0,pick:0,action:0,pager:0,widget:0};
 var modalKind='', modalOptions=[], modalIndex=0, modalVisible=false, switching=false, running=false;
 var theme='auto', actualTheme='night', weatherCode=null, weatherTemp=null, weatherLoading=false;
 var modules=[], moduleWaiters=[], moduleRequesting=false;
@@ -528,7 +528,8 @@ function updateWeatherIcon(){
  if(code!==null)text('weather-description',fmtWeather(code)+' · Uherský Brod');
 }
 function getAutoTheme(){var d=new Date(),mo=d.getMonth(),day=d.getDate();if((mo===11&&day>=1)||(mo===0&&day<=6))return 'holiday';if(weatherCode!==null&&isSnow(weatherCode))return 'snow';if(weatherCode!==null&&isRain(weatherCode))return 'rain';return 'night';}
-function applyTheme(){actualTheme=getAutoTheme();shell.className='skin-'+actualTheme;}
+function isFestiveDay(){var d=new Date(),mo=d.getMonth(),day=d.getDate();return (mo===11&&(day>=23&&day<=26||d.getDay()===0||d.getDay()===6))||(mo===0&&day===1);}
+function applyTheme(){actualTheme=getAutoTheme();shell.className='skin-'+actualTheme+(actualTheme==='holiday'&&isFestiveDay()?' festive':'');}
 function loadWeather(){if(weatherLoading)return;weatherLoading=true;try{
  var x=new XMLHttpRequest();x.open('GET','https://api.open-meteo.com/v1/forecast?latitude=49.025&longitude=17.647&current=temperature_2m,weather_code,is_day&timezone=Europe%2FPrague',true);x.timeout=9000;
  x.onreadystatechange=function(){if(x.readyState!==4)return;weatherLoading=false;if(x.status!==200)return;try{var d=JSON.parse(x.responseText),w=d.current;if(!w||typeof w.temperature_2m!=='number')return;weatherTemp=w.temperature_2m;weatherCode=w.weather_code;weatherIsDay=typeof w.is_day==='number'?w.is_day:null;text('temperature',Math.round(weatherTemp)+' °C');updateWeatherIcon();applyTheme();}catch(ignore){}};
@@ -613,28 +614,27 @@ function loadThumbnails(){
  thumbGeneration++;
  var generation=thumbGeneration;
  for(var i=0;i<movieData.length;i++){
-   (function(slot,d){
-     var imageEl=$('thumb-'+slot);
-     if(!imageEl)return;
-     var expectedId=d.imdb;
-     var preferred=(typeof d.poster==='string'&&/^https:\/\//.test(d.poster))?d.poster:posterUrl(expectedId);
-     var alternative=posterUrl(expectedId);
-     var image=new Image(),triedFallback=false;
-     imageEl.setAttribute('data-imdb',expectedId);
-     imageEl.setAttribute('data-generation',String(generation));
-     imageEl.style.backgroundImage='linear-gradient(145deg,#5a6386,#202c47)';
-     image.onload=function(){
-       // Shared card DOM can be recycled while older images are still downloading.
-       if(generation!==thumbGeneration||imageEl.getAttribute('data-imdb')!==expectedId||imageEl.getAttribute('data-generation')!==String(generation))return;
-       imageEl.style.backgroundImage='url("'+image.src+'")';
-     };
-     image.onerror=function(){
-       if(generation!==thumbGeneration||imageEl.getAttribute('data-imdb')!==expectedId)return;
-       if(!triedFallback&&preferred!==alternative){triedFallback=true;image.src=alternative;return;}
-       imageEl.style.backgroundImage='linear-gradient(145deg,#545d83,#1b2846)';
-     };
-     image.src=preferred;
-   }(i,movieData[i]));
+  (function(slot,d){
+   var imageEl=$('thumb-'+slot);
+   if(!imageEl)return;
+   var expectedId=d.imdb;
+   var fallback=(typeof d.poster==='string'&&/^https:\/\//.test(d.poster))?d.poster:posterUrl(expectedId);
+   var preferred=(typeof d.background==='string'&&/^https:\/\//.test(d.background))?d.background:imageCandidate(expectedId,'medium');
+   var image=new Image(),triedFallback=false;
+   imageEl.setAttribute('data-imdb',expectedId);
+   imageEl.setAttribute('data-generation',String(generation));
+   imageEl.style.backgroundImage='linear-gradient(145deg,#293548,#111b2b)';
+   image.onload=function(){
+    if(generation!==thumbGeneration||imageEl.getAttribute('data-imdb')!==expectedId||imageEl.getAttribute('data-generation')!==String(generation))return;
+    imageEl.style.backgroundImage='url("'+image.src+'")';
+   };
+   image.onerror=function(){
+    if(generation!==thumbGeneration||imageEl.getAttribute('data-imdb')!==expectedId||imageEl.getAttribute('data-generation')!==String(generation))return;
+    if(!triedFallback&&preferred!==fallback){triedFallback=true;image.src=fallback;return;}
+    imageEl.style.backgroundImage='linear-gradient(145deg,#25384c,#0c1928)';
+   };
+   image.src=preferred;
+  }(i,movieData[i]));
  }
 }
 function normalizeCatalog(m,type){
@@ -766,13 +766,16 @@ function setFocus(zone,i){
  if(zone==='recs')selected.pick=(i+pickNodes.length)%pickNodes.length;
  if(zone==='hero')selected.action=(i+heroNodes.length)%heroNodes.length;
  if(zone==='pager')selected.pager=(i+pagerNodes.length)%pagerNodes.length;
+ if(zone==='widget')selected.widget=(i+2)%2;
  selected.zone=zone;
  for(var a=0;a<appNodes.length;a++)modClass(appNodes[a],'selected',zone==='apps'&&a===selected.app);
  for(var b=0;b<navNodes.length;b++)modClass(navNodes[b],'active',zone==='nav'&&b===selected.nav);
  for(var c=0;c<pickNodes.length;c++)modClass(pickNodes[c],'selected',zone==='recs'&&c===selected.pick);
  for(var d=0;d<heroNodes.length;d++)modClass(heroNodes[d],'current',zone==='hero'&&d===selected.action);
  modClass(refreshNode,'selected',zone==='refresh');
- var node=zone==='apps'?appNodes[selected.app]:zone==='nav'?navNodes[selected.nav]:zone==='recs'?pickNodes[selected.pick]:zone==='pager'?pagerNodes[selected.pager]:zone==='refresh'?refreshNode:heroNodes[selected.action];
+ modClass($('now-radio'),'selected',zone==='widget'&&selected.widget===0);
+ modClass($('sport-overview'),'selected',zone==='widget'&&selected.widget===1);
+ var node=zone==='apps'?appNodes[selected.app]:zone==='nav'?navNodes[selected.nav]:zone==='recs'?pickNodes[selected.pick]:zone==='pager'?pagerNodes[selected.pager]:zone==='refresh'?refreshNode:zone==='widget'?(selected.widget===0?$('now-radio'):$('sport-overview')):heroNodes[selected.action];
  if(node)try{node.focus();}catch(ignore){}
 }
 function option(name,subtitle,action){return {name:name,detail:subtitle||'',action:action};}
@@ -788,7 +791,7 @@ function drawModal(){var list=$('dialog-items');list.innerHTML='';
  text('dialog-page',pad(modalIndex+1)+' / '+pad(Math.max(1,modalOptions.length)));
 }
 function chooseModal(){var m=modalOptions[modalIndex];if(m&&m.action)m.action();}
-function closeModal(){modalVisible=false;modalKind='';$('overlay').className='overlay hidden';$('overlay').setAttribute('aria-hidden','true');var form=$('search-form');if(form)form.style.display='none';var d=document.querySelector('.dialog');if(d)modClass(d,'search-open',false);setFocus(selected.zone,selected.zone==='apps'?selected.app:selected.zone==='nav'?selected.nav:selected.zone==='recs'?selected.pick:selected.zone==='pager'?selected.pager:selected.zone==='refresh'?0:selected.action);}
+function closeModal(){modalVisible=false;modalKind='';$('overlay').className='overlay hidden';$('overlay').setAttribute('aria-hidden','true');var form=$('search-form');if(form)form.style.display='none';var d=document.querySelector('.dialog');if(d)modClass(d,'search-open',false);setFocus(selected.zone,selected.zone==='apps'?selected.app:selected.zone==='nav'?selected.nav:selected.zone==='recs'?selected.pick:selected.zone==='pager'?selected.pager:selected.zone==='refresh'?0:selected.zone==='widget'?selected.widget:selected.action);}
 function status(msg){if(modalVisible)text('dialog-status',msg);else showToast(msg);}
 function matchesModule(m,repo){var full=(''+(m.fullName||'')).toLowerCase(),name=(''+(m.name||'')).toLowerCase(),needle=('romangazdik-web/'+repo).toLowerCase();return full.indexOf(needle)>=0||name.indexOf(needle)>=0;}
 function chooseStableModule(repo){var matches=[];for(var i=0;i<modules.length;i++)if(matchesModule(modules[i],repo))matches.push(modules[i]);if(!matches.length)return null;
@@ -977,10 +980,11 @@ function openRadio(){modal('Rádia','Co si pustíme?','Přehrávač rádií uvni
  option('Zastavit rádio','Ukončit přehrávání',stopRadio)
  ]);}
 function playRadio(i){var station=radioStations[i];if(!station)return;radioPlaying=i;radioFallback=0;
- try{audio.pause();audio.src=station.urls[0];audio.load();var result=audio.play();if(result&&typeof result.catch==='function')result.catch(function(){status('TV odmítla přehrávání.');});status('Hraje '+station.name+'…');}
+ try{audio.pause();audio.src=station.urls[0];audio.load();var result=audio.play();if(result&&typeof result.catch==='function')result.catch(function(){radioPlaying=-1;radioDockStatus();status('TV odmítla přehrávání.');});radioDockStatus();status('Spouštím '+station.name+'…');}
  catch(ignore){status('Nepodařilo se spustit rádio.');}}
-function toggleRadio(){try{if(radioPlaying<0)return status('Nejdřív vyber stanici.');if(audio.paused){audio.play();status('Rádio hraje.');}else{audio.pause();status('Rádio pozastaveno.');}}catch(ignore){status('Nelze přepnout rádio.');}}
-function stopRadio(){try{audio.pause();audio.removeAttribute('src');audio.load();}catch(ignore){}radioPlaying=-1;status('Rádio zastaveno.');}
+function toggleRadio(){try{if(radioPlaying<0)return status('Nejdřív vyber stanici.');if(audio.paused){audio.play();status('Rádio hraje.');}else{audio.pause();status('Rádio pozastaveno.');}radioDockStatus();}catch(ignore){status('Nelze přepnout rádio.');}}
+function stopRadio(){try{audio.pause();audio.removeAttribute('src');audio.load();}catch(ignore){}radioPlaying=-1;radioDockStatus();status('Rádio zastaveno.');}
+audio.onplaying=radioDockStatus;audio.onpause=radioDockStatus;
 audio.onerror=function(){if(radioPlaying<0)return;var list=radioStations[radioPlaying].urls;if(radioFallback<list.length-1){radioFallback++;audio.src=list[radioFallback];try{audio.play();}catch(ignore){status('Stream nelze přehrát.');}}else status('Stream není dostupný.');};
 function openPs5(){modal('PlayStation','Herní režim','PS5 je připojená na HDMI 2. Na Samsung Tizen 3 přepni vstup přes tlačítko Zdroj na ovladači.',[
  option('HDMI 2 · PlayStation 5','Na ovladači zvol Zdroj → HDMI 2',function(){status('Zvol Zdroj → HDMI 2 na ovladači Samsungu.');}),
@@ -1032,7 +1036,7 @@ function searchCatalogQuery(){
  }
 }
 function freshSelection(){refreshRecommendations(true);showToast('Doporučení byla obměněna.');}
-function doNav(id){if(id==='home'){closeModal();showHero(0);setFocus('apps',0);return;}if(id==='search')return openSearch();if(id==='recent')return openRecent();if(id==='discover'){freshSelection();setFocus('recs',0);return;}}
+function doNav(id){if(id==='home'){if(modalVisible)closeModal();showHero(0);setFocus('apps',0);return;}if(id==='search')return openSearch();if(id==='live')return launchRepo('tvpin');if(id==='sport')return openSports();if(id==='discover'){freshSelection();setFocus('recs',0);return;}}
 function handleClick(node,fn){if(node)node.onclick=fn;}
 function handleRemote(e){
  var code=e.keyCode||e.which||0,key=e.key||'';
@@ -1054,6 +1058,7 @@ function handleRemote(e){
    if(selected.zone==='nav')return doNav(navNodes[selected.nav].getAttribute('data-nav'));
    if(selected.zone==='recs')return openMovie(movieData[selected.pick]);
    if(selected.zone==='refresh'){freshSelection();return;}
+   if(selected.zone==='widget'){return selected.widget===0?toggleSignalRadio():openSports();}
    if(selected.zone==='hero')return selected.action===0?launchRepo('StremioK'):openMovie(currentHeroMeta);
    if(selected.zone==='pager')return openMovie(currentHeroMeta);
  }
@@ -1064,19 +1069,24 @@ function handleRemote(e){
  }
  else if(selected.zone==='hero'){
    if(code===37)return selected.action===0?setFocus('nav',0):setFocus('hero',selected.action-1);
-   if(code===39)return selected.action===heroNodes.length-1?setFocus('pager',heroIndex):setFocus('hero',selected.action+1);
+   if(code===39)return selected.action===heroNodes.length-1?setFocus('widget',0):setFocus('hero',selected.action+1);
    if(code===38)return setFocus('nav',0);
    if(code===40)return setFocus('apps',selected.app);
  }
  else if(selected.zone==='pager'){
    if(code===37||code===39){setFocus('pager',selected.pager+(code===39?1:-1));showHero(selected.pager);return;}
-   if(code===38)return setFocus('nav',0);
+   if(code===38)return setFocus('widget',1);
    if(code===40)return setFocus('apps',selected.app);
+ }
+ else if(selected.zone==='widget'){
+   if(code===38||code===40){setFocus('widget',selected.widget+(code===40?1:-1));return;}
+   if(code===37)return setFocus('hero',1);
+   if(code===39)return setFocus('pager',heroIndex);
  }
  else if(selected.zone==='apps'){
    if(code===37)return selected.app===0?setFocus('nav',0):setFocus('apps',selected.app-1);
    if(code===39)return setFocus('apps',selected.app+1);
-   if(code===38)return setFocus('hero',0);
+   if(code===38)return selected.app>=4?setFocus('widget',0):setFocus('hero',0);
    if(code===40){setFocus('recs',Math.min(selected.app,3));showHero(selected.pick);return;}
  }
  else if(selected.zone==='recs'){
@@ -1086,7 +1096,7 @@ function handleRemote(e){
  }
  else if(selected.zone==='refresh'){
    if(code===37||code===40)return setFocus('recs',pickNodes.length-1);
-   if(code===38)return setFocus('nav',3);
+   if(code===38)return setFocus('nav',4);
  }
 }
 function registerKeys(){try{if(window.tizen&&tizen.tvinputdevice){var keys=['ColorF0Red','ColorF1Green','ColorF3Blue'];for(var i=0;i<keys.length;i++)try{tizen.tvinputdevice.registerKey(keys[i]);}catch(ignore){}}}catch(ignore){}}
@@ -1097,11 +1107,12 @@ for(var pi=0;pi<pagerNodes.length;pi++){(function(i){handleClick(pagerNodes[i],f
 for(var l=0;l<heroNodes.length;l++){(function(i){handleClick(heroNodes[i],function(){setFocus('hero',i);if(i===0)launchRepo('StremioK');else openMovie(currentHeroMeta);});}(l));}
 if(refreshNode){refreshNode.onclick=function(){setFocus('refresh',0);freshSelection();};}
 var searchForm=$('search-form');if(searchForm)searchForm.onsubmit=function(e){if(e&&e.preventDefault)e.preventDefault();searchCatalogQuery();return false;};
+var radioBox=$('now-radio'),sportBox=$('sport-overview');if(radioBox)radioBox.onclick=function(){setFocus('widget',0);toggleSignalRadio();};if(sportBox)sportBox.onclick=function(){setFocus('widget',1);openSports();};
 window.addEventListener('keydown',handleRemote,true);window.addEventListener('keypress',handleRemote,true);window.addEventListener('keyup',handleRemote,true);
 window.addEventListener('resize',fit,false);
-registerKeys();fit();updateClock();applyTheme();recPool=fallbackCatalog();paintRecommendations(recPool);setFocus('apps',0);refreshRecommendations(false);
-loadWeather();setInterval(updateClock,30000);setInterval(loadWeather,30*60*1000);setInterval(function(){refreshRecommendations(false);},30*60*1000);
-document.addEventListener('visibilitychange',function(){if(!document.hidden){fit();updateClock();loadWeather();refreshRecommendations(false);}},false);
+registerKeys();fit();updateClock();applyTheme();recPool=fallbackCatalog();paintRecommendations(recPool);setFocus('apps',0);refreshRecommendations(false);radioDockStatus();fetchRadioMetadata();loadSports(false);
+loadWeather();setInterval(updateClock,30000);setInterval(loadWeather,30*60*1000);setInterval(fetchRadioMetadata,45000);setInterval(function(){loadSports(false);},5*60000);setInterval(function(){refreshRecommendations(false);},30*60*1000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden){fit();updateClock();loadWeather();refreshRecommendations(false);fetchRadioMetadata();loadSports(false);}},false);
 }());
 </script>
 
