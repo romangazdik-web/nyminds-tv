@@ -28,6 +28,7 @@ jobs:
               'function fetchRadioMetadata()','function openSports()',
               'function radioDockStatus()','function toggleSignalRadio()',
               'function loadThumbnails()','data-generation','data-imdb',
+              'function loadSportsDirect(force)','data/sports.json',
               'data-nav="sport"','data-nav="live"','skin-holiday.festive',
               '#scene-shade:after{display:none!important',
               'function launchInstalled(mod,target)','function refreshRecommendations(force)']:
@@ -36,6 +37,10 @@ jobs:
           assert '<link rel="stylesheet"' not in h
           assert 'data:image/jpeg;base64,' in h
           assert 'ColorF2Yellow' not in h
+          import json
+          sports=json.loads(Path('data/sports.json').read_text())
+          assert sports['source'].startswith('ESPN')
+          assert isinstance(sports['football'],list) and isinstance(sports['nhl'],list)
           assert len(re.findall(r'<button[^>]+data-nav="',h))==5
           scripts=re.findall(r'<script(?:\s[^>]*)?>(.*?)</script\s*>',h,re.S|re.I)
           assert len(scripts)==1
@@ -64,7 +69,7 @@ jobs:
           set -euo pipefail
           CHROME="$(command -v google-chrome || command -v chromium || true)"
           test -n "$CHROME"
-          "$CHROME" --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --hide-scrollbars --window-size=1920,1080 --virtual-time-budget=7500 --screenshot="$PWD/cinematic-6.3-stage.png" "file://$PWD/cinematic/index.html" >/tmp/nymind63-chrome.log 2>&1 || { tail -n 40 /tmp/nymind63-chrome.log; exit 1; }
+          "$CHROME" --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --allow-file-access-from-files --hide-scrollbars --window-size=1920,1080 --virtual-time-budget=7500 --screenshot="$PWD/cinematic-6.3-stage.png" "file://$PWD/cinematic/index.html" >/tmp/nymind63-chrome.log 2>&1 || { tail -n 40 /tmp/nymind63-chrome.log; exit 1; }
           test -s cinematic-6.3-stage.png
       - uses: actions/upload-artifact@v4
         with:
