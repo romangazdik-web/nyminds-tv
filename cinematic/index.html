@@ -930,6 +930,23 @@ function drawSports(){
  text('sport-status',sportError?'Některé zdroje nejsou dostupné':'Rozpis ESPN · časy pro ČR');
 }
 function loadSports(force){
+ var now=new Date().getTime();
+ if(!force&&sportLoadAt&&now-sportLoadAt<13*60000)return;
+ sportLoadAt=now;
+ var today=new Date(),date=sportDateKey(today),url='../data/sports.json?v='+date+Math.floor(now/3600000);
+ text('sport-status','Načítám sportovní rozpis…');
+ sportsJson(url,function(data){
+  var age=data&&data.generated_at?now-new Date(data.generated_at).getTime():1e12;
+  if(data&&data.local_day===date.slice(0,4)+'-'+date.slice(4,6)+'-'+date.slice(6,8)&&age>=0&&age<4*3600000&&
+     Object.prototype.toString.call(data.football)==='[object Array]'&&Object.prototype.toString.call(data.nhl)==='[object Array]'){
+    sportFootball=data.football;sportNhl=data.nhl;sportError=!!data.partial;drawSports();
+    text('sport-status',data.partial?'Některé soutěže jsou nedostupné':'Ověřeno přes ESPN · aktualizace každou hodinu');
+  }else{
+    loadSportsDirect(true);
+  }
+ });
+}
+function loadSportsDirect(force){
  var now=new Date().getTime();if(!force&&sportLoadAt&&now-sportLoadAt<13*60000)return;
  sportLoadAt=now;
  var req=++sportSeq,today=new Date(),previous=new Date(today.getTime()-86400000),
