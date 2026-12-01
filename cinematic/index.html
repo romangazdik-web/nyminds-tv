@@ -246,11 +246,20 @@ button{appearance:none;-webkit-appearance:none}
 #scene-shade:after{top:355px!important;height:318px!important}
 
 /* Attractive, sharp portrait fallback when no title background exists. */
-#hero-poster{position:absolute;z-index:3;right:9.5%;top:130px;width:272px;height:370px;display:none;border-radius:20px;overflow:hidden;background:linear-gradient(130deg,#283958,#101b30);border:1px solid rgba(255,255,255,.28);box-shadow:0 18px 70px rgba(0,0,0,.62),0 0 0 12px rgba(255,255,255,.03);-webkit-transform:rotate(3deg);transform:rotate(3deg)}
+#hero-poster{position:absolute;z-index:3;right:9.5%;top:124px;width:255px;height:328px;display:none;border-radius:20px;overflow:hidden;background:linear-gradient(130deg,#283958,#101b30);border:1px solid rgba(255,255,255,.28);box-shadow:0 18px 70px rgba(0,0,0,.62),0 0 0 12px rgba(255,255,255,.03);-webkit-transform:rotate(3deg);transform:rotate(3deg)}
 #hero-poster:before{content:"";position:absolute;inset:0;left:0;top:0;right:0;bottom:0;z-index:4;border-radius:20px;box-shadow:inset 0 0 14px rgba(255,255,255,.20);pointer-events:none}
 #hero-poster img{display:block;width:100%;height:100%;object-fit:cover;position:relative;z-index:2}
 #hero-poster:after{content:"";position:absolute;z-index:4;right:0;top:0;width:35%;height:100%;background:linear-gradient(90deg,transparent,rgba(248,242,255,.12));pointer-events:none}
 #hero-poster.poster-loading{display:none!important}
+
+/* Search overlay: virtual keyboard on TV; results remain fully remote-navigable. */
+.search-form{display:block;position:relative;height:59px;margin:-5px 0 17px;white-space:nowrap;z-index:5}
+.search-form input{font-family:Arial,sans-serif;vertical-align:middle;width:74%;height:53px;padding:0 20px;font-size:20px;background:#dfe5ff;color:#151c33;border:2px solid rgba(255,255,255,.55);border-radius:14px;outline:none}
+.search-form input:focus{border:3px solid #fff;box-shadow:0 0 0 4px rgba(153,132,255,.38)}
+.search-form button{vertical-align:middle;height:53px;width:24%;margin-left:2%;border:0;border-radius:13px;font-size:18px;font-weight:800;color:#fff;background:#6c58d6}
+.search-form button:focus{outline:3px solid #fff}
+.dialog.search-open .dialog-items{height:377px!important;overflow-y:auto!important}
+.dialog .dialog-items{overflow-y:auto!important;scrollbar-width:thin}
 </style>
 </head>
 <body>
@@ -288,7 +297,7 @@ button{appearance:none;-webkit-appearance:none}
 <button type="button" class="pick" data-pick="chernobyl" aria-label="Černobyl"><span class="pick-image" id="thumb-chernobyl"><span class="pick-symbol">✦</span></span><span class="pick-bottom"><strong>Černobyl</strong><small>2019 · minisérie</small></span></button></div></section>
 
   </main>
-  <div class="overlay hidden" id="overlay" aria-hidden="true"><div class="overlay-frost"></div><div class="dialog"><div class="dialog-top"><span id="dialog-kicker">NYMIND / RYCHLÁ NABÍDKA</span><span id="dialog-page">01 / 06</span></div><h2 id="dialog-title">Kam dál?</h2><p id="dialog-subtitle">Vyber šipkami a potvrď OK.</p><div class="dialog-items" id="dialog-items"></div><p class="dialog-status" id="dialog-status"></p><div class="dialog-bottom">↑ ↓ VÝBĚR &nbsp; / &nbsp; OK POTVRDIT <span>ZPĚT = ZAVŘÍT</span></div></div></div>
+  <div class="overlay hidden" id="overlay" aria-hidden="true"><div class="overlay-frost"></div><div class="dialog"><div class="dialog-top"><span id="dialog-kicker">NYMIND / RYCHLÁ NABÍDKA</span><span id="dialog-page">01 / 06</span></div><h2 id="dialog-title">Kam dál?</h2><p id="dialog-subtitle">Vyber šipkami a potvrď OK.</p><form id="search-form" class="search-form" style="display:none"><input id="search-input" type="search" autocomplete="off" placeholder="Název filmu nebo seriálu" aria-label="Název filmu nebo seriálu"><button type="submit" id="search-submit">Hledat</button></form><div class="dialog-items" id="dialog-items"></div><p class="dialog-status" id="dialog-status"></p><div class="dialog-bottom">↑ ↓ VÝBĚR &nbsp; / &nbsp; OK POTVRDIT <span>ZPĚT = ZAVŘÍT</span></div></div></div>
   <div class="toast hidden" id="toast"></div>
   <audio id="radio-player" preload="none"></audio>
 </div>
@@ -649,7 +658,7 @@ function drawModal(){var list=$('dialog-items');list.innerHTML='';
  text('dialog-page',pad(modalIndex+1)+' / '+pad(Math.max(1,modalOptions.length)));
 }
 function chooseModal(){var m=modalOptions[modalIndex];if(m&&m.action)m.action();}
-function closeModal(){modalVisible=false;modalKind='';$('overlay').className='overlay hidden';$('overlay').setAttribute('aria-hidden','true');setFocus(selected.zone,selected.zone==='apps'?selected.app:selected.zone==='nav'?selected.nav:selected.zone==='recs'?selected.pick:selected.zone==='pager'?selected.pager:selected.zone==='refresh'?0:selected.action);}
+function closeModal(){modalVisible=false;modalKind='';$('overlay').className='overlay hidden';$('overlay').setAttribute('aria-hidden','true');var form=$('search-form');if(form)form.style.display='none';var d=document.querySelector('.dialog');if(d)modClass(d,'search-open',false);setFocus(selected.zone,selected.zone==='apps'?selected.app:selected.zone==='nav'?selected.nav:selected.zone==='recs'?selected.pick:selected.zone==='pager'?selected.pager:selected.zone==='refresh'?0:selected.action);}
 function status(msg){if(modalVisible)text('dialog-status',msg);else showToast(msg);}
 function matchesModule(m,repo){var full=(''+(m.fullName||'')).toLowerCase(),name=(''+(m.name||'')).toLowerCase(),needle=('romangazdik-web/'+repo).toLowerCase();return full.indexOf(needle)>=0||name.indexOf(needle)>=0;}
 function chooseStableModule(repo){var matches=[];for(var i=0;i<modules.length;i++)if(matchesModule(modules[i],repo))matches.push(modules[i]);if(!matches.length)return null;
@@ -724,14 +733,57 @@ function openPs5(){modal('PlayStation','Herní režim','PS5 je připojená na HD
 function openApp(id){storeRecent(id);if(id==='cinema')return launchRepo('StremioK');if(id==='live')return launchRepo('tvpin');if(id==='tube')return launchRepo('TizenTube-MojeTV');if(id==='radio')return openRadio();if(id==='ps5')return openPs5();if(id==='modules')return openAllModules();}
 function openMovie(m){if(m&&/^tt[0-9]{6,10}$/.test(m.imdb||''))return launchRepo('StremioK',m);launchRepo('StremioK');}
 function openInfo(){openMovie(currentHeroMeta);}
+function openSearch(){
+ modal('Hledat','Najít titul','Zadej název pomocí klávesnice Samsung. Výsledek otevře detail v Cinema.',[
+ option('Zadat název','Potvrď OK pro otevření klávesnice a napiš hledaný titul.',focusSearch),
+ option('Přejít do Cinema','Celý filmový katalog a další funkce vyhledávání',function(){launchRepo('StremioK');}),
+ option('Zpět','Vrátit se na plochu',closeModal)
+ ]);
+ var form=$('search-form');if(form)form.style.display='block';
+ var dialog=document.querySelector('.dialog');if(dialog)modClass(dialog,'search-open',true);
+}
+function focusSearch(){
+ var field=$('search-input');if(field)try{field.focus();}catch(ignore){}
+}
+function searchCatalogQuery(){
+ var field=$('search-input'),name=field?String(field.value||'').replace(/^\s+|\s+$/g,''):'';
+ if(name.length<2){status('Zadej alespoň dva znaky názvu.');return;}
+ status('Hledám „'+name+'“…');
+ var results=[],pending=2,used={},types=['movie','series'];
+ function done(){
+   if(--pending)return;
+   if(!modalVisible||modalKind!=='Hledat')return;
+   var items=[];for(var j=0;j<results.length&&items.length<12;j++){
+     var m=results[j];if(used[m.imdb])continue;used[m.imdb]=true;
+     (function(meta){items.push(option(meta.title,meta.short||meta.type,function(){openMovie(meta);}));}(m));
+   }
+   if(!items.length){status('Nic jsem nenašel. Zkus jiné slovo.');return;}
+   modalOptions=items;modalIndex=0;drawModal();status('Nalezeno '+items.length+' titulů. Šipkami vyber a potvrď OK.');
+ }
+ for(var i=0;i<types.length;i++){
+   (function(type){
+     var x=new XMLHttpRequest(),completed=false;
+     function finish(){if(completed)return;completed=true;done();}
+     try{
+       x.open('GET','https://v3-cinemeta.strem.io/catalog/'+type+'/top/search='+encodeURIComponent(name)+'.json',true);x.timeout=9000;
+       x.onreadystatechange=function(){if(x.readyState!==4)return;if(x.status===200)try{
+         var a=JSON.parse(x.responseText).metas||[];
+         for(var k=0;k<a.length&&k<18;k++){var m=normalizeCatalog(a[k],type);if(m)results.push(m);}
+       }catch(ignore){}finish();};
+       x.onerror=finish;x.ontimeout=finish;x.send(null);
+     }catch(ignore){finish();}
+   }(types[i]));
+ }
+}
 function freshSelection(){refreshRecommendations(true);showToast('Doporučení byla obměněna.');}
-function doNav(id){if(id==='home'){closeModal();showHero(0);setFocus('apps',0);return;}if(id==='search')return modal('Hledat','Co hledáš?','Vyhledávání filmů a seriálů otevře Nymind Cinema.',[option('Otevřít vyhledávání v Cinema','Přejít do filmového katalogu',function(){launchRepo('StremioK');}),option('Zpět','Vrátit se domů',closeModal)]);if(id==='recent')return openRecent();if(id==='discover'){freshSelection();setFocus('recs',0);return;}}
+function doNav(id){if(id==='home'){closeModal();showHero(0);setFocus('apps',0);return;}if(id==='search')return openSearch();if(id==='recent')return openRecent();if(id==='discover'){freshSelection();setFocus('recs',0);return;}}
 function handleClick(node,fn){if(node)node.onclick=fn;}
 function handleRemote(e){
  var code=e.keyCode||e.which||0,key=e.key||'';
  var red=code===403||key==='ColorF0Red',green=code===404||key==='ColorF1Green',blue=code===406||key==='ColorF3Blue';
  var back=code===10009||code===27||key==='BrowserBack';
  var relevant=red||green||blue||back||code===37||code===38||code===39||code===40||code===13;
+ if(modalVisible&&modalKind==='Hledat'&&$('search-input')&&document.activeElement===$('search-input')){if(code===13){try{e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();}catch(ignore){}if(e.type==='keydown')searchCatalogQuery();}return;}
  if(!relevant)return; // Yellow is deliberately unassigned on the main launcher.
  try{e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();}catch(ignore){}
  if(e.type!=='keydown'||e.repeat)return;
@@ -788,6 +840,7 @@ for(var k=0;k<pickNodes.length;k++){(function(i){handleClick(pickNodes[i],functi
 for(var pi=0;pi<pagerNodes.length;pi++){(function(i){handleClick(pagerNodes[i],function(){showHero(i);setFocus('pager',i);});}(pi));}
 for(var l=0;l<heroNodes.length;l++){(function(i){handleClick(heroNodes[i],function(){setFocus('hero',i);if(i===0)launchRepo('StremioK');else openMovie(currentHeroMeta);});}(l));}
 if(refreshNode){refreshNode.onclick=function(){setFocus('refresh',0);freshSelection();};}
+var searchForm=$('search-form');if(searchForm)searchForm.onsubmit=function(e){if(e&&e.preventDefault)e.preventDefault();searchCatalogQuery();return false;};
 window.addEventListener('keydown',handleRemote,true);window.addEventListener('keypress',handleRemote,true);window.addEventListener('keyup',handleRemote,true);
 window.addEventListener('resize',fit,false);
 registerKeys();fit();updateClock();applyTheme();recPool=fallbackCatalog();paintRecommendations(recPool);setFocus('apps',0);refreshRecommendations(false);
