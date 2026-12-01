@@ -244,11 +244,18 @@ button{appearance:none;-webkit-appearance:none}
 .pick .pick-bottom strong{font-size:19px!important;line-height:1.18!important;max-height:71px!important;overflow:hidden!important}
 .pick .pick-bottom small{font-size:12px!important;line-height:1.3!important;margin-top:8px!important;color:#cbd2e0}
 #scene-shade:after{top:355px!important;height:318px!important}
+
+/* Attractive, sharp portrait fallback when no title background exists. */
+#hero-poster{position:absolute;z-index:3;right:9.5%;top:130px;width:272px;height:370px;display:none;border-radius:20px;overflow:hidden;background:linear-gradient(130deg,#283958,#101b30);border:1px solid rgba(255,255,255,.28);box-shadow:0 18px 70px rgba(0,0,0,.62),0 0 0 12px rgba(255,255,255,.03);-webkit-transform:rotate(3deg);transform:rotate(3deg)}
+#hero-poster:before{content:"";position:absolute;inset:0;left:0;top:0;right:0;bottom:0;z-index:4;border-radius:20px;box-shadow:inset 0 0 14px rgba(255,255,255,.20);pointer-events:none}
+#hero-poster img{display:block;width:100%;height:100%;object-fit:cover;position:relative;z-index:2}
+#hero-poster:after{content:"";position:absolute;z-index:4;right:0;top:0;width:35%;height:100%;background:linear-gradient(90deg,transparent,rgba(248,242,255,.12));pointer-events:none}
+#hero-poster.poster-loading{display:none!important}
 </style>
 </head>
 <body>
 <div id="os" class="skin-night tv-edition" tabindex="0">
-  <div id="scene" aria-hidden="true"><div id="hero-art"></div><div id="hero-img"></div><div id="scene-shade"></div><div id="scene-bloom"></div><div id="scene-weather"></div></div>
+  <div id="scene" aria-hidden="true"><div id="hero-art"></div><div id="hero-img"></div><div id="hero-poster" aria-hidden="true"><img id="hero-poster-img" alt=""></div><div id="scene-shade"></div><div id="scene-bloom"></div><div id="scene-weather"></div></div>
   
   <main id="main">
     <header id="topbar">
@@ -398,7 +405,7 @@ function artwork(id,url,kind,ticket,secondary){
  image.onload=function(){
    if(kind==='hero'){
      if(ticket!==imgTicket)return;
-     var node=$('hero-img');node.style.backgroundImage='url("'+image.src+'")';node.style.opacity='.94';
+     var node=$('hero-img');node.style.backgroundImage='url("'+image.src+'")';node.style.opacity='.94';var poster=$('hero-poster');if(poster)poster.style.display='none';
    }else{
      var el=$(id);if(el)el.style.backgroundImage='url("'+image.src+'")';
    }
@@ -407,10 +414,37 @@ function artwork(id,url,kind,ticket,secondary){
    if(kind==='hero'&&secondary&&!fallbackTried){
      fallbackTried=true;image.src=secondary;return;
    }
-   if(kind==='hero'){if(ticket===imgTicket){$('hero-img').style.opacity='0';}}
+   if(kind==='hero'){if(ticket===imgTicket){$('hero-img').style.opacity='0';tryHeroMetadata(currentHeroMeta,ticket);}}
    else if(id){var el=$(id);if(el)el.style.backgroundImage='linear-gradient(125deg,#5b5263,#19283b)';}
  };
  image.src=url;
+}
+function tryHeroMetadata(d,ticket){
+ if(!d||ticket!==imgTicket||!/^tt[0-9]{6,10}$/.test(d.imdb||''))return;
+ var request=new XMLHttpRequest(),responded=false;
+ try{
+  request.open('GET','https://v3-cinemeta.strem.io/meta/'+(d.type==='series'?'series':'movie')+'/'+d.imdb+'.json',true);
+  request.timeout=7000;
+  request.onreadystatechange=function(){
+   if(request.readyState!==4||responded)return;responded=true;
+   if(ticket!==imgTicket||request.status!==200)return;
+   try{var item=JSON.parse(request.responseText).meta;
+       if(item&&typeof item.background==='string'&&/^https:\/\//.test(item.background)){
+          artwork('hero-img',item.background,'hero',ticket,'');
+       }
+   }catch(ignore){}
+  };
+  request.send(null);
+ }catch(ignore){}
+}
+function setHeroPoster(d,ticket){
+ var holder=$('hero-poster'),img=$('hero-poster-img');
+ if(!holder||!img||!d)return;
+ var src=(typeof d.poster==='string'&&/^https:\/\//.test(d.poster))?d.poster:posterUrl(d.imdb);
+ var alternative=posterUrl(d.imdb),tried=false;
+ holder.style.display='none';img.onload=function(){if(ticket===imgTicket)holder.style.display='block';};
+ img.onerror=function(){if(ticket!==imgTicket)return;if(!tried&&src!==alternative){tried=true;img.src=alternative;return;}holder.style.display='none';};
+ img.src=src;
 }
 function showHero(i){
  if(!heroData.length)return;
@@ -430,6 +464,7 @@ function showHero(i){
  if(fallback)fallback.style.opacity=d.imdb==='tt15239678'?'.42':'0';
  // Prefer verified, full-HD metahub image for the selected recommendation.
  // Only fall back to catalog art if the high-resolution image is unavailable.
+ setHeroPoster(d,imgTicket);
  var hd=imageCandidate(d.imdb,'large');
  var secondary=(typeof d.background==='string'&&/^https:\/\//.test(d.background)&&d.background!==hd)?d.background:'';
  artwork('hero-img',hd,'hero',imgTicket,secondary);
