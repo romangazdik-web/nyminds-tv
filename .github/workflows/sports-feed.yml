@@ -1,0 +1,48 @@
+name: Nymind OS – pravidelný sportovní program
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main, cinematic-6-3-stage]
+    paths:
+      - scripts/update-sports.py
+      - .github/workflows/sports-feed.yml
+permissions:
+  contents: write
+concurrency:
+  group: nymind-sports-feed
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.repository == 'romangazdik-web/nyminds-tv'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch real major football and NHL fixtures for Czech time
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/update-sports.py
+          python3 -m json.tool data/sports.json >/dev/null
+      - name: Publish only if the schedule changed
+        shell: bash
+        run: |
+          set -euo pipefail
+          BRANCH="${GITHUB_REF_NAME}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/sports.json
+          if git diff --cached --quiet; then
+            echo "Sports feed unchanged"
+            exit 0
+          fi
+          git commit -m "Update factual sports snapshot for Nymind OS [skip ci]"
+          git push origin "HEAD:${BRANCH}"
+      - name: Invalidate CDN sports cache
+        shell: bash
+        run: |
+          BRANCH="${GITHUB_REF_NAME}"
+          curl -fsSL --max-time 20 "https://purge.jsdelivr.net/gh/romangazdik-web/nyminds-tv@${BRANCH}/data/sports.json" || true
