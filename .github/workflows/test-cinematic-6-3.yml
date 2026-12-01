@@ -36,7 +36,7 @@ jobs:
           assert '<link rel="stylesheet"' not in h
           assert 'data:image/jpeg;base64,' in h
           assert 'ColorF2Yellow' not in h
-          assert len(re.findall(r'data-nav="',h))==5
+          assert len(re.findall(r'<button[^>]+data-nav="',h))==5
           scripts=re.findall(r'<script(?:\s[^>]*)?>(.*?)</script\s*>',h,re.S|re.I)
           assert len(scripts)==1
           p=Path('/tmp/cinematic63.js');p.write_text(scripts[0])
