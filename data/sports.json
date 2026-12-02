@@ -1,9 +1,21 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-02",
-  "generated_at":"2026-12-02T17:00:00+00:00",
+  "generated_at":"2026-12-02T19:00:00+00:00",
   "partial":false,
   "football":[
+    {
+      "id":"401882698",
+      "kind":"football",
+      "league":"La Liga",
+      "weight":2,
+      "date":"2026-12-02T18:00:00+00:00",
+      "label":"Real Madrid – Real Sociedad",
+      "clock":"ŽIVĚ",
+      "score":"0:1",
+      "live":true,
+      "state":"in"
+    },
     {
       "id":"401879222",
       "kind":"football",
@@ -96,18 +108,6 @@
       "date":"2026-12-02T20:15:00+00:00",
       "label":"Man Utd – Newcastle",
       "clock":"21:15",
-      "score":"",
-      "live":false,
-      "state":"pre"
-    },
-    {
-      "id":"401882698",
-      "kind":"football",
-      "league":"La Liga",
-      "weight":2,
-      "date":"2026-12-02T18:00:00+00:00",
-      "label":"Real Madrid – Real Sociedad",
-      "clock":"19:00",
       "score":"",
       "live":false,
       "state":"pre"
