@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <meta name="theme-color" content="#080d1c">
-<title>Nymind OS 6.4.1 · CINEMATIC</title>
+<title>Nymind OS 6.4.2 · CINEMATIC</title>
 
 
 <style id="cinematic-inline-core">
@@ -417,16 +417,18 @@ html,body{background:#050a14!important}
 .pick.selected,.pick:focus{border-color:#9de8db!important;box-shadow:0 0 0 3px rgba(62,183,164,.29),0 15px 32px rgba(0,0,0,.39)!important}
 
 
-/* NYMIND OS 6.4.1 — restrained adaptive day/night visuals, Tizen 3-safe CSS. */
-#os.skin-day{background:#101b39!important}
+/* NYMIND OS 6.4.2 — original CINEMATIC look in daytime too.
+   Keep the approved tiles, clock, date, weather and all application behavior intact.
+   A small indigo lift during 08:00–18:00; cinematic contrast stays consistent. */
+#os.skin-day{background:#0b1027!important}
 #os.skin-day #scene-shade{
- background:linear-gradient(90deg,rgba(8,19,45,.90) 0%,rgba(12,27,59,.76) 25%,rgba(15,35,76,.43) 53%,rgba(8,20,50,.16) 87%),
- linear-gradient(0deg,#101934 0%,#101934 6%,rgba(15,27,57,.90) 22%,rgba(19,36,73,.37) 50%,transparent 78%)!important
+ background:linear-gradient(90deg,rgba(5,9,29,.98) 0%,rgba(7,11,34,.91) 26%,rgba(11,14,42,.67) 50%,rgba(15,18,53,.28) 77%,rgba(11,15,38,.22) 100%),
+ linear-gradient(0deg,#0b1027 0%,#0b1027 8%,rgba(10,13,36,.96) 24%,rgba(13,17,42,.68) 46%,rgba(14,18,45,.18) 77%)!important
 }
-#os.skin-day #scene-bloom{background:radial-gradient(ellipse at 74% 33%,rgba(105,161,250,.16),transparent 61%)!important}
-#os.skin-day .app-tile{filter:brightness(1.09) saturate(1.08)}
-#os.skin-day #smart-panel{background:linear-gradient(150deg,rgba(18,30,61,.96),rgba(17,26,52,.97))!important;border-color:rgba(184,206,255,.28)!important}
-#os.skin-day .nav-pill,#os.skin-day .recs-refresh{border-color:rgba(196,207,255,.34)}
+#os.skin-day #scene-bloom{
+ background:radial-gradient(ellipse at 74% 32%,rgba(126,91,209,.10),transparent 58%)!important
+}
+/* App tiles and the right widget deliberately inherit their existing approved look. */
 /* Consistent TV-safe, legible clock, date and minimalist weather. */
 #os .top-info{top:26px!important;right:0!important}
 #os .top-time{font-size:66px!important;line-height:70px!important;letter-spacing:-2px!important}
