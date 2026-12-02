@@ -1,7 +1,7 @@
 {
   "name": "nyminds-tv",
-  "version": "6.4.2",
-  "description": "NYMIND OS 6.4.2 CINEMATIC: restored rich cinematic daytime contrast (08–18), keeping the approved original app tiles and weather/date/clock appearance. Does not change Cinema, IPTV, radio, sport, catalog or remote navigation.",
+  "version": "6.4.3",
+  "description": "Nymind OS 6.4.3 CINEMATIC: restored the approved violet-blue tile gradients, purple cinematic hero contrast, original premium navigation and widgets. Retains the 6.4.2 clock/date/weather, automatic subtle daytime mode, seasonal ornament, IPTV, Cinema, radio, sports and remote-control behavior.",
   "packageType": "app",
   "appName": "Nymind OS",
   "appPath": "cinematic/index.html",
