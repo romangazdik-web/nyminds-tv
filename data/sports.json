@@ -1,7 +1,7 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-02",
-  "generated_at":"2026-12-01T23:00:00+00:00",
+  "generated_at":"2026-12-02T02:00:00+00:00",
   "partial":false,
   "football":[
     {
@@ -133,10 +133,10 @@
       "weight":0,
       "date":"2026-12-02T00:00:00+00:00",
       "label":"Flames – Red Wings",
-      "clock":"01:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"1:2",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892833",
@@ -145,10 +145,10 @@
       "weight":0,
       "date":"2026-12-02T00:00:00+00:00",
       "label":"Panthers – Islanders",
-      "clock":"01:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"3:6",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892834",
@@ -157,10 +157,10 @@
       "weight":0,
       "date":"2026-12-02T00:00:00+00:00",
       "label":"Canucks – Capitals",
-      "clock":"01:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"1:0",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892832",
@@ -169,10 +169,10 @@
       "weight":0,
       "date":"2026-12-02T00:30:00+00:00",
       "label":"Sharks – Devils",
-      "clock":"01:30",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"4:1",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892835",
@@ -181,10 +181,10 @@
       "weight":0,
       "date":"2026-12-02T01:00:00+00:00",
       "label":"Avalanche – Bruins",
-      "clock":"02:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"1:2",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892836",
@@ -193,10 +193,10 @@
       "weight":0,
       "date":"2026-12-02T01:00:00+00:00",
       "label":"Sabres – Oilers",
-      "clock":"02:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"0:2",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892837",
