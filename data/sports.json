@@ -1,21 +1,9 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-02",
-  "generated_at":"2026-12-02T19:00:00+00:00",
+  "generated_at":"2026-12-02T21:00:00+00:00",
   "partial":false,
   "football":[
-    {
-      "id":"401882698",
-      "kind":"football",
-      "league":"La Liga",
-      "weight":2,
-      "date":"2026-12-02T18:00:00+00:00",
-      "label":"Real Madrid – Real Sociedad",
-      "clock":"ŽIVĚ",
-      "score":"0:1",
-      "live":true,
-      "state":"in"
-    },
     {
       "id":"401879222",
       "kind":"football",
@@ -23,10 +11,10 @@
       "weight":1,
       "date":"2026-12-02T19:30:00+00:00",
       "label":"C Palace – Chelsea",
-      "clock":"20:30",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"0:1",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401879220",
@@ -35,10 +23,10 @@
       "weight":1,
       "date":"2026-12-02T19:30:00+00:00",
       "label":"Nottm Forest – Hull",
-      "clock":"20:30",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"1:1",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401879219",
@@ -47,10 +35,10 @@
       "weight":1,
       "date":"2026-12-02T19:30:00+00:00",
       "label":"Sunderland – Liverpool",
-      "clock":"20:30",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"1:1",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401879218",
@@ -59,10 +47,10 @@
       "weight":1,
       "date":"2026-12-02T19:30:00+00:00",
       "label":"Leeds – Man City",
-      "clock":"20:30",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"2:0",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401879223",
@@ -71,10 +59,10 @@
       "weight":1,
       "date":"2026-12-02T20:15:00+00:00",
       "label":"Brighton – Bournemouth",
-      "clock":"21:15",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"0:0",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401878751",
@@ -83,10 +71,10 @@
       "weight":1,
       "date":"2026-12-02T20:15:00+00:00",
       "label":"Everton – Aston Villa",
-      "clock":"21:15",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"0:1",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401878750",
@@ -95,10 +83,10 @@
       "weight":1,
       "date":"2026-12-02T20:15:00+00:00",
       "label":"Arsenal – Brentford",
-      "clock":"21:15",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"0:1",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401879217",
@@ -107,10 +95,10 @@
       "weight":1,
       "date":"2026-12-02T20:15:00+00:00",
       "label":"Man Utd – Newcastle",
-      "clock":"21:15",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"1:0",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401882700",
@@ -119,10 +107,22 @@
       "weight":2,
       "date":"2026-12-02T20:30:00+00:00",
       "label":"Atlético – Barcelona",
-      "clock":"21:30",
-      "score":"",
+      "clock":"ŽIVĚ",
+      "score":"1:0",
+      "live":true,
+      "state":"in"
+    },
+    {
+      "id":"401882698",
+      "kind":"football",
+      "league":"La Liga",
+      "weight":2,
+      "date":"2026-12-02T18:00:00+00:00",
+      "label":"Real Madrid – Real Sociedad",
+      "clock":"KONEC",
+      "score":"0:4",
       "live":false,
-      "state":"pre"
+      "state":"post"
     }
   ],
   "nhl":[
