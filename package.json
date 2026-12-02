@@ -1,7 +1,7 @@
 {
   "name": "nyminds-tv",
-  "version": "6.4.1",
-  "description": "Nymind OS 6.4.1 CINEMATIC: restrained automatic day/night appearance, larger clock/date/weather, minimalist sport icons, and consistent white PS5 branding. Preserves Cinema, IPTV, radio, sports, seasonal decorations and Samsung Tizen 3 compatibility.",
+  "version": "6.4.2",
+  "description": "NYMIND OS 6.4.2 CINEMATIC: restored rich cinematic daytime contrast (08–18), keeping the approved original app tiles and weather/date/clock appearance. Does not change Cinema, IPTV, radio, sport, catalog or remote navigation.",
   "packageType": "app",
   "appName": "Nymind OS",
   "appPath": "cinematic/index.html",
