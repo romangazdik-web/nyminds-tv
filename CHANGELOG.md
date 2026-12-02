@@ -1,5 +1,15 @@
 # Nymind OS – CHANGELOG
 
+## v6.4.3 — 2. prosince 2026
+
+- **Návrat k odsouhlasenému CINEMATIC vzhledu:** obnoveny syté modrofialové a růžovofialové gradienty všech šesti hlavních dlaždic; zrušen vizuální efekt pozdního monochromatického přepsání.
+- **Filmové pozadí:** vrácena fialově-modrá filmová atmosféra, dobře čitelný levý titulek a jemnější denní zvýraznění bez bílé či světle fialové plochy.
+- **Navigace a doporučení:** původní fialové akcenty, jemné světelné efekty a viditelné zvýraznění při ovládání šipkami dálkového ovladače.
+- **Hodiny, datum a počasí:** pozice, velikost, vzhled i logika zůstávají nedotčeny oproti 6.4.2.
+- **Bez změny funkčnosti:** beze změn Cinema, Živá TV, TizenTube, Rádio, PS5, sport, katalogy i klávesové zkratky. Dynamické filmové doporučení není nahrazeno statickým filmem z referenční fotky.
+- **Ověření:** zdrojová kontrola příslušných souborů a metadat na GitHubu, bez skutečného testu na televizoru.
+- **Rollback:** větev `backup/pre-cinematic-restoration-2026-12-02` uchovává stav před změnou.
+
 ## v6.4.2 — 2. prosince 2026
 
 - **Denní CINEMATIC znovu tmavý:** výrazně zpevněn modrofialový filmový překryv přes pozadí, bez bílé či světle fialové plochy.
