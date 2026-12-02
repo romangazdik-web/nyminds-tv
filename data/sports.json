@@ -1,7 +1,7 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-02",
-  "generated_at":"2026-12-02T05:00:00+00:00",
+  "generated_at":"2026-12-02T08:00:00+00:00",
   "partial":false,
   "football":[
     {
@@ -127,30 +127,6 @@
   ],
   "nhl":[
     {
-      "id":"401892838",
-      "kind":"nhl",
-      "league":"NHL",
-      "weight":0,
-      "date":"2026-12-02T03:00:00+00:00",
-      "label":"Wild – Ducks",
-      "clock":"ŽIVĚ",
-      "score":"3:3",
-      "live":true,
-      "state":"in"
-    },
-    {
-      "id":"401892839",
-      "kind":"nhl",
-      "league":"NHL",
-      "weight":0,
-      "date":"2026-12-02T03:00:00+00:00",
-      "label":"Golden Knights – Kings",
-      "clock":"ŽIVĚ",
-      "score":"3:2",
-      "live":true,
-      "state":"in"
-    },
-    {
       "id":"401892840",
       "kind":"nhl",
       "league":"NHL",
@@ -267,6 +243,30 @@
       "label":"Stars – Kraken",
       "clock":"KONEC",
       "score":"2:4",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401892838",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-02T03:00:00+00:00",
+      "label":"Wild – Ducks",
+      "clock":"KONEC",
+      "score":"4:5",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401892839",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-02T03:00:00+00:00",
+      "label":"Golden Knights – Kings",
+      "clock":"KONEC",
+      "score":"4:3",
       "live":false,
       "state":"post"
     }
