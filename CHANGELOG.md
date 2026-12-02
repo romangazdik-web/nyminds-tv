@@ -1,5 +1,13 @@
 # Nymind OS – CHANGELOG
 
+## v6.4.2 — 2. prosince 2026
+
+- **Denní CINEMATIC znovu tmavý:** výrazně zpevněn modrofialový filmový překryv přes pozadí, bez bílé či světle fialové plochy.
+- **Automatické přepínání zůstává:** mezi 8:00–18:00 jen nepatrná změna barev; večer se používá tmavý motiv.
+- **Schválené dlaždice a horní panel:** odstraněny denní změny jasu dlaždic a pozadí pravého widgetu; čas, datum a počasí beze změny.
+- **Bez zásahu do funkcí:** Cinema, Živá TV, TizenTube, rádio, sport, doporučení a ovládání zůstaly v tomto vydání nezměněny.
+- **Ověření:** kontrola obsahu souborů a verze v GitHubu; zobrazení na Samsung TV zatím neověřeno.
+
 ## v6.4.0 — 1. prosince 2026
 
 - **Bezpečné okraje Samsungu:** posun loga, horní nabídky a filmového obsahu dovnitř televizní plochy, aby první písmena a karty nebyly useknuté vlivem ořezu či overscanu.
