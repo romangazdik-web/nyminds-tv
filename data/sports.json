@@ -1,7 +1,7 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-03",
-  "generated_at":"2026-12-03T00:00:00+00:00",
+  "generated_at":"2026-12-03T02:00:00+00:00",
   "partial":false,
   "football":[
     {
@@ -25,10 +25,10 @@
       "weight":0,
       "date":"2026-12-03T00:30:00+00:00",
       "label":"Lightning – Canadiens",
-      "clock":"01:30",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"0:1",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892841",
@@ -37,10 +37,10 @@
       "weight":0,
       "date":"2026-12-03T01:00:00+00:00",
       "label":"Penguins – Blues",
-      "clock":"02:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"2:2",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892842",
@@ -49,10 +49,10 @@
       "weight":0,
       "date":"2026-12-03T02:30:00+00:00",
       "label":"Jets – Mammoth",
-      "clock":"03:30",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"0:0",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892843",
