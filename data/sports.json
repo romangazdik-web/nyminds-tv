@@ -1,7 +1,7 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-03",
-  "generated_at":"2026-12-03T21:00:00+00:00",
+  "generated_at":"2026-12-03T22:00:00+00:00",
   "partial":false,
   "football":[
     {
@@ -11,10 +11,10 @@
       "weight":1,
       "date":"2026-12-03T20:00:00+00:00",
       "label":"Fulham – Spurs",
-      "clock":"ŽIVĚ",
-      "score":"0:1",
-      "live":true,
-      "state":"in"
+      "clock":"KONEC",
+      "score":"1:1",
+      "live":false,
+      "state":"post"
     }
   ],
   "nhl":[
