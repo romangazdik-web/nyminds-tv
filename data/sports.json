@@ -1,7 +1,7 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-03",
-  "generated_at":"2026-12-03T05:00:00+00:00",
+  "generated_at":"2026-12-03T08:00:00+00:00",
   "partial":false,
   "football":[
     {
@@ -18,18 +18,6 @@
     }
   ],
   "nhl":[
-    {
-      "id":"401892842",
-      "kind":"nhl",
-      "league":"NHL",
-      "weight":0,
-      "date":"2026-12-03T02:30:00+00:00",
-      "label":"Jets – Mammoth",
-      "clock":"ŽIVĚ",
-      "score":"5:5",
-      "live":true,
-      "state":"in"
-    },
     {
       "id":"401892843",
       "kind":"nhl",
@@ -195,6 +183,18 @@
       "label":"Penguins – Blues",
       "clock":"KONEC",
       "score":"2:3",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401892842",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-03T02:30:00+00:00",
+      "label":"Jets – Mammoth",
+      "clock":"KONEC",
+      "score":"6:5",
       "live":false,
       "state":"post"
     }
