@@ -1,7 +1,7 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-04",
-  "generated_at":"2026-12-04T05:00:00+00:00",
+  "generated_at":"2026-12-04T07:00:00+00:00",
   "partial":false,
   "football":[
     {
@@ -42,42 +42,6 @@
     }
   ],
   "nhl":[
-    {
-      "id":"401892852",
-      "kind":"nhl",
-      "league":"NHL",
-      "weight":0,
-      "date":"2026-12-04T03:00:00+00:00",
-      "label":"Stars – Kraken",
-      "clock":"ŽIVĚ",
-      "score":"4:3",
-      "live":true,
-      "state":"in"
-    },
-    {
-      "id":"401892853",
-      "kind":"nhl",
-      "league":"NHL",
-      "weight":0,
-      "date":"2026-12-04T03:00:00+00:00",
-      "label":"Mammoth – Golden Knights",
-      "clock":"ŽIVĚ",
-      "score":"3:1",
-      "live":true,
-      "state":"in"
-    },
-    {
-      "id":"401892854",
-      "kind":"nhl",
-      "league":"NHL",
-      "weight":0,
-      "date":"2026-12-04T03:00:00+00:00",
-      "label":"Wild – Kings",
-      "clock":"ŽIVĚ",
-      "score":"2:3",
-      "live":true,
-      "state":"in"
-    },
     {
       "id":"401892855",
       "kind":"nhl",
@@ -231,6 +195,42 @@
       "label":"Capitals – Oilers",
       "clock":"KONEC",
       "score":"4:2",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401892852",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-04T03:00:00+00:00",
+      "label":"Stars – Kraken",
+      "clock":"KONEC",
+      "score":"4:3",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401892853",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-04T03:00:00+00:00",
+      "label":"Mammoth – Golden Knights",
+      "clock":"KONEC",
+      "score":"6:1",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401892854",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-04T03:00:00+00:00",
+      "label":"Wild – Kings",
+      "clock":"KONEC",
+      "score":"3:5",
       "live":false,
       "state":"post"
     }
