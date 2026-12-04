@@ -1,7 +1,7 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-04",
-  "generated_at":"2026-12-04T03:00:00+00:00",
+  "generated_at":"2026-12-04T05:00:00+00:00",
   "partial":false,
   "football":[
     {
@@ -50,7 +50,7 @@
       "date":"2026-12-04T03:00:00+00:00",
       "label":"Stars – Kraken",
       "clock":"ŽIVĚ",
-      "score":"1:1",
+      "score":"4:3",
       "live":true,
       "state":"in"
     },
@@ -62,7 +62,7 @@
       "date":"2026-12-04T03:00:00+00:00",
       "label":"Mammoth – Golden Knights",
       "clock":"ŽIVĚ",
-      "score":"2:1",
+      "score":"3:1",
       "live":true,
       "state":"in"
     },
@@ -74,7 +74,7 @@
       "date":"2026-12-04T03:00:00+00:00",
       "label":"Wild – Kings",
       "clock":"ŽIVĚ",
-      "score":"0:1",
+      "score":"2:3",
       "live":true,
       "state":"in"
     },
