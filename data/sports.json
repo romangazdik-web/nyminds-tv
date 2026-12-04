@@ -1,7 +1,7 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-04",
-  "generated_at":"2026-12-04T19:00:00+00:00",
+  "generated_at":"2026-12-04T21:00:00+00:00",
   "partial":false,
   "football":[
     {
@@ -11,10 +11,10 @@
       "weight":2,
       "date":"2026-12-04T20:00:00+00:00",
       "label":"Espanyol – Alavés",
-      "clock":"21:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"1:1",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401884718",
@@ -23,10 +23,10 @@
       "weight":3,
       "date":"2026-12-04T19:30:00+00:00",
       "label":"Paderborn – Bayern",
-      "clock":"20:30",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"1:0",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401874984",
@@ -35,10 +35,10 @@
       "weight":4,
       "date":"2026-12-04T19:45:00+00:00",
       "label":"AS Roma – Bologna",
-      "clock":"20:45",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"1:0",
+      "live":true,
+      "state":"in"
     }
   ],
   "nhl":[
