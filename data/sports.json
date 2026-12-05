@@ -1,7 +1,7 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-05",
-  "generated_at":"2026-12-05T16:00:00+00:00",
+  "generated_at":"2026-12-05T17:00:00+00:00",
   "partial":false,
   "football":[
     {
@@ -12,19 +12,7 @@
       "date":"2026-12-05T16:35:00+00:00",
       "label":"Coventry – Man Utd",
       "clock":"ŽIVĚ",
-      "score":"2:0",
-      "live":true,
-      "state":"in"
-    },
-    {
-      "id":"401882779",
-      "kind":"football",
-      "league":"La Liga",
-      "weight":2,
-      "date":"2026-12-05T15:15:00+00:00",
-      "label":"Levante – Rayo",
-      "clock":"ŽIVĚ",
-      "score":"2:1",
+      "score":"3:1",
       "live":true,
       "state":"in"
     },
@@ -35,10 +23,46 @@
       "weight":1,
       "date":"2026-12-05T17:30:00+00:00",
       "label":"Brighton – Nottm Forest",
-      "clock":"18:30",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"0:0",
+      "live":true,
+      "state":"in"
+    },
+    {
+      "id":"401882777",
+      "kind":"football",
+      "league":"La Liga",
+      "weight":2,
+      "date":"2026-12-05T17:30:00+00:00",
+      "label":"Real Sociedad – Villarreal",
+      "clock":"ŽIVĚ",
+      "score":"0:0",
+      "live":true,
+      "state":"in"
+    },
+    {
+      "id":"401884714",
+      "kind":"football",
+      "league":"Bundesliga",
+      "weight":3,
+      "date":"2026-12-05T17:30:00+00:00",
+      "label":"Bremen – Frankfurt",
+      "clock":"ŽIVĚ",
+      "score":"0:1",
+      "live":true,
+      "state":"in"
+    },
+    {
+      "id":"401875023",
+      "kind":"football",
+      "league":"Serie A",
+      "weight":4,
+      "date":"2026-12-05T17:00:00+00:00",
+      "label":"Inter Milan – Frosinone",
+      "clock":"ŽIVĚ",
+      "score":"4:1",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401879214",
@@ -53,18 +77,6 @@
       "state":"pre"
     },
     {
-      "id":"401882777",
-      "kind":"football",
-      "league":"La Liga",
-      "weight":2,
-      "date":"2026-12-05T17:30:00+00:00",
-      "label":"Real Sociedad – Villarreal",
-      "clock":"18:30",
-      "score":"",
-      "live":false,
-      "state":"pre"
-    },
-    {
       "id":"401882783",
       "kind":"football",
       "league":"La Liga",
@@ -72,30 +84,6 @@
       "date":"2026-12-05T20:00:00+00:00",
       "label":"Celta Vigo – Barcelona",
       "clock":"21:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
-    },
-    {
-      "id":"401884714",
-      "kind":"football",
-      "league":"Bundesliga",
-      "weight":3,
-      "date":"2026-12-05T17:30:00+00:00",
-      "label":"Bremen – Frankfurt",
-      "clock":"18:30",
-      "score":"",
-      "live":false,
-      "state":"pre"
-    },
-    {
-      "id":"401875023",
-      "kind":"football",
-      "league":"Serie A",
-      "weight":4,
-      "date":"2026-12-05T17:00:00+00:00",
-      "label":"Inter Milan – Frosinone",
-      "clock":"18:00",
       "score":"",
       "live":false,
       "state":"pre"
@@ -169,6 +157,18 @@
       "label":"Deportivo – Racing",
       "clock":"KONEC",
       "score":"1:2",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401882779",
+      "kind":"football",
+      "league":"La Liga",
+      "weight":2,
+      "date":"2026-12-05T15:15:00+00:00",
+      "label":"Levante – Rayo",
+      "clock":"KONEC",
+      "score":"2:1",
       "live":false,
       "state":"post"
     },
