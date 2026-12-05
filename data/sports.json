@@ -1,7 +1,7 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-05",
-  "generated_at":"2026-12-05T01:00:00+00:00",
+  "generated_at":"2026-12-05T03:00:00+00:00",
   "partial":false,
   "football":[
     {
@@ -247,18 +247,6 @@
   ],
   "nhl":[
     {
-      "id":"401892855",
-      "kind":"nhl",
-      "league":"NHL",
-      "weight":0,
-      "date":"2026-12-05T00:00:00+00:00",
-      "label":"Sharks – Islanders",
-      "clock":"ŽIVĚ",
-      "score":"1:2",
-      "live":true,
-      "state":"in"
-    },
-    {
       "id":"401892856",
       "kind":"nhl",
       "league":"NHL",
@@ -266,7 +254,7 @@
       "date":"2026-12-05T01:00:00+00:00",
       "label":"Blackhawks – Blues",
       "clock":"ŽIVĚ",
-      "score":"1:0",
+      "score":"2:0",
       "live":true,
       "state":"in"
     },
@@ -277,10 +265,10 @@
       "weight":0,
       "date":"2026-12-05T02:00:00+00:00",
       "label":"Sabres – Canucks",
-      "clock":"03:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"3:3",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892858",
@@ -289,10 +277,10 @@
       "weight":0,
       "date":"2026-12-05T03:00:00+00:00",
       "label":"Kraken – Ducks",
-      "clock":"04:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"0:0",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892859",
@@ -437,6 +425,18 @@
       "score":"",
       "live":false,
       "state":"pre"
+    },
+    {
+      "id":"401892855",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-05T00:00:00+00:00",
+      "label":"Sharks – Islanders",
+      "clock":"KONEC",
+      "score":"2:3",
+      "live":false,
+      "state":"post"
     }
   ]
 }
