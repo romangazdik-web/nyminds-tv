@@ -1,7 +1,7 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-05",
-  "generated_at":"2026-12-05T00:00:00+00:00",
+  "generated_at":"2026-12-05T01:00:00+00:00",
   "partial":false,
   "football":[
     {
@@ -253,10 +253,10 @@
       "weight":0,
       "date":"2026-12-05T00:00:00+00:00",
       "label":"Sharks – Islanders",
-      "clock":"01:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"1:2",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892856",
@@ -265,10 +265,10 @@
       "weight":0,
       "date":"2026-12-05T01:00:00+00:00",
       "label":"Blackhawks – Blues",
-      "clock":"02:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"1:0",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892857",
