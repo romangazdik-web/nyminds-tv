@@ -1,7 +1,7 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-05",
-  "generated_at":"2026-12-05T04:00:00+00:00",
+  "generated_at":"2026-12-05T06:00:00+00:00",
   "partial":false,
   "football":[
     {
@@ -247,30 +247,6 @@
   ],
   "nhl":[
     {
-      "id":"401892857",
-      "kind":"nhl",
-      "league":"NHL",
-      "weight":0,
-      "date":"2026-12-05T02:00:00+00:00",
-      "label":"Sabres – Canucks",
-      "clock":"ŽIVĚ",
-      "score":"4:5",
-      "live":true,
-      "state":"in"
-    },
-    {
-      "id":"401892858",
-      "kind":"nhl",
-      "league":"NHL",
-      "weight":0,
-      "date":"2026-12-05T03:00:00+00:00",
-      "label":"Kraken – Ducks",
-      "clock":"ŽIVĚ",
-      "score":"3:2",
-      "live":true,
-      "state":"in"
-    },
-    {
       "id":"401892859",
       "kind":"nhl",
       "league":"NHL",
@@ -435,6 +411,30 @@
       "label":"Blackhawks – Blues",
       "clock":"KONEC",
       "score":"3:0",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401892857",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-05T02:00:00+00:00",
+      "label":"Sabres – Canucks",
+      "clock":"KONEC",
+      "score":"4:6",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401892858",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-05T03:00:00+00:00",
+      "label":"Kraken – Ducks",
+      "clock":"KONEC",
+      "score":"7:4",
       "live":false,
       "state":"post"
     }
