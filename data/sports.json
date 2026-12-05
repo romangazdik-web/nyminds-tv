@@ -1,21 +1,9 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-05",
-  "generated_at":"2026-12-05T17:00:00+00:00",
+  "generated_at":"2026-12-05T19:00:00+00:00",
   "partial":false,
   "football":[
-    {
-      "id":"401879210",
-      "kind":"football",
-      "league":"Premier League",
-      "weight":1,
-      "date":"2026-12-05T16:35:00+00:00",
-      "label":"Coventry – Man Utd",
-      "clock":"ŽIVĚ",
-      "score":"3:1",
-      "live":true,
-      "state":"in"
-    },
     {
       "id":"401878747",
       "kind":"football",
@@ -36,7 +24,7 @@
       "date":"2026-12-05T17:30:00+00:00",
       "label":"Real Sociedad – Villarreal",
       "clock":"ŽIVĚ",
-      "score":"0:0",
+      "score":"2:1",
       "live":true,
       "state":"in"
     },
@@ -48,19 +36,7 @@
       "date":"2026-12-05T17:30:00+00:00",
       "label":"Bremen – Frankfurt",
       "clock":"ŽIVĚ",
-      "score":"0:1",
-      "live":true,
-      "state":"in"
-    },
-    {
-      "id":"401875023",
-      "kind":"football",
-      "league":"Serie A",
-      "weight":4,
-      "date":"2026-12-05T17:00:00+00:00",
-      "label":"Inter Milan – Frosinone",
-      "clock":"ŽIVĚ",
-      "score":"4:1",
+      "score":"2:1",
       "live":true,
       "state":"in"
     },
@@ -145,6 +121,18 @@
       "label":"Ipswich – Leeds",
       "clock":"KONEC",
       "score":"2:1",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401879210",
+      "kind":"football",
+      "league":"Premier League",
+      "weight":1,
+      "date":"2026-12-05T16:35:00+00:00",
+      "label":"Coventry – Man Utd",
+      "clock":"KONEC",
+      "score":"3:1",
       "live":false,
       "state":"post"
     },
@@ -243,6 +231,18 @@
       "score":"2:0",
       "live":false,
       "state":"post"
+    },
+    {
+      "id":"401875023",
+      "kind":"football",
+      "league":"Serie A",
+      "weight":4,
+      "date":"2026-12-05T17:00:00+00:00",
+      "label":"Inter Milan – Frosinone",
+      "clock":"KONEC",
+      "score":"4:4",
+      "live":false,
+      "state":"post"
     }
   ],
   "nhl":[
@@ -253,10 +253,10 @@
       "weight":0,
       "date":"2026-12-05T18:00:00+00:00",
       "label":"Red Wings – Bruins",
-      "clock":"19:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"2:1",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892860",
@@ -265,10 +265,10 @@
       "weight":0,
       "date":"2026-12-05T18:00:00+00:00",
       "label":"Panthers – Canadiens",
-      "clock":"19:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"1:1",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892861",
