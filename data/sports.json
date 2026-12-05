@@ -1,9 +1,69 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-05",
-  "generated_at":"2026-12-05T14:00:00+00:00",
+  "generated_at":"2026-12-05T15:00:00+00:00",
   "partial":false,
   "football":[
+    {
+      "id":"401879216",
+      "kind":"football",
+      "league":"Premier League",
+      "weight":1,
+      "date":"2026-12-05T15:00:00+00:00",
+      "label":"Hull – Bournemouth",
+      "clock":"ŽIVĚ",
+      "score":"0:1",
+      "live":true,
+      "state":"in"
+    },
+    {
+      "id":"401879215",
+      "kind":"football",
+      "league":"Premier League",
+      "weight":1,
+      "date":"2026-12-05T15:00:00+00:00",
+      "label":"C Palace – Aston Villa",
+      "clock":"ŽIVĚ",
+      "score":"0:3",
+      "live":true,
+      "state":"in"
+    },
+    {
+      "id":"401879211",
+      "kind":"football",
+      "league":"Premier League",
+      "weight":1,
+      "date":"2026-12-05T15:00:00+00:00",
+      "label":"Ipswich – Leeds",
+      "clock":"ŽIVĚ",
+      "score":"1:0",
+      "live":true,
+      "state":"in"
+    },
+    {
+      "id":"401879210",
+      "kind":"football",
+      "league":"Premier League",
+      "weight":1,
+      "date":"2026-12-05T16:35:00+00:00",
+      "label":"Coventry – Man Utd",
+      "clock":"ŽIVĚ",
+      "score":"0:0",
+      "live":true,
+      "state":"in"
+    },
+    {
+      "id":"401882779",
+      "kind":"football",
+      "league":"La Liga",
+      "weight":2,
+      "date":"2026-12-05T15:15:00+00:00",
+      "label":"Levante – Rayo",
+      "clock":"ŽIVĚ",
+      "score":"1:0",
+      "live":true,
+      "state":"in"
+    },
     {
       "id":"401884712",
       "kind":"football",
@@ -60,69 +120,9 @@
       "date":"2026-12-05T14:30:00+00:00",
       "label":"Hoffenheim – Freiburg",
       "clock":"ŽIVĚ",
-      "score":"0:0",
+      "score":"1:1",
       "live":true,
       "state":"in"
-    },
-    {
-      "id":"401874975",
-      "kind":"football",
-      "league":"Serie A",
-      "weight":4,
-      "date":"2026-12-05T14:00:00+00:00",
-      "label":"Como – Monza",
-      "clock":"ŽIVĚ",
-      "score":"1:0",
-      "live":true,
-      "state":"in"
-    },
-    {
-      "id":"401879216",
-      "kind":"football",
-      "league":"Premier League",
-      "weight":1,
-      "date":"2026-12-05T15:00:00+00:00",
-      "label":"Hull – Bournemouth",
-      "clock":"16:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
-    },
-    {
-      "id":"401879215",
-      "kind":"football",
-      "league":"Premier League",
-      "weight":1,
-      "date":"2026-12-05T15:00:00+00:00",
-      "label":"C Palace – Aston Villa",
-      "clock":"16:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
-    },
-    {
-      "id":"401879211",
-      "kind":"football",
-      "league":"Premier League",
-      "weight":1,
-      "date":"2026-12-05T15:00:00+00:00",
-      "label":"Ipswich – Leeds",
-      "clock":"16:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
-    },
-    {
-      "id":"401879210",
-      "kind":"football",
-      "league":"Premier League",
-      "weight":1,
-      "date":"2026-12-05T15:00:00+00:00",
-      "label":"Coventry – Man Utd",
-      "clock":"16:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
     },
     {
       "id":"401878747",
@@ -144,18 +144,6 @@
       "date":"2026-12-05T20:00:00+00:00",
       "label":"Man City – Brentford",
       "clock":"21:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
-    },
-    {
-      "id":"401882779",
-      "kind":"football",
-      "league":"La Liga",
-      "weight":2,
-      "date":"2026-12-05T15:15:00+00:00",
-      "label":"Levante – Rayo",
-      "clock":"16:15",
       "score":"",
       "live":false,
       "state":"pre"
@@ -241,6 +229,18 @@
       "label":"Deportivo – Racing",
       "clock":"KONEC",
       "score":"1:2",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401874975",
+      "kind":"football",
+      "league":"Serie A",
+      "weight":4,
+      "date":"2026-12-05T14:00:00+00:00",
+      "label":"Como – Monza",
+      "clock":"KONEC",
+      "score":"2:0",
       "live":false,
       "state":"post"
     }
