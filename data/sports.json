@@ -12,7 +12,19 @@
       "date":"2026-12-05T20:00:00+00:00",
       "label":"Man City – Brentford",
       "clock":"ŽIVĚ",
-      "score":"0:0",
+      "score":"0:1",
+      "live":true,
+      "state":"in"
+    },
+    {
+      "id":"401882783",
+      "kind":"football",
+      "league":"La Liga",
+      "weight":2,
+      "date":"2026-12-05T20:00:00+00:00",
+      "label":"Celta Vigo – Barcelona",
+      "clock":"ŽIVĚ",
+      "score":"1:0",
       "live":true,
       "state":"in"
     },
@@ -27,18 +39,6 @@
       "score":"0:1",
       "live":true,
       "state":"in"
-    },
-    {
-      "id":"401882783",
-      "kind":"football",
-      "league":"La Liga",
-      "weight":2,
-      "date":"2026-12-05T20:00:00+00:00",
-      "label":"Celta Vigo – Barcelona",
-      "clock":"21:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
     },
     {
       "id":"401879213",
@@ -247,30 +247,6 @@
   ],
   "nhl":[
     {
-      "id":"401892859",
-      "kind":"nhl",
-      "league":"NHL",
-      "weight":0,
-      "date":"2026-12-05T18:00:00+00:00",
-      "label":"Red Wings – Bruins",
-      "clock":"ŽIVĚ",
-      "score":"4:1",
-      "live":true,
-      "state":"in"
-    },
-    {
-      "id":"401892860",
-      "kind":"nhl",
-      "league":"NHL",
-      "weight":0,
-      "date":"2026-12-05T18:00:00+00:00",
-      "label":"Panthers – Canadiens",
-      "clock":"ŽIVĚ",
-      "score":"3:2",
-      "live":true,
-      "state":"in"
-    },
-    {
       "id":"401892861",
       "kind":"nhl",
       "league":"NHL",
@@ -278,7 +254,7 @@
       "date":"2026-12-05T19:00:00+00:00",
       "label":"Blue Jackets – Predators",
       "clock":"ŽIVĚ",
-      "score":"1:0",
+      "score":"1:1",
       "live":true,
       "state":"in"
     },
@@ -289,10 +265,10 @@
       "weight":0,
       "date":"2026-12-05T20:00:00+00:00",
       "label":"Devils – Penguins",
-      "clock":"21:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"0:3",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892863",
@@ -301,10 +277,10 @@
       "weight":0,
       "date":"2026-12-05T20:30:00+00:00",
       "label":"Capitals – Flames",
-      "clock":"21:30",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"0:3",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892864",
@@ -435,6 +411,30 @@
       "label":"Kraken – Ducks",
       "clock":"KONEC",
       "score":"7:4",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401892859",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-05T18:00:00+00:00",
+      "label":"Red Wings – Bruins",
+      "clock":"KONEC",
+      "score":"6:3",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401892860",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-05T18:00:00+00:00",
+      "label":"Panthers – Canadiens",
+      "clock":"KONEC",
+      "score":"4:2",
       "live":false,
       "state":"post"
     }
