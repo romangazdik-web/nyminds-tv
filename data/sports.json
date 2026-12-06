@@ -5,18 +5,6 @@
   "partial":false,
   "football":[
     {
-      "id":"401879212",
-      "kind":"football",
-      "league":"Premier League",
-      "weight":1,
-      "date":"2026-12-06T14:00:00+00:00",
-      "label":"Fulham – Everton",
-      "clock":"ŽIVĚ",
-      "score":"1:1",
-      "live":true,
-      "state":"in"
-    },
-    {
       "id":"401878748",
       "kind":"football",
       "league":"Premier League",
@@ -25,6 +13,18 @@
       "label":"Sunderland – Newcastle",
       "clock":"ŽIVĚ",
       "score":"0:1",
+      "live":true,
+      "state":"in"
+    },
+    {
+      "id":"401882785",
+      "kind":"football",
+      "league":"La Liga",
+      "weight":2,
+      "date":"2026-12-06T15:15:00+00:00",
+      "label":"Real Madrid – Athletic",
+      "clock":"ŽIVĚ",
+      "score":"0:0",
       "live":true,
       "state":"in"
     },
@@ -41,18 +41,6 @@
       "state":"in"
     },
     {
-      "id":"401875029",
-      "kind":"football",
-      "league":"Serie A",
-      "weight":4,
-      "date":"2026-12-06T14:00:00+00:00",
-      "label":"Atalanta – Lazio",
-      "clock":"ŽIVĚ",
-      "score":"1:2",
-      "live":true,
-      "state":"in"
-    },
-    {
       "id":"401879209",
       "kind":"football",
       "league":"Premier League",
@@ -60,18 +48,6 @@
       "date":"2026-12-06T16:30:00+00:00",
       "label":"Arsenal – Spurs",
       "clock":"17:30",
-      "score":"",
-      "live":false,
-      "state":"pre"
-    },
-    {
-      "id":"401882785",
-      "kind":"football",
-      "league":"La Liga",
-      "weight":2,
-      "date":"2026-12-06T15:15:00+00:00",
-      "label":"Real Madrid – Athletic",
-      "clock":"16:15",
       "score":"",
       "live":false,
       "state":"pre"
@@ -137,6 +113,18 @@
       "state":"pre"
     },
     {
+      "id":"401879212",
+      "kind":"football",
+      "league":"Premier League",
+      "weight":1,
+      "date":"2026-12-06T14:00:00+00:00",
+      "label":"Fulham – Everton",
+      "clock":"KONEC",
+      "score":"2:2",
+      "live":false,
+      "state":"post"
+    },
+    {
       "id":"401882781",
       "kind":"football",
       "league":"La Liga",
@@ -155,6 +143,18 @@
       "weight":4,
       "date":"2026-12-06T11:30:00+00:00",
       "label":"Torino – Genoa",
+      "clock":"KONEC",
+      "score":"2:2",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401875029",
+      "kind":"football",
+      "league":"Serie A",
+      "weight":4,
+      "date":"2026-12-06T14:00:00+00:00",
+      "label":"Atalanta – Lazio",
       "clock":"KONEC",
       "score":"2:2",
       "live":false,
