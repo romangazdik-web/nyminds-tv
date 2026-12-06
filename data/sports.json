@@ -1,21 +1,9 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-06",
-  "generated_at":"2026-12-06T21:00:00+00:00",
+  "generated_at":"2026-12-06T22:00:00+00:00",
   "partial":false,
   "football":[
-    {
-      "id":"401882784",
-      "kind":"football",
-      "league":"La Liga",
-      "weight":2,
-      "date":"2026-12-06T20:00:00+00:00",
-      "label":"Betis – Atlético",
-      "clock":"ŽIVĚ",
-      "score":"5:5",
-      "live":true,
-      "state":"in"
-    },
     {
       "id":"401879212",
       "kind":"football",
@@ -85,6 +73,18 @@
       "label":"Valencia – Getafe",
       "clock":"KONEC",
       "score":"0:3",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401882784",
+      "kind":"football",
+      "league":"La Liga",
+      "weight":2,
+      "date":"2026-12-06T20:00:00+00:00",
+      "label":"Betis – Atlético",
+      "clock":"KONEC",
+      "score":"5:6",
       "live":false,
       "state":"post"
     },
@@ -163,28 +163,16 @@
   ],
   "nhl":[
     {
-      "id":"401892871",
-      "kind":"nhl",
-      "league":"NHL",
-      "weight":0,
-      "date":"2026-12-06T20:00:00+00:00",
-      "label":"Sharks – Penguins",
-      "clock":"ŽIVĚ",
-      "score":"1:2",
-      "live":true,
-      "state":"in"
-    },
-    {
       "id":"401892872",
       "kind":"nhl",
       "league":"NHL",
       "weight":0,
       "date":"2026-12-06T22:00:00+00:00",
       "label":"Predators – Blues",
-      "clock":"23:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"0:2",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892873",
@@ -315,6 +303,18 @@
       "label":"Stars – Canucks",
       "clock":"KONEC",
       "score":"2:5",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401892871",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-06T20:00:00+00:00",
+      "label":"Sharks – Penguins",
+      "clock":"KONEC",
+      "score":"3:2",
       "live":false,
       "state":"post"
     }
