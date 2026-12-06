@@ -1,7 +1,7 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-06",
-  "generated_at":"2026-12-06T03:00:00+00:00",
+  "generated_at":"2026-12-06T04:00:00+00:00",
   "partial":false,
   "football":[
     {
@@ -163,28 +163,16 @@
   ],
   "nhl":[
     {
-      "id":"401892868",
-      "kind":"nhl",
-      "league":"NHL",
-      "weight":0,
-      "date":"2026-12-06T01:00:00+00:00",
-      "label":"Flyers – Wild",
-      "clock":"ŽIVĚ",
-      "score":"1:1",
-      "live":true,
-      "state":"in"
-    },
-    {
       "id":"401892869",
       "kind":"nhl",
       "league":"NHL",
       "weight":0,
       "date":"2026-12-06T03:00:00+00:00",
       "label":"Mammoth – Kings",
-      "clock":"04:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"3:0",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892870",
@@ -193,10 +181,10 @@
       "weight":0,
       "date":"2026-12-06T03:00:00+00:00",
       "label":"Stars – Canucks",
-      "clock":"04:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"1:2",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892871",
@@ -315,6 +303,18 @@
       "label":"Jets – Golden Knights",
       "clock":"KONEC",
       "score":"3:2",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401892868",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-06T01:00:00+00:00",
+      "label":"Flyers – Wild",
+      "clock":"KONEC",
+      "score":"2:1",
       "live":false,
       "state":"post"
     }
