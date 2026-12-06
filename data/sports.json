@@ -5,6 +5,18 @@
   "partial":false,
   "football":[
     {
+      "id":"401875017",
+      "kind":"football",
+      "league":"Serie A",
+      "weight":4,
+      "date":"2026-12-06T11:30:00+00:00",
+      "label":"Torino – Genoa",
+      "clock":"ŽIVĚ",
+      "score":"0:1",
+      "live":true,
+      "state":"in"
+    },
+    {
       "id":"401879212",
       "kind":"football",
       "league":"Premier League",
@@ -108,18 +120,6 @@
       "date":"2026-12-06T16:30:00+00:00",
       "label":"Stuttgart – Elversberg",
       "clock":"17:30",
-      "score":"",
-      "live":false,
-      "state":"pre"
-    },
-    {
-      "id":"401875017",
-      "kind":"football",
-      "league":"Serie A",
-      "weight":4,
-      "date":"2026-12-06T11:30:00+00:00",
-      "label":"Torino – Genoa",
-      "clock":"12:30",
       "score":"",
       "live":false,
       "state":"pre"
