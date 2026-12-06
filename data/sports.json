@@ -1,7 +1,7 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-06",
-  "generated_at":"2026-12-06T04:00:00+00:00",
+  "generated_at":"2026-12-06T05:00:00+00:00",
   "partial":false,
   "football":[
     {
@@ -170,7 +170,7 @@
       "date":"2026-12-06T03:00:00+00:00",
       "label":"Mammoth – Kings",
       "clock":"ŽIVĚ",
-      "score":"3:0",
+      "score":"4:1",
       "live":true,
       "state":"in"
     },
@@ -182,7 +182,7 @@
       "date":"2026-12-06T03:00:00+00:00",
       "label":"Stars – Canucks",
       "clock":"ŽIVĚ",
-      "score":"1:2",
+      "score":"2:5",
       "live":true,
       "state":"in"
     },
