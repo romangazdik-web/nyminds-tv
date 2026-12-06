@@ -1,7 +1,7 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-06",
-  "generated_at":"2026-12-06T16:00:00+00:00",
+  "generated_at":"2026-12-06T17:00:00+00:00",
   "partial":false,
   "football":[
     {
@@ -12,19 +12,19 @@
       "date":"2026-12-06T16:30:00+00:00",
       "label":"Arsenal – Spurs",
       "clock":"ŽIVĚ",
-      "score":"0:0",
+      "score":"1:0",
       "live":true,
       "state":"in"
     },
     {
-      "id":"401882785",
+      "id":"401882782",
       "kind":"football",
       "league":"La Liga",
       "weight":2,
-      "date":"2026-12-06T15:15:00+00:00",
-      "label":"Real Madrid – Athletic",
+      "date":"2026-12-06T17:30:00+00:00",
+      "label":"Valencia – Getafe",
       "clock":"ŽIVĚ",
-      "score":"1:1",
+      "score":"0:0",
       "live":true,
       "state":"in"
     },
@@ -36,21 +36,21 @@
       "date":"2026-12-06T16:30:00+00:00",
       "label":"Stuttgart – Elversberg",
       "clock":"ŽIVĚ",
-      "score":"2:0",
+      "score":"3:0",
       "live":true,
       "state":"in"
     },
     {
-      "id":"401882782",
+      "id":"401875006",
       "kind":"football",
-      "league":"La Liga",
-      "weight":2,
-      "date":"2026-12-06T17:30:00+00:00",
-      "label":"Valencia – Getafe",
-      "clock":"18:30",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "league":"Serie A",
+      "weight":4,
+      "date":"2026-12-06T17:00:00+00:00",
+      "label":"Udinese – Juventus",
+      "clock":"ŽIVĚ",
+      "score":"1:0",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401882784",
@@ -60,18 +60,6 @@
       "date":"2026-12-06T20:00:00+00:00",
       "label":"Betis – Atlético",
       "clock":"21:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
-    },
-    {
-      "id":"401875006",
-      "kind":"football",
-      "league":"Serie A",
-      "weight":4,
-      "date":"2026-12-06T17:00:00+00:00",
-      "label":"Udinese – Juventus",
-      "clock":"18:00",
       "score":"",
       "live":false,
       "state":"pre"
@@ -121,6 +109,18 @@
       "label":"Elche – Osasuna",
       "clock":"KONEC",
       "score":"2:0",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401882785",
+      "kind":"football",
+      "league":"La Liga",
+      "weight":2,
+      "date":"2026-12-06T15:15:00+00:00",
+      "label":"Real Madrid – Athletic",
+      "clock":"KONEC",
+      "score":"1:1",
       "live":false,
       "state":"post"
     },
