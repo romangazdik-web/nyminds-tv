@@ -1,7 +1,7 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-06",
-  "generated_at":"2026-12-06T14:00:00+00:00",
+  "generated_at":"2026-12-06T15:00:00+00:00",
   "partial":false,
   "football":[
     {
@@ -12,7 +12,7 @@
       "date":"2026-12-06T14:00:00+00:00",
       "label":"Fulham – Everton",
       "clock":"ŽIVĚ",
-      "score":"0:0",
+      "score":"1:1",
       "live":true,
       "state":"in"
     },
@@ -24,19 +24,19 @@
       "date":"2026-12-06T14:00:00+00:00",
       "label":"Sunderland – Newcastle",
       "clock":"ŽIVĚ",
-      "score":"0:0",
+      "score":"0:1",
       "live":true,
       "state":"in"
     },
     {
-      "id":"401882781",
+      "id":"401884711",
       "kind":"football",
-      "league":"La Liga",
-      "weight":2,
-      "date":"2026-12-06T13:00:00+00:00",
-      "label":"Elche – Osasuna",
+      "league":"Bundesliga",
+      "weight":3,
+      "date":"2026-12-06T14:30:00+00:00",
+      "label":"Dortmund – Schalke",
       "clock":"ŽIVĚ",
-      "score":"2:0",
+      "score":"0:1",
       "live":true,
       "state":"in"
     },
@@ -48,7 +48,7 @@
       "date":"2026-12-06T14:00:00+00:00",
       "label":"Atalanta – Lazio",
       "clock":"ŽIVĚ",
-      "score":"0:0",
+      "score":"1:2",
       "live":true,
       "state":"in"
     },
@@ -101,18 +101,6 @@
       "state":"pre"
     },
     {
-      "id":"401884711",
-      "kind":"football",
-      "league":"Bundesliga",
-      "weight":3,
-      "date":"2026-12-06T14:30:00+00:00",
-      "label":"Dortmund – Schalke",
-      "clock":"15:30",
-      "score":"",
-      "live":false,
-      "state":"pre"
-    },
-    {
       "id":"401884710",
       "kind":"football",
       "league":"Bundesliga",
@@ -147,6 +135,18 @@
       "score":"",
       "live":false,
       "state":"pre"
+    },
+    {
+      "id":"401882781",
+      "kind":"football",
+      "league":"La Liga",
+      "weight":2,
+      "date":"2026-12-06T13:00:00+00:00",
+      "label":"Elche – Osasuna",
+      "clock":"KONEC",
+      "score":"2:0",
+      "live":false,
+      "state":"post"
     },
     {
       "id":"401875017",
