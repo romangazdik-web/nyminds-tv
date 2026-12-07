@@ -1,7 +1,7 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-07",
-  "generated_at":"2026-12-07T01:00:00+00:00",
+  "generated_at":"2026-12-07T03:00:00+00:00",
   "partial":false,
   "football":[
     {
@@ -43,30 +43,6 @@
   ],
   "nhl":[
     {
-      "id":"401892873",
-      "kind":"nhl",
-      "league":"NHL",
-      "weight":0,
-      "date":"2026-12-07T00:00:00+00:00",
-      "label":"Senators – Canadiens",
-      "clock":"ŽIVĚ",
-      "score":"1:0",
-      "live":true,
-      "state":"in"
-    },
-    {
-      "id":"401892874",
-      "kind":"nhl",
-      "league":"NHL",
-      "weight":0,
-      "date":"2026-12-07T00:00:00+00:00",
-      "label":"Oilers – Blackhawks",
-      "clock":"ŽIVĚ",
-      "score":"2:3",
-      "live":true,
-      "state":"in"
-    },
-    {
       "id":"401892875",
       "kind":"nhl",
       "league":"NHL",
@@ -74,7 +50,7 @@
       "date":"2026-12-07T01:00:00+00:00",
       "label":"Jets – Ducks",
       "clock":"ŽIVĚ",
-      "score":"1:1",
+      "score":"2:3",
       "live":true,
       "state":"in"
     },
@@ -86,7 +62,7 @@
       "date":"2026-12-07T01:00:00+00:00",
       "label":"Sabres – Kraken",
       "clock":"ŽIVĚ",
-      "score":"1:0",
+      "score":"3:1",
       "live":true,
       "state":"in"
     },
@@ -137,6 +113,30 @@
       "score":"",
       "live":false,
       "state":"pre"
+    },
+    {
+      "id":"401892873",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-07T00:00:00+00:00",
+      "label":"Senators – Canadiens",
+      "clock":"KONEC",
+      "score":"1:2",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401892874",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-07T00:00:00+00:00",
+      "label":"Oilers – Blackhawks",
+      "clock":"KONEC",
+      "score":"2:4",
+      "live":false,
+      "state":"post"
     }
   ]
 }
