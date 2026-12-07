@@ -1,21 +1,9 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-07",
-  "generated_at":"2026-12-07T18:00:00+00:00",
+  "generated_at":"2026-12-07T19:00:00+00:00",
   "partial":false,
   "football":[
-    {
-      "id":"401875011",
-      "kind":"football",
-      "league":"Serie A",
-      "weight":4,
-      "date":"2026-12-07T17:30:00+00:00",
-      "label":"Sassuolo – Venezia",
-      "clock":"ŽIVĚ",
-      "score":"0:1",
-      "live":true,
-      "state":"in"
-    },
     {
       "id":"401882778",
       "kind":"football",
@@ -39,6 +27,18 @@
       "score":"",
       "live":false,
       "state":"pre"
+    },
+    {
+      "id":"401875011",
+      "kind":"football",
+      "league":"Serie A",
+      "weight":4,
+      "date":"2026-12-07T17:30:00+00:00",
+      "label":"Sassuolo – Venezia",
+      "clock":"KONEC",
+      "score":"2:1",
+      "live":false,
+      "state":"post"
     }
   ],
   "nhl":[
@@ -50,7 +50,7 @@
       "date":"2026-12-07T18:00:00+00:00",
       "label":"Avalanche – Islanders",
       "clock":"ŽIVĚ",
-      "score":"0:0",
+      "score":"1:1",
       "live":true,
       "state":"in"
     },
