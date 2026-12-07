@@ -1,7 +1,7 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-07",
-  "generated_at":"2026-12-06T23:00:00+00:00",
+  "generated_at":"2026-12-07T01:00:00+00:00",
   "partial":false,
   "football":[
     {
@@ -49,10 +49,10 @@
       "weight":0,
       "date":"2026-12-07T00:00:00+00:00",
       "label":"Senators – Canadiens",
-      "clock":"01:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"1:0",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892874",
@@ -61,10 +61,10 @@
       "weight":0,
       "date":"2026-12-07T00:00:00+00:00",
       "label":"Oilers – Blackhawks",
-      "clock":"01:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"2:3",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892875",
@@ -73,10 +73,10 @@
       "weight":0,
       "date":"2026-12-07T01:00:00+00:00",
       "label":"Jets – Ducks",
-      "clock":"02:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"1:1",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892876",
@@ -85,10 +85,10 @@
       "weight":0,
       "date":"2026-12-07T01:00:00+00:00",
       "label":"Sabres – Kraken",
-      "clock":"02:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"1:0",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892877",
