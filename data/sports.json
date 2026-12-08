@@ -1,33 +1,9 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-08",
-  "generated_at":"2026-12-08T19:00:00+00:00",
+  "generated_at":"2026-12-08T20:00:00+00:00",
   "partial":false,
   "football":[
-    {
-      "id":"401915290",
-      "kind":"football",
-      "league":"Liga mistrů",
-      "weight":0,
-      "date":"2026-12-08T17:45:00+00:00",
-      "label":"Feyenoord – Viking FK",
-      "clock":"ŽIVĚ",
-      "score":"2:1",
-      "live":true,
-      "state":"in"
-    },
-    {
-      "id":"401915372",
-      "kind":"football",
-      "league":"Liga mistrů",
-      "weight":0,
-      "date":"2026-12-08T17:45:00+00:00",
-      "label":"Sabah – Villarreal",
-      "clock":"ŽIVĚ",
-      "score":"2:2",
-      "live":true,
-      "state":"in"
-    },
     {
       "id":"401915289",
       "kind":"football",
@@ -35,10 +11,10 @@
       "weight":0,
       "date":"2026-12-08T20:00:00+00:00",
       "label":"Galatasaray – AEK Athens",
-      "clock":"21:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"0:0",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401915288",
@@ -47,10 +23,10 @@
       "weight":0,
       "date":"2026-12-08T20:00:00+00:00",
       "label":"Sporting – AS Roma",
-      "clock":"21:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"0:0",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401915286",
@@ -59,10 +35,10 @@
       "weight":0,
       "date":"2026-12-08T20:00:00+00:00",
       "label":"PSG – Aston Villa",
-      "clock":"21:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"0:0",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401915285",
@@ -71,10 +47,10 @@
       "weight":0,
       "date":"2026-12-08T20:00:00+00:00",
       "label":"Man City – Barcelona",
-      "clock":"21:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"0:0",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401915284",
@@ -83,10 +59,10 @@
       "weight":0,
       "date":"2026-12-08T20:00:00+00:00",
       "label":"Slavia Prague – Bayern",
-      "clock":"21:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"1:0",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401915371",
@@ -95,10 +71,10 @@
       "weight":0,
       "date":"2026-12-08T20:00:00+00:00",
       "label":"RB Leipzig – Man Utd",
-      "clock":"21:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"0:0",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401915287",
@@ -107,10 +83,34 @@
       "weight":0,
       "date":"2026-12-08T20:00:00+00:00",
       "label":"Club Brugge – Napoli",
-      "clock":"21:00",
-      "score":"",
+      "clock":"ŽIVĚ",
+      "score":"1:0",
+      "live":true,
+      "state":"in"
+    },
+    {
+      "id":"401915290",
+      "kind":"football",
+      "league":"Liga mistrů",
+      "weight":0,
+      "date":"2026-12-08T17:45:00+00:00",
+      "label":"Feyenoord – Viking FK",
+      "clock":"KONEC",
+      "score":"3:2",
       "live":false,
-      "state":"pre"
+      "state":"post"
+    },
+    {
+      "id":"401915372",
+      "kind":"football",
+      "league":"Liga mistrů",
+      "weight":0,
+      "date":"2026-12-08T17:45:00+00:00",
+      "label":"Sabah – Villarreal",
+      "clock":"KONEC",
+      "score":"4:2",
+      "live":false,
+      "state":"post"
     }
   ],
   "nhl":[
