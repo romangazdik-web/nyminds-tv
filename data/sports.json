@@ -1,7 +1,7 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-08",
-  "generated_at":"2026-12-08T17:00:00+00:00",
+  "generated_at":"2026-12-08T19:00:00+00:00",
   "partial":false,
   "football":[
     {
@@ -11,10 +11,10 @@
       "weight":0,
       "date":"2026-12-08T17:45:00+00:00",
       "label":"Feyenoord – Viking FK",
-      "clock":"18:45",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"2:1",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401915372",
@@ -23,10 +23,10 @@
       "weight":0,
       "date":"2026-12-08T17:45:00+00:00",
       "label":"Sabah – Villarreal",
-      "clock":"18:45",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"2:2",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401915289",
