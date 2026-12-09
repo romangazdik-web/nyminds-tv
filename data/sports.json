@@ -1,7 +1,7 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-09",
-  "generated_at":"2026-12-08T23:00:00+00:00",
+  "generated_at":"2026-12-09T00:00:00+00:00",
   "partial":false,
   "football":[
     {
@@ -133,10 +133,10 @@
       "weight":0,
       "date":"2026-12-09T00:00:00+00:00",
       "label":"Golden Knights – Canadiens",
-      "clock":"01:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"0:0",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892882",
@@ -145,10 +145,10 @@
       "weight":0,
       "date":"2026-12-09T00:00:00+00:00",
       "label":"Ducks – Senators",
-      "clock":"01:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"0:0",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892883",
@@ -157,10 +157,10 @@
       "weight":0,
       "date":"2026-12-09T00:00:00+00:00",
       "label":"Bruins – Panthers",
-      "clock":"01:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"0:0",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892885",
@@ -169,10 +169,10 @@
       "weight":0,
       "date":"2026-12-09T00:00:00+00:00",
       "label":"Rangers – Hurricanes",
-      "clock":"01:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"0:0",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892887",
