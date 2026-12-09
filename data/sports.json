@@ -1,7 +1,7 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-09",
-  "generated_at":"2026-12-09T00:00:00+00:00",
+  "generated_at":"2026-12-09T01:00:00+00:00",
   "partial":false,
   "football":[
     {
@@ -134,7 +134,7 @@
       "date":"2026-12-09T00:00:00+00:00",
       "label":"Golden Knights – Canadiens",
       "clock":"ŽIVĚ",
-      "score":"0:0",
+      "score":"2:2",
       "live":true,
       "state":"in"
     },
@@ -146,7 +146,7 @@
       "date":"2026-12-09T00:00:00+00:00",
       "label":"Ducks – Senators",
       "clock":"ŽIVĚ",
-      "score":"0:0",
+      "score":"3:1",
       "live":true,
       "state":"in"
     },
@@ -158,7 +158,7 @@
       "date":"2026-12-09T00:00:00+00:00",
       "label":"Bruins – Panthers",
       "clock":"ŽIVĚ",
-      "score":"0:0",
+      "score":"4:3",
       "live":true,
       "state":"in"
     },
@@ -170,7 +170,7 @@
       "date":"2026-12-09T00:00:00+00:00",
       "label":"Rangers – Hurricanes",
       "clock":"ŽIVĚ",
-      "score":"0:0",
+      "score":"3:0",
       "live":true,
       "state":"in"
     },
@@ -181,10 +181,10 @@
       "weight":0,
       "date":"2026-12-09T00:00:00+00:00",
       "label":"Flyers – Jets",
-      "clock":"01:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"3:2",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892884",
@@ -193,10 +193,10 @@
       "weight":0,
       "date":"2026-12-09T00:30:00+00:00",
       "label":"Blackhawks – Penguins",
-      "clock":"01:30",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"3:0",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892886",
@@ -205,10 +205,10 @@
       "weight":0,
       "date":"2026-12-09T01:00:00+00:00",
       "label":"Avalanche – Blues",
-      "clock":"02:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"2:1",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892888",
@@ -217,10 +217,10 @@
       "weight":0,
       "date":"2026-12-09T01:00:00+00:00",
       "label":"Predators – Flames",
-      "clock":"02:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"1:1",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892889",
@@ -229,10 +229,10 @@
       "weight":0,
       "date":"2026-12-09T01:00:00+00:00",
       "label":"Oilers – Wild",
-      "clock":"02:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"1:2",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892890",
