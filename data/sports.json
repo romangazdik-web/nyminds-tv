@@ -1,45 +1,9 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-09",
-  "generated_at":"2026-12-09T19:00:00+00:00",
+  "generated_at":"2026-12-09T20:00:00+00:00",
   "partial":false,
   "football":[
-    {
-      "id":"401915283",
-      "kind":"football",
-      "league":"Liga mistrů",
-      "weight":0,
-      "date":"2026-12-09T17:45:00+00:00",
-      "label":"Como – Betis",
-      "clock":"ŽIVĚ",
-      "score":"0:0",
-      "live":true,
-      "state":"in"
-    },
-    {
-      "id":"401915282",
-      "kind":"football",
-      "league":"Liga mistrů",
-      "weight":0,
-      "date":"2026-12-09T17:45:00+00:00",
-      "label":"Shakhtar – S Bratislava",
-      "clock":"ŽIVĚ",
-      "score":"0:3",
-      "live":true,
-      "state":"in"
-    },
-    {
-      "id":"401882849",
-      "kind":"football",
-      "league":"La Liga",
-      "weight":2,
-      "date":"2026-12-09T19:00:00+00:00",
-      "label":"Athletic – Rayo",
-      "clock":"ŽIVĚ",
-      "score":"0:1",
-      "live":true,
-      "state":"in"
-    },
     {
       "id":"401915367",
       "kind":"football",
@@ -47,10 +11,10 @@
       "weight":0,
       "date":"2026-12-09T20:00:00+00:00",
       "label":"Real Madrid – Arsenal",
-      "clock":"21:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"1:3",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401915368",
@@ -59,10 +23,10 @@
       "weight":0,
       "date":"2026-12-09T20:00:00+00:00",
       "label":"Inter Milan – Dortmund",
-      "clock":"21:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"0:0",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401915281",
@@ -71,10 +35,10 @@
       "weight":0,
       "date":"2026-12-09T20:00:00+00:00",
       "label":"Fenerbahce – LASK Linz",
-      "clock":"21:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"0:1",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401915370",
@@ -83,10 +47,10 @@
       "weight":0,
       "date":"2026-12-09T20:00:00+00:00",
       "label":"Bodo/Glimt – Lens",
-      "clock":"21:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"2:0",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401915369",
@@ -95,10 +59,10 @@
       "weight":0,
       "date":"2026-12-09T20:00:00+00:00",
       "label":"FC Porto – Liverpool",
-      "clock":"21:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"0:0",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401915366",
@@ -107,10 +71,10 @@
       "weight":0,
       "date":"2026-12-09T20:00:00+00:00",
       "label":"Atlético – PSV",
-      "clock":"21:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"0:1",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401915365",
@@ -119,10 +83,46 @@
       "weight":0,
       "date":"2026-12-09T20:00:00+00:00",
       "label":"Lille – Stuttgart",
-      "clock":"21:00",
-      "score":"",
+      "clock":"ŽIVĚ",
+      "score":"0:1",
+      "live":true,
+      "state":"in"
+    },
+    {
+      "id":"401915283",
+      "kind":"football",
+      "league":"Liga mistrů",
+      "weight":0,
+      "date":"2026-12-09T17:45:00+00:00",
+      "label":"Como – Betis",
+      "clock":"KONEC",
+      "score":"0:0",
       "live":false,
-      "state":"pre"
+      "state":"post"
+    },
+    {
+      "id":"401915282",
+      "kind":"football",
+      "league":"Liga mistrů",
+      "weight":0,
+      "date":"2026-12-09T17:45:00+00:00",
+      "label":"Shakhtar – S Bratislava",
+      "clock":"KONEC",
+      "score":"0:3",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401882849",
+      "kind":"football",
+      "league":"La Liga",
+      "weight":2,
+      "date":"2026-12-09T19:00:00+00:00",
+      "label":"Athletic – Rayo",
+      "clock":"KONEC",
+      "score":"0:5",
+      "live":false,
+      "state":"post"
     }
   ],
   "nhl":[
