@@ -1,22 +1,10 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-10",
-  "generated_at":"2026-12-10T04:00:00+00:00",
+  "generated_at":"2026-12-10T06:00:00+00:00",
   "partial":false,
   "football":[],
   "nhl":[
-    {
-      "id":"401892893",
-      "kind":"nhl",
-      "league":"NHL",
-      "weight":0,
-      "date":"2026-12-10T02:30:00+00:00",
-      "label":"Sharks – Kings",
-      "clock":"ŽIVĚ",
-      "score":"4:2",
-      "live":true,
-      "state":"in"
-    },
     {
       "id":"401892894",
       "kind":"nhl",
@@ -170,6 +158,18 @@
       "label":"Maple Leafs – Stars",
       "clock":"KONEC",
       "score":"3:0",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401892893",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-10T02:30:00+00:00",
+      "label":"Sharks – Kings",
+      "clock":"KONEC",
+      "score":"6:3",
       "live":false,
       "state":"post"
     }
