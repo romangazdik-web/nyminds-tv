@@ -1,7 +1,7 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-11",
-  "generated_at":"2026-12-10T23:00:00+00:00",
+  "generated_at":"2026-12-11T01:00:00+00:00",
   "partial":false,
   "football":[
     {
@@ -49,10 +49,10 @@
       "weight":0,
       "date":"2026-12-11T00:00:00+00:00",
       "label":"Oilers – Sabres",
-      "clock":"01:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"0:2",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892895",
@@ -61,10 +61,10 @@
       "weight":0,
       "date":"2026-12-11T00:00:00+00:00",
       "label":"Ducks – Canadiens",
-      "clock":"01:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"2:1",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892896",
@@ -73,10 +73,10 @@
       "weight":0,
       "date":"2026-12-11T00:00:00+00:00",
       "label":"Golden Knights – Senators",
-      "clock":"01:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"3:2",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892897",
@@ -85,10 +85,10 @@
       "weight":0,
       "date":"2026-12-11T00:00:00+00:00",
       "label":"Bruins – Lightning",
-      "clock":"01:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"1:3",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892898",
@@ -97,10 +97,10 @@
       "weight":0,
       "date":"2026-12-11T00:00:00+00:00",
       "label":"Penguins – Panthers",
-      "clock":"01:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"0:0",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892899",
@@ -109,10 +109,10 @@
       "weight":0,
       "date":"2026-12-11T00:00:00+00:00",
       "label":"Flames – Islanders",
-      "clock":"01:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"0:2",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892900",
@@ -121,10 +121,10 @@
       "weight":0,
       "date":"2026-12-11T00:00:00+00:00",
       "label":"Wild – Blue Jackets",
-      "clock":"01:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"5:4",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892901",
@@ -133,10 +133,10 @@
       "weight":0,
       "date":"2026-12-11T00:00:00+00:00",
       "label":"Blackhawks – Jets",
-      "clock":"01:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"2:2",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892902",
