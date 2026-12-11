@@ -1,7 +1,7 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-11",
-  "generated_at":"2026-12-11T03:00:00+00:00",
+  "generated_at":"2026-12-11T05:00:00+00:00",
   "partial":false,
   "football":[
     {
@@ -42,42 +42,6 @@
     }
   ],
   "nhl":[
-    {
-      "id":"401892902",
-      "kind":"nhl",
-      "league":"NHL",
-      "weight":0,
-      "date":"2026-12-11T02:00:00+00:00",
-      "label":"Blues – Mammoth",
-      "clock":"ŽIVĚ",
-      "score":"2:1",
-      "live":true,
-      "state":"in"
-    },
-    {
-      "id":"401892903",
-      "kind":"nhl",
-      "league":"NHL",
-      "weight":0,
-      "date":"2026-12-11T02:00:00+00:00",
-      "label":"Predators – Canucks",
-      "clock":"ŽIVĚ",
-      "score":"0:5",
-      "live":true,
-      "state":"in"
-    },
-    {
-      "id":"401892904",
-      "kind":"nhl",
-      "league":"NHL",
-      "weight":0,
-      "date":"2026-12-11T02:50:00+00:00",
-      "label":"Capitals – Kraken",
-      "clock":"ŽIVĚ",
-      "score":"1:1",
-      "live":true,
-      "state":"in"
-    },
     {
       "id":"401892905",
       "kind":"nhl",
@@ -219,6 +183,42 @@
       "label":"Blackhawks – Jets",
       "clock":"KONEC",
       "score":"5:2",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401892902",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-11T02:00:00+00:00",
+      "label":"Blues – Mammoth",
+      "clock":"KONEC",
+      "score":"3:1",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401892903",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-11T02:00:00+00:00",
+      "label":"Predators – Canucks",
+      "clock":"KONEC",
+      "score":"1:5",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401892904",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-11T02:50:00+00:00",
+      "label":"Capitals – Kraken",
+      "clock":"KONEC",
+      "score":"3:6",
       "live":false,
       "state":"post"
     }
