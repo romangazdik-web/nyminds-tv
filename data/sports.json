@@ -1,9 +1,21 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-11",
-  "generated_at":"2026-12-11T17:00:00+00:00",
+  "generated_at":"2026-12-11T19:00:00+00:00",
   "partial":false,
   "football":[
+    {
+      "id":"401884704",
+      "kind":"football",
+      "league":"Bundesliga",
+      "weight":3,
+      "date":"2026-12-11T19:30:00+00:00",
+      "label":"Schalke – Hamburg",
+      "clock":"ŽIVĚ",
+      "score":"0:0",
+      "live":true,
+      "state":"in"
+    },
     {
       "id":"401882773",
       "kind":"football",
@@ -12,18 +24,6 @@
       "date":"2026-12-11T20:00:00+00:00",
       "label":"Sevilla – Elche",
       "clock":"21:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
-    },
-    {
-      "id":"401884704",
-      "kind":"football",
-      "league":"Bundesliga",
-      "weight":3,
-      "date":"2026-12-11T19:30:00+00:00",
-      "label":"Schalke – Hamburg",
-      "clock":"20:30",
       "score":"",
       "live":false,
       "state":"pre"
