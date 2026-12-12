@@ -1,21 +1,9 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-12",
-  "generated_at":"2026-12-12T17:00:00+00:00",
+  "generated_at":"2026-12-12T19:00:00+00:00",
   "partial":false,
   "football":[
-    {
-      "id":"401874982",
-      "kind":"football",
-      "league":"Serie A",
-      "weight":4,
-      "date":"2026-12-12T17:00:00+00:00",
-      "label":"Sassuolo – Lecce",
-      "clock":"ŽIVĚ",
-      "score":"0:0",
-      "live":true,
-      "state":"in"
-    },
     {
       "id":"401878742",
       "kind":"football",
@@ -23,22 +11,10 @@
       "weight":1,
       "date":"2026-12-12T17:30:00+00:00",
       "label":"Chelsea – Man City",
-      "clock":"18:30",
-      "score":"",
-      "live":false,
-      "state":"pre"
-    },
-    {
-      "id":"401882770",
-      "kind":"football",
-      "league":"La Liga",
-      "weight":2,
-      "date":"2026-12-12T17:30:00+00:00",
-      "label":"Barcelona – Málaga",
-      "clock":"18:30",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"3:3",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401882775",
@@ -48,18 +24,6 @@
       "date":"2026-12-12T20:00:00+00:00",
       "label":"Racing – Betis",
       "clock":"21:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
-    },
-    {
-      "id":"401884705",
-      "kind":"football",
-      "league":"Bundesliga",
-      "weight":3,
-      "date":"2026-12-12T17:30:00+00:00",
-      "label":"Frankfurt – Gladbach",
-      "clock":"18:30",
       "score":"",
       "live":false,
       "state":"pre"
@@ -137,6 +101,18 @@
       "state":"post"
     },
     {
+      "id":"401882770",
+      "kind":"football",
+      "league":"La Liga",
+      "weight":2,
+      "date":"2026-12-12T17:30:00+00:00",
+      "label":"Barcelona – Málaga",
+      "clock":"KONEC",
+      "score":"0:6",
+      "live":false,
+      "state":"post"
+    },
+    {
       "id":"401884709",
       "kind":"football",
       "league":"Bundesliga",
@@ -185,6 +161,18 @@
       "state":"post"
     },
     {
+      "id":"401884705",
+      "kind":"football",
+      "league":"Bundesliga",
+      "weight":3,
+      "date":"2026-12-12T17:30:00+00:00",
+      "label":"Frankfurt – Gladbach",
+      "clock":"KONEC",
+      "score":"2:2",
+      "live":false,
+      "state":"post"
+    },
+    {
       "id":"401874820",
       "kind":"football",
       "league":"Serie A",
@@ -193,6 +181,18 @@
       "label":"Venezia – Cagliari",
       "clock":"KONEC",
       "score":"0:0",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401874982",
+      "kind":"football",
+      "league":"Serie A",
+      "weight":4,
+      "date":"2026-12-12T17:00:00+00:00",
+      "label":"Sassuolo – Lecce",
+      "clock":"KONEC",
+      "score":"0:1",
       "live":false,
       "state":"post"
     }
@@ -205,10 +205,10 @@
       "weight":0,
       "date":"2026-12-12T18:00:00+00:00",
       "label":"Devils – Bruins",
-      "clock":"19:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"1:4",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892910",
@@ -217,10 +217,10 @@
       "weight":0,
       "date":"2026-12-12T18:00:00+00:00",
       "label":"Canadiens – Blue Jackets",
-      "clock":"19:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"1:2",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892911",
