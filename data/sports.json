@@ -1,7 +1,7 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-12",
-  "generated_at":"2026-12-12T01:00:00+00:00",
+  "generated_at":"2026-12-12T03:00:00+00:00",
   "partial":false,
   "football":[
     {
@@ -199,52 +199,16 @@
   ],
   "nhl":[
     {
-      "id":"401892905",
-      "kind":"nhl",
-      "league":"NHL",
-      "weight":0,
-      "date":"2026-12-12T00:00:00+00:00",
-      "label":"Rangers – Red Wings",
-      "clock":"ŽIVĚ",
-      "score":"3:4",
-      "live":true,
-      "state":"in"
-    },
-    {
-      "id":"401892906",
-      "kind":"nhl",
-      "league":"NHL",
-      "weight":0,
-      "date":"2026-12-12T00:00:00+00:00",
-      "label":"Flames – Flyers",
-      "clock":"ŽIVĚ",
-      "score":"3:0",
-      "live":true,
-      "state":"in"
-    },
-    {
-      "id":"401892907",
-      "kind":"nhl",
-      "league":"NHL",
-      "weight":0,
-      "date":"2026-12-12T00:00:00+00:00",
-      "label":"Islanders – Hurricanes",
-      "clock":"ŽIVĚ",
-      "score":"1:2",
-      "live":true,
-      "state":"in"
-    },
-    {
       "id":"401892908",
       "kind":"nhl",
       "league":"NHL",
       "weight":0,
       "date":"2026-12-12T03:00:00+00:00",
       "label":"Kings – Sharks",
-      "clock":"04:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"1:1",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892909",
@@ -401,6 +365,42 @@
       "score":"",
       "live":false,
       "state":"pre"
+    },
+    {
+      "id":"401892905",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-12T00:00:00+00:00",
+      "label":"Rangers – Red Wings",
+      "clock":"KONEC",
+      "score":"4:5",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401892906",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-12T00:00:00+00:00",
+      "label":"Flames – Flyers",
+      "clock":"KONEC",
+      "score":"4:0",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401892907",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-12T00:00:00+00:00",
+      "label":"Islanders – Hurricanes",
+      "clock":"KONEC",
+      "score":"3:2",
+      "live":false,
+      "state":"post"
     }
   ]
 }
