@@ -1,7 +1,7 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-12",
-  "generated_at":"2026-12-12T03:00:00+00:00",
+  "generated_at":"2026-12-12T05:00:00+00:00",
   "partial":false,
   "football":[
     {
@@ -206,7 +206,7 @@
       "date":"2026-12-12T03:00:00+00:00",
       "label":"Kings – Sharks",
       "clock":"ŽIVĚ",
-      "score":"1:1",
+      "score":"4:2",
       "live":true,
       "state":"in"
     },
