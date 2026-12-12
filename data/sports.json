@@ -1,7 +1,7 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-12",
-  "generated_at":"2026-12-11T23:00:00+00:00",
+  "generated_at":"2026-12-12T01:00:00+00:00",
   "partial":false,
   "football":[
     {
@@ -205,10 +205,10 @@
       "weight":0,
       "date":"2026-12-12T00:00:00+00:00",
       "label":"Rangers – Red Wings",
-      "clock":"01:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"3:4",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892906",
@@ -217,10 +217,10 @@
       "weight":0,
       "date":"2026-12-12T00:00:00+00:00",
       "label":"Flames – Flyers",
-      "clock":"01:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"3:0",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892907",
@@ -229,10 +229,10 @@
       "weight":0,
       "date":"2026-12-12T00:00:00+00:00",
       "label":"Islanders – Hurricanes",
-      "clock":"01:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"1:2",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892908",
