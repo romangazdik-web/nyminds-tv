@@ -1,7 +1,7 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-12",
-  "generated_at":"2026-12-12T05:00:00+00:00",
+  "generated_at":"2026-12-12T07:00:00+00:00",
   "partial":false,
   "football":[
     {
@@ -199,18 +199,6 @@
   ],
   "nhl":[
     {
-      "id":"401892908",
-      "kind":"nhl",
-      "league":"NHL",
-      "weight":0,
-      "date":"2026-12-12T03:00:00+00:00",
-      "label":"Kings – Sharks",
-      "clock":"ŽIVĚ",
-      "score":"4:2",
-      "live":true,
-      "state":"in"
-    },
-    {
       "id":"401892909",
       "kind":"nhl",
       "league":"NHL",
@@ -399,6 +387,18 @@
       "label":"Islanders – Hurricanes",
       "clock":"KONEC",
       "score":"3:2",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401892908",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-12T03:00:00+00:00",
+      "label":"Kings – Sharks",
+      "clock":"KONEC",
+      "score":"5:2",
       "live":false,
       "state":"post"
     }
