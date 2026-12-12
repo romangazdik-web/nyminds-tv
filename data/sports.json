@@ -1,9 +1,21 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-12",
-  "generated_at":"2026-12-12T11:00:00+00:00",
+  "generated_at":"2026-12-12T13:00:00+00:00",
   "partial":false,
   "football":[
+    {
+      "id":"401882771",
+      "kind":"football",
+      "league":"La Liga",
+      "weight":2,
+      "date":"2026-12-12T13:00:00+00:00",
+      "label":"Alavés – Levante",
+      "clock":"ŽIVĚ",
+      "score":"2:0",
+      "live":true,
+      "state":"in"
+    },
     {
       "id":"401879206",
       "kind":"football",
@@ -48,18 +60,6 @@
       "date":"2026-12-12T17:30:00+00:00",
       "label":"Chelsea – Man City",
       "clock":"18:30",
-      "score":"",
-      "live":false,
-      "state":"pre"
-    },
-    {
-      "id":"401882771",
-      "kind":"football",
-      "league":"La Liga",
-      "weight":2,
-      "date":"2026-12-12T13:00:00+00:00",
-      "label":"Alavés – Levante",
-      "clock":"14:00",
       "score":"",
       "live":false,
       "state":"pre"
