@@ -1,9 +1,21 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-13",
-  "generated_at":"2026-12-13T10:00:00+00:00",
+  "generated_at":"2026-12-13T12:00:00+00:00",
   "partial":false,
   "football":[
+    {
+      "id":"401875007",
+      "kind":"football",
+      "league":"Serie A",
+      "weight":4,
+      "date":"2026-12-13T11:30:00+00:00",
+      "label":"AS Roma – Lazio",
+      "clock":"ŽIVĚ",
+      "score":"1:1",
+      "live":true,
+      "state":"in"
+    },
     {
       "id":"401878746",
       "kind":"football",
@@ -144,18 +156,6 @@
       "date":"2026-12-13T18:30:00+00:00",
       "label":"Leverkusen – Bremen",
       "clock":"19:30",
-      "score":"",
-      "live":false,
-      "state":"pre"
-    },
-    {
-      "id":"401875007",
-      "kind":"football",
-      "league":"Serie A",
-      "weight":4,
-      "date":"2026-12-13T11:30:00+00:00",
-      "label":"AS Roma – Lazio",
-      "clock":"12:30",
       "score":"",
       "live":false,
       "state":"pre"
