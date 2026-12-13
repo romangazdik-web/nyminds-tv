@@ -1,81 +1,9 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-13",
-  "generated_at":"2026-12-13T15:00:00+00:00",
+  "generated_at":"2026-12-13T17:00:00+00:00",
   "partial":false,
   "football":[
-    {
-      "id":"401878746",
-      "kind":"football",
-      "league":"Premier League",
-      "weight":1,
-      "date":"2026-12-13T14:00:00+00:00",
-      "label":"Bournemouth – Arsenal",
-      "clock":"ŽIVĚ",
-      "score":"3:1",
-      "live":true,
-      "state":"in"
-    },
-    {
-      "id":"401878745",
-      "kind":"football",
-      "league":"Premier League",
-      "weight":1,
-      "date":"2026-12-13T14:00:00+00:00",
-      "label":"Everton – Brighton",
-      "clock":"ŽIVĚ",
-      "score":"1:0",
-      "live":true,
-      "state":"in"
-    },
-    {
-      "id":"401878741",
-      "kind":"football",
-      "league":"Premier League",
-      "weight":1,
-      "date":"2026-12-13T14:00:00+00:00",
-      "label":"Nottm Forest – Sunderland",
-      "clock":"ŽIVĚ",
-      "score":"2:2",
-      "live":true,
-      "state":"in"
-    },
-    {
-      "id":"401882774",
-      "kind":"football",
-      "league":"La Liga",
-      "weight":2,
-      "date":"2026-12-13T15:15:00+00:00",
-      "label":"Athletic – Deportivo",
-      "clock":"ŽIVĚ",
-      "score":"0:0",
-      "live":true,
-      "state":"in"
-    },
-    {
-      "id":"401884706",
-      "kind":"football",
-      "league":"Bundesliga",
-      "weight":3,
-      "date":"2026-12-13T14:30:00+00:00",
-      "label":"Freiburg – Mainz",
-      "clock":"ŽIVĚ",
-      "score":"1:2",
-      "live":true,
-      "state":"in"
-    },
-    {
-      "id":"401874766",
-      "kind":"football",
-      "league":"Serie A",
-      "weight":4,
-      "date":"2026-12-13T14:00:00+00:00",
-      "label":"Torino – Inter Milan",
-      "clock":"ŽIVĚ",
-      "score":"2:3",
-      "live":true,
-      "state":"in"
-    },
     {
       "id":"401879208",
       "kind":"football",
@@ -83,10 +11,34 @@
       "weight":1,
       "date":"2026-12-13T16:30:00+00:00",
       "label":"Aston Villa – Coventry",
-      "clock":"17:30",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"0:2",
+      "live":true,
+      "state":"in"
+    },
+    {
+      "id":"401884707",
+      "kind":"football",
+      "league":"Bundesliga",
+      "weight":3,
+      "date":"2026-12-13T16:30:00+00:00",
+      "label":"Bayern – Hoffenheim",
+      "clock":"ŽIVĚ",
+      "score":"1:1",
+      "live":true,
+      "state":"in"
+    },
+    {
+      "id":"401874761",
+      "kind":"football",
+      "league":"Serie A",
+      "weight":4,
+      "date":"2026-12-13T17:00:00+00:00",
+      "label":"Fiorentina – Parma",
+      "clock":"ŽIVĚ",
+      "score":"0:0",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401879207",
@@ -125,18 +77,6 @@
       "state":"pre"
     },
     {
-      "id":"401884707",
-      "kind":"football",
-      "league":"Bundesliga",
-      "weight":3,
-      "date":"2026-12-13T16:30:00+00:00",
-      "label":"Bayern – Hoffenheim",
-      "clock":"17:30",
-      "score":"",
-      "live":false,
-      "state":"pre"
-    },
-    {
       "id":"401884702",
       "kind":"football",
       "league":"Bundesliga",
@@ -144,18 +84,6 @@
       "date":"2026-12-13T18:30:00+00:00",
       "label":"Leverkusen – Bremen",
       "clock":"19:30",
-      "score":"",
-      "live":false,
-      "state":"pre"
-    },
-    {
-      "id":"401874761",
-      "kind":"football",
-      "league":"Serie A",
-      "weight":4,
-      "date":"2026-12-13T17:00:00+00:00",
-      "label":"Fiorentina – Parma",
-      "clock":"18:00",
       "score":"",
       "live":false,
       "state":"pre"
@@ -173,6 +101,42 @@
       "state":"pre"
     },
     {
+      "id":"401878746",
+      "kind":"football",
+      "league":"Premier League",
+      "weight":1,
+      "date":"2026-12-13T14:00:00+00:00",
+      "label":"Bournemouth – Arsenal",
+      "clock":"KONEC",
+      "score":"4:1",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401878745",
+      "kind":"football",
+      "league":"Premier League",
+      "weight":1,
+      "date":"2026-12-13T14:00:00+00:00",
+      "label":"Everton – Brighton",
+      "clock":"KONEC",
+      "score":"2:1",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401878741",
+      "kind":"football",
+      "league":"Premier League",
+      "weight":1,
+      "date":"2026-12-13T14:00:00+00:00",
+      "label":"Nottm Forest – Sunderland",
+      "clock":"KONEC",
+      "score":"2:2",
+      "live":false,
+      "state":"post"
+    },
+    {
       "id":"401882776",
       "kind":"football",
       "league":"La Liga",
@@ -185,6 +149,30 @@
       "state":"post"
     },
     {
+      "id":"401882774",
+      "kind":"football",
+      "league":"La Liga",
+      "weight":2,
+      "date":"2026-12-13T15:15:00+00:00",
+      "label":"Athletic – Deportivo",
+      "clock":"KONEC",
+      "score":"1:1",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401884706",
+      "kind":"football",
+      "league":"Bundesliga",
+      "weight":3,
+      "date":"2026-12-13T14:30:00+00:00",
+      "label":"Freiburg – Mainz",
+      "clock":"KONEC",
+      "score":"1:4",
+      "live":false,
+      "state":"post"
+    },
+    {
       "id":"401875007",
       "kind":"football",
       "league":"Serie A",
@@ -193,6 +181,18 @@
       "label":"AS Roma – Lazio",
       "clock":"KONEC",
       "score":"2:1",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401874766",
+      "kind":"football",
+      "league":"Serie A",
+      "weight":4,
+      "date":"2026-12-13T14:00:00+00:00",
+      "label":"Torino – Inter Milan",
+      "clock":"KONEC",
+      "score":"3:3",
       "live":false,
       "state":"post"
     }
