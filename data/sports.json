@@ -1,7 +1,7 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-13",
-  "generated_at":"2026-12-13T02:00:00+00:00",
+  "generated_at":"2026-12-13T05:00:00+00:00",
   "partial":false,
   "football":[
     {
@@ -199,52 +199,16 @@
   ],
   "nhl":[
     {
-      "id":"401892914",
-      "kind":"nhl",
-      "league":"NHL",
-      "weight":0,
-      "date":"2026-12-13T00:00:00+00:00",
-      "label":"Golden Knights – Maple Leafs",
-      "clock":"ŽIVĚ",
-      "score":"3:2",
-      "live":true,
-      "state":"in"
-    },
-    {
-      "id":"401892918",
-      "kind":"nhl",
-      "league":"NHL",
-      "weight":0,
-      "date":"2026-12-13T01:00:00+00:00",
-      "label":"Blues – Stars",
-      "clock":"ŽIVĚ",
-      "score":"4:3",
-      "live":true,
-      "state":"in"
-    },
-    {
-      "id":"401892919",
-      "kind":"nhl",
-      "league":"NHL",
-      "weight":0,
-      "date":"2026-12-13T02:00:00+00:00",
-      "label":"Capitals – Avalanche",
-      "clock":"ŽIVĚ",
-      "score":"0:0",
-      "live":true,
-      "state":"in"
-    },
-    {
       "id":"401892920",
       "kind":"nhl",
       "league":"NHL",
       "weight":0,
       "date":"2026-12-13T03:00:00+00:00",
       "label":"Canucks – Kings",
-      "clock":"04:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"2:2",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892921",
@@ -253,10 +217,10 @@
       "weight":0,
       "date":"2026-12-13T03:00:00+00:00",
       "label":"Predators – Kraken",
-      "clock":"04:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"2:1",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892922",
@@ -319,6 +283,18 @@
       "state":"post"
     },
     {
+      "id":"401892914",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-13T00:00:00+00:00",
+      "label":"Golden Knights – Maple Leafs",
+      "clock":"KONEC",
+      "score":"4:3",
+      "live":false,
+      "state":"post"
+    },
+    {
       "id":"401892915",
       "kind":"nhl",
       "league":"NHL",
@@ -351,6 +327,30 @@
       "label":"Mammoth – Blackhawks",
       "clock":"KONEC",
       "score":"1:7",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401892918",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-13T01:00:00+00:00",
+      "label":"Blues – Stars",
+      "clock":"KONEC",
+      "score":"8:4",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401892919",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-13T02:00:00+00:00",
+      "label":"Capitals – Avalanche",
+      "clock":"KONEC",
+      "score":"0:2",
       "live":false,
       "state":"post"
     }
