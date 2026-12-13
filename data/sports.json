@@ -1,33 +1,9 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-13",
-  "generated_at":"2026-12-13T21:00:00+00:00",
+  "generated_at":"2026-12-13T22:00:00+00:00",
   "partial":false,
   "football":[
-    {
-      "id":"401882769",
-      "kind":"football",
-      "league":"La Liga",
-      "weight":2,
-      "date":"2026-12-13T20:00:00+00:00",
-      "label":"Osasuna – Real Madrid",
-      "clock":"ŽIVĚ",
-      "score":"1:0",
-      "live":true,
-      "state":"in"
-    },
-    {
-      "id":"401875028",
-      "kind":"football",
-      "league":"Serie A",
-      "weight":4,
-      "date":"2026-12-13T19:45:00+00:00",
-      "label":"Milan – Napoli",
-      "clock":"ŽIVĚ",
-      "score":"1:1",
-      "live":true,
-      "state":"in"
-    },
     {
       "id":"401878746",
       "kind":"football",
@@ -125,6 +101,18 @@
       "state":"post"
     },
     {
+      "id":"401882769",
+      "kind":"football",
+      "league":"La Liga",
+      "weight":2,
+      "date":"2026-12-13T20:00:00+00:00",
+      "label":"Osasuna – Real Madrid",
+      "clock":"KONEC",
+      "score":"5:0",
+      "live":false,
+      "state":"post"
+    },
+    {
       "id":"401884706",
       "kind":"football",
       "league":"Bundesliga",
@@ -193,6 +181,18 @@
       "label":"Fiorentina – Parma",
       "clock":"KONEC",
       "score":"1:0",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401875028",
+      "kind":"football",
+      "league":"Serie A",
+      "weight":4,
+      "date":"2026-12-13T19:45:00+00:00",
+      "label":"Milan – Napoli",
+      "clock":"KONEC",
+      "score":"1:1",
       "live":false,
       "state":"post"
     }
