@@ -1,21 +1,9 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-14",
-  "generated_at":"2026-12-14T18:00:00+00:00",
+  "generated_at":"2026-12-14T20:00:00+00:00",
   "partial":false,
   "football":[
-    {
-      "id":"401875032",
-      "kind":"football",
-      "league":"Serie A",
-      "weight":4,
-      "date":"2026-12-14T17:30:00+00:00",
-      "label":"Genoa – Atalanta",
-      "clock":"ŽIVĚ",
-      "score":"1:0",
-      "live":true,
-      "state":"in"
-    },
     {
       "id":"401879205",
       "kind":"football",
@@ -23,10 +11,10 @@
       "weight":1,
       "date":"2026-12-14T20:00:00+00:00",
       "label":"Spurs – Hull",
-      "clock":"21:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"2:0",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401882772",
@@ -35,10 +23,10 @@
       "weight":2,
       "date":"2026-12-14T20:00:00+00:00",
       "label":"Celta Vigo – Espanyol",
-      "clock":"21:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"1:0",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401874783",
@@ -47,10 +35,22 @@
       "weight":4,
       "date":"2026-12-14T19:45:00+00:00",
       "label":"Monza – Juventus",
-      "clock":"20:45",
-      "score":"",
+      "clock":"ŽIVĚ",
+      "score":"1:0",
+      "live":true,
+      "state":"in"
+    },
+    {
+      "id":"401875032",
+      "kind":"football",
+      "league":"Serie A",
+      "weight":4,
+      "date":"2026-12-14T17:30:00+00:00",
+      "label":"Genoa – Atalanta",
+      "clock":"KONEC",
+      "score":"3:0",
       "live":false,
-      "state":"pre"
+      "state":"post"
     }
   ],
   "nhl":[
@@ -61,10 +61,10 @@
       "weight":0,
       "date":"2026-12-14T19:00:00+00:00",
       "label":"Sabres – Senators",
-      "clock":"20:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"2:1",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892927",
