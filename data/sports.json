@@ -1,46 +1,10 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-15",
-  "generated_at":"2026-12-15T02:00:00+00:00",
+  "generated_at":"2026-12-15T04:00:00+00:00",
   "partial":false,
   "football":[],
   "nhl":[
-    {
-      "id":"401892927",
-      "kind":"nhl",
-      "league":"NHL",
-      "weight":0,
-      "date":"2026-12-15T00:00:00+00:00",
-      "label":"Panthers – Flyers",
-      "clock":"ŽIVĚ",
-      "score":"3:3",
-      "live":true,
-      "state":"in"
-    },
-    {
-      "id":"401892928",
-      "kind":"nhl",
-      "league":"NHL",
-      "weight":0,
-      "date":"2026-12-15T00:30:00+00:00",
-      "label":"Oilers – Canadiens",
-      "clock":"ŽIVĚ",
-      "score":"4:1",
-      "live":true,
-      "state":"in"
-    },
-    {
-      "id":"401892929",
-      "kind":"nhl",
-      "league":"NHL",
-      "weight":0,
-      "date":"2026-12-15T02:00:00+00:00",
-      "label":"Mammoth – Avalanche",
-      "clock":"ŽIVĚ",
-      "score":"0:1",
-      "live":true,
-      "state":"in"
-    },
     {
       "id":"401892930",
       "kind":"nhl",
@@ -48,10 +12,10 @@
       "weight":0,
       "date":"2026-12-15T03:00:00+00:00",
       "label":"Canucks – Sharks",
-      "clock":"04:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"3:1",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892931",
@@ -184,6 +148,42 @@
       "score":"",
       "live":false,
       "state":"pre"
+    },
+    {
+      "id":"401892927",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-15T00:00:00+00:00",
+      "label":"Panthers – Flyers",
+      "clock":"KONEC",
+      "score":"4:3",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401892928",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-15T00:30:00+00:00",
+      "label":"Oilers – Canadiens",
+      "clock":"KONEC",
+      "score":"4:1",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401892929",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-15T02:00:00+00:00",
+      "label":"Mammoth – Avalanche",
+      "clock":"KONEC",
+      "score":"2:3",
+      "live":false,
+      "state":"post"
     }
   ]
 }
