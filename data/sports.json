@@ -1,58 +1,9 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
-  "local_day":"2026-12-14",
-  "generated_at":"2026-12-14T22:00:00+00:00",
+  "local_day":"2026-12-15",
+  "generated_at":"2026-12-15T00:00:00+00:00",
   "partial":false,
-  "football":[
-    {
-      "id":"401879205",
-      "kind":"football",
-      "league":"Premier League",
-      "weight":1,
-      "date":"2026-12-14T20:00:00+00:00",
-      "label":"Spurs – Hull",
-      "clock":"KONEC",
-      "score":"2:0",
-      "live":false,
-      "state":"post"
-    },
-    {
-      "id":"401882772",
-      "kind":"football",
-      "league":"La Liga",
-      "weight":2,
-      "date":"2026-12-14T20:00:00+00:00",
-      "label":"Celta Vigo – Espanyol",
-      "clock":"KONEC",
-      "score":"1:1",
-      "live":false,
-      "state":"post"
-    },
-    {
-      "id":"401875032",
-      "kind":"football",
-      "league":"Serie A",
-      "weight":4,
-      "date":"2026-12-14T17:30:00+00:00",
-      "label":"Genoa – Atalanta",
-      "clock":"KONEC",
-      "score":"3:0",
-      "live":false,
-      "state":"post"
-    },
-    {
-      "id":"401874783",
-      "kind":"football",
-      "league":"Serie A",
-      "weight":4,
-      "date":"2026-12-14T19:45:00+00:00",
-      "label":"Monza – Juventus",
-      "clock":"KONEC",
-      "score":"1:2",
-      "live":false,
-      "state":"post"
-    }
-  ],
+  "football":[],
   "nhl":[
     {
       "id":"401892927",
@@ -61,10 +12,10 @@
       "weight":0,
       "date":"2026-12-15T00:00:00+00:00",
       "label":"Panthers – Flyers",
-      "clock":"zítra 01:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"0:0",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892928",
@@ -73,7 +24,7 @@
       "weight":0,
       "date":"2026-12-15T00:30:00+00:00",
       "label":"Oilers – Canadiens",
-      "clock":"zítra 01:30",
+      "clock":"01:30",
       "score":"",
       "live":false,
       "state":"pre"
@@ -85,7 +36,7 @@
       "weight":0,
       "date":"2026-12-15T02:00:00+00:00",
       "label":"Mammoth – Avalanche",
-      "clock":"zítra 03:00",
+      "clock":"03:00",
       "score":"",
       "live":false,
       "state":"pre"
@@ -97,58 +48,142 @@
       "weight":0,
       "date":"2026-12-15T03:00:00+00:00",
       "label":"Canucks – Sharks",
-      "clock":"zítra 04:00",
+      "clock":"04:00",
       "score":"",
       "live":false,
       "state":"pre"
     },
     {
-      "id":"401892923",
+      "id":"401892931",
       "kind":"nhl",
       "league":"NHL",
       "weight":0,
-      "date":"2026-12-13T23:00:00+00:00",
-      "label":"Blue Jackets – Rangers",
-      "clock":"KONEC",
-      "score":"2:1",
+      "date":"2026-12-16T00:00:00+00:00",
+      "label":"Panthers – Bruins",
+      "clock":"zítra 01:00",
+      "score":"",
       "live":false,
-      "state":"post"
+      "state":"pre"
     },
     {
-      "id":"401892924",
+      "id":"401892932",
       "kind":"nhl",
       "league":"NHL",
       "weight":0,
-      "date":"2026-12-14T00:00:00+00:00",
-      "label":"Ducks – Maple Leafs",
-      "clock":"KONEC",
-      "score":"3:4",
+      "date":"2026-12-16T00:00:00+00:00",
+      "label":"Flames – Sabres",
+      "clock":"zítra 01:00",
+      "score":"",
       "live":false,
-      "state":"post"
+      "state":"pre"
     },
     {
-      "id":"401892925",
+      "id":"401892934",
       "kind":"nhl",
       "league":"NHL",
       "weight":0,
-      "date":"2026-12-14T01:00:00+00:00",
-      "label":"Lightning – Blues",
-      "clock":"KONEC",
-      "score":"2:7",
+      "date":"2026-12-16T00:00:00+00:00",
+      "label":"Rangers – Devils",
+      "clock":"zítra 01:00",
+      "score":"",
       "live":false,
-      "state":"post"
+      "state":"pre"
     },
     {
-      "id":"401892926",
+      "id":"401892935",
       "kind":"nhl",
       "league":"NHL",
       "weight":0,
-      "date":"2026-12-14T19:00:00+00:00",
-      "label":"Sabres – Senators",
-      "clock":"KONEC",
-      "score":"3:4",
+      "date":"2026-12-16T00:00:00+00:00",
+      "label":"Lightning – Penguins",
+      "clock":"zítra 01:00",
+      "score":"",
       "live":false,
-      "state":"post"
+      "state":"pre"
+    },
+    {
+      "id":"401892936",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-16T00:00:00+00:00",
+      "label":"Hurricanes – Blue Jackets",
+      "clock":"zítra 01:00",
+      "score":"",
+      "live":false,
+      "state":"pre"
+    },
+    {
+      "id":"401892933",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-16T00:30:00+00:00",
+      "label":"Kings – Red Wings",
+      "clock":"zítra 01:30",
+      "score":"",
+      "live":false,
+      "state":"pre"
+    },
+    {
+      "id":"401892937",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-16T01:00:00+00:00",
+      "label":"Jets – Blues",
+      "clock":"zítra 02:00",
+      "score":"",
+      "live":false,
+      "state":"pre"
+    },
+    {
+      "id":"401892938",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-16T01:00:00+00:00",
+      "label":"Kraken – Predators",
+      "clock":"zítra 02:00",
+      "score":"",
+      "live":false,
+      "state":"pre"
+    },
+    {
+      "id":"401892939",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-16T01:00:00+00:00",
+      "label":"Maple Leafs – Wild",
+      "clock":"zítra 02:00",
+      "score":"",
+      "live":false,
+      "state":"pre"
+    },
+    {
+      "id":"401892940",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-16T02:00:00+00:00",
+      "label":"Islanders – Mammoth",
+      "clock":"zítra 03:00",
+      "score":"",
+      "live":false,
+      "state":"pre"
+    },
+    {
+      "id":"401892941",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-16T02:30:00+00:00",
+      "label":"Capitals – Stars",
+      "clock":"zítra 03:30",
+      "score":"",
+      "live":false,
+      "state":"pre"
     }
   ]
 }
