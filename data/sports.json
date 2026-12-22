@@ -1,34 +1,10 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-22",
-  "generated_at":"2026-12-22T03:00:00+00:00",
+  "generated_at":"2026-12-22T11:00:00+00:00",
   "partial":false,
   "football":[],
   "nhl":[
-    {
-      "id":"401892981",
-      "kind":"nhl",
-      "league":"NHL",
-      "weight":0,
-      "date":"2026-12-22T02:00:00+00:00",
-      "label":"Mammoth – Canucks",
-      "clock":"ŽIVĚ",
-      "score":"3:0",
-      "live":true,
-      "state":"in"
-    },
-    {
-      "id":"401892982",
-      "kind":"nhl",
-      "league":"NHL",
-      "weight":0,
-      "date":"2026-12-22T03:00:00+00:00",
-      "label":"Hurricanes – Golden Knights",
-      "clock":"ŽIVĚ",
-      "score":"3:0",
-      "live":true,
-      "state":"in"
-    },
     {
       "id":"401892983",
       "kind":"nhl",
@@ -182,6 +158,30 @@
       "label":"Blue Jackets – Flyers",
       "clock":"KONEC",
       "score":"3:4",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401892981",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-22T02:00:00+00:00",
+      "label":"Mammoth – Canucks",
+      "clock":"KONEC",
+      "score":"5:1",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401892982",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-22T03:00:00+00:00",
+      "label":"Hurricanes – Golden Knights",
+      "clock":"KONEC",
+      "score":"4:1",
       "live":false,
       "state":"post"
     }
