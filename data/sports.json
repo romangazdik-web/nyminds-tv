@@ -1,69 +1,9 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-26",
-  "generated_at":"2026-12-26T16:00:00+00:00",
+  "generated_at":"2026-12-26T20:00:00+00:00",
   "partial":false,
   "football":[
-    {
-      "id":"401879197",
-      "kind":"football",
-      "league":"Premier League",
-      "weight":1,
-      "date":"2026-12-26T15:00:00+00:00",
-      "label":"Sunderland – Everton",
-      "clock":"ŽIVĚ",
-      "score":"0:1",
-      "live":true,
-      "state":"in"
-    },
-    {
-      "id":"401878734",
-      "kind":"football",
-      "league":"Premier League",
-      "weight":1,
-      "date":"2026-12-26T15:00:00+00:00",
-      "label":"Brighton – Fulham",
-      "clock":"ŽIVĚ",
-      "score":"0:3",
-      "live":true,
-      "state":"in"
-    },
-    {
-      "id":"401879196",
-      "kind":"football",
-      "league":"Premier League",
-      "weight":1,
-      "date":"2026-12-26T15:00:00+00:00",
-      "label":"Brentford – Ipswich",
-      "clock":"ŽIVĚ",
-      "score":"0:0",
-      "live":true,
-      "state":"in"
-    },
-    {
-      "id":"401878731",
-      "kind":"football",
-      "league":"Premier League",
-      "weight":1,
-      "date":"2026-12-26T15:00:00+00:00",
-      "label":"Bournemouth – Spurs",
-      "clock":"ŽIVĚ",
-      "score":"1:0",
-      "live":true,
-      "state":"in"
-    },
-    {
-      "id":"401878733",
-      "kind":"football",
-      "league":"Premier League",
-      "weight":1,
-      "date":"2026-12-26T17:30:00+00:00",
-      "label":"Liverpool – Hull",
-      "clock":"18:30",
-      "score":"",
-      "live":false,
-      "state":"pre"
-    },
     {
       "id":"401878732",
       "kind":"football",
@@ -71,10 +11,10 @@
       "weight":1,
       "date":"2026-12-26T20:00:00+00:00",
       "label":"Man City – Newcastle",
-      "clock":"21:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"1:2",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401878737",
@@ -85,6 +25,66 @@
       "label":"Leeds – Aston Villa",
       "clock":"KONEC",
       "score":"2:0",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401879197",
+      "kind":"football",
+      "league":"Premier League",
+      "weight":1,
+      "date":"2026-12-26T15:00:00+00:00",
+      "label":"Sunderland – Everton",
+      "clock":"KONEC",
+      "score":"0:2",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401878734",
+      "kind":"football",
+      "league":"Premier League",
+      "weight":1,
+      "date":"2026-12-26T15:00:00+00:00",
+      "label":"Brighton – Fulham",
+      "clock":"KONEC",
+      "score":"0:4",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401879196",
+      "kind":"football",
+      "league":"Premier League",
+      "weight":1,
+      "date":"2026-12-26T15:00:00+00:00",
+      "label":"Brentford – Ipswich",
+      "clock":"KONEC",
+      "score":"0:0",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401878731",
+      "kind":"football",
+      "league":"Premier League",
+      "weight":1,
+      "date":"2026-12-26T15:00:00+00:00",
+      "label":"Bournemouth – Spurs",
+      "clock":"KONEC",
+      "score":"1:0",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401878733",
+      "kind":"football",
+      "league":"Premier League",
+      "weight":1,
+      "date":"2026-12-26T17:30:00+00:00",
+      "label":"Liverpool – Hull",
+      "clock":"KONEC",
+      "score":"1:1",
       "live":false,
       "state":"post"
     }
