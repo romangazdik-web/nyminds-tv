@@ -1,92 +1,44 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
-  "local_day":"2026-12-26",
-  "generated_at":"2026-12-26T20:00:00+00:00",
+  "local_day":"2026-12-27",
+  "generated_at":"2026-12-27T00:00:00+00:00",
   "partial":false,
   "football":[
     {
-      "id":"401878732",
+      "id":"401878736",
       "kind":"football",
       "league":"Premier League",
       "weight":1,
-      "date":"2026-12-26T20:00:00+00:00",
-      "label":"Man City – Newcastle",
-      "clock":"ŽIVĚ",
-      "score":"1:2",
-      "live":true,
-      "state":"in"
+      "date":"2026-12-27T14:00:00+00:00",
+      "label":"Chelsea – Coventry",
+      "clock":"15:00",
+      "score":"",
+      "live":false,
+      "state":"pre"
     },
     {
-      "id":"401878737",
+      "id":"401879195",
       "kind":"football",
       "league":"Premier League",
       "weight":1,
-      "date":"2026-12-26T12:30:00+00:00",
-      "label":"Leeds – Aston Villa",
-      "clock":"KONEC",
-      "score":"2:0",
+      "date":"2026-12-27T16:30:00+00:00",
+      "label":"Nottm Forest – Man Utd",
+      "clock":"17:30",
+      "score":"",
       "live":false,
-      "state":"post"
+      "state":"pre"
     },
     {
-      "id":"401879197",
+      "id":"401878735",
       "kind":"football",
       "league":"Premier League",
       "weight":1,
-      "date":"2026-12-26T15:00:00+00:00",
-      "label":"Sunderland – Everton",
-      "clock":"KONEC",
-      "score":"0:2",
+      "date":"2026-12-27T19:00:00+00:00",
+      "label":"Arsenal – C Palace",
+      "clock":"20:00",
+      "score":"",
       "live":false,
-      "state":"post"
-    },
-    {
-      "id":"401878734",
-      "kind":"football",
-      "league":"Premier League",
-      "weight":1,
-      "date":"2026-12-26T15:00:00+00:00",
-      "label":"Brighton – Fulham",
-      "clock":"KONEC",
-      "score":"0:4",
-      "live":false,
-      "state":"post"
-    },
-    {
-      "id":"401879196",
-      "kind":"football",
-      "league":"Premier League",
-      "weight":1,
-      "date":"2026-12-26T15:00:00+00:00",
-      "label":"Brentford – Ipswich",
-      "clock":"KONEC",
-      "score":"0:0",
-      "live":false,
-      "state":"post"
-    },
-    {
-      "id":"401878731",
-      "kind":"football",
-      "league":"Premier League",
-      "weight":1,
-      "date":"2026-12-26T15:00:00+00:00",
-      "label":"Bournemouth – Spurs",
-      "clock":"KONEC",
-      "score":"1:0",
-      "live":false,
-      "state":"post"
-    },
-    {
-      "id":"401878733",
-      "kind":"football",
-      "league":"Premier League",
-      "weight":1,
-      "date":"2026-12-26T17:30:00+00:00",
-      "label":"Liverpool – Hull",
-      "clock":"KONEC",
-      "score":"1:1",
-      "live":false,
-      "state":"post"
+      "state":"pre"
     }
   ],
   "nhl":[
@@ -97,10 +49,10 @@
       "weight":0,
       "date":"2026-12-26T23:00:00+00:00",
       "label":"Lightning – Panthers",
-      "clock":"zítra 00:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"3:1",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892995",
@@ -109,10 +61,10 @@
       "weight":0,
       "date":"2026-12-27T00:00:00+00:00",
       "label":"Islanders – Bruins",
-      "clock":"zítra 01:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"2:1",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892996",
@@ -121,10 +73,10 @@
       "weight":0,
       "date":"2026-12-27T00:00:00+00:00",
       "label":"Devils – Sabres",
-      "clock":"zítra 01:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"2:0",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892997",
@@ -133,10 +85,10 @@
       "weight":0,
       "date":"2026-12-27T00:00:00+00:00",
       "label":"Maple Leafs – Canadiens",
-      "clock":"zítra 01:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"1:1",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892999",
@@ -145,10 +97,10 @@
       "weight":0,
       "date":"2026-12-27T00:00:00+00:00",
       "label":"Penguins – Hurricanes",
-      "clock":"zítra 01:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"1:1",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401893000",
@@ -157,10 +109,10 @@
       "weight":0,
       "date":"2026-12-27T00:00:00+00:00",
       "label":"Red Wings – Predators",
-      "clock":"zítra 01:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"0:0",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401893001",
@@ -169,10 +121,10 @@
       "weight":0,
       "date":"2026-12-27T00:00:00+00:00",
       "label":"Jets – Wild",
-      "clock":"zítra 01:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"0:2",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401892998",
@@ -181,7 +133,7 @@
       "weight":0,
       "date":"2026-12-27T01:00:00+00:00",
       "label":"Blue Jackets – Capitals",
-      "clock":"zítra 02:00",
+      "clock":"02:00",
       "score":"",
       "live":false,
       "state":"pre"
@@ -193,7 +145,7 @@
       "weight":0,
       "date":"2026-12-27T03:00:00+00:00",
       "label":"Canucks – Flames",
-      "clock":"zítra 04:00",
+      "clock":"04:00",
       "score":"",
       "live":false,
       "state":"pre"
@@ -205,7 +157,7 @@
       "weight":0,
       "date":"2026-12-27T03:00:00+00:00",
       "label":"Mammoth – Kings",
-      "clock":"zítra 04:00",
+      "clock":"04:00",
       "score":"",
       "live":false,
       "state":"pre"
@@ -217,7 +169,91 @@
       "weight":0,
       "date":"2026-12-27T03:00:00+00:00",
       "label":"Golden Knights – Sharks",
-      "clock":"zítra 04:00",
+      "clock":"04:00",
+      "score":"",
+      "live":false,
+      "state":"pre"
+    },
+    {
+      "id":"401893005",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-27T20:00:00+00:00",
+      "label":"Flyers – Blackhawks",
+      "clock":"21:00",
+      "score":"",
+      "live":false,
+      "state":"pre"
+    },
+    {
+      "id":"401893007",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-27T22:00:00+00:00",
+      "label":"Rangers – Blues",
+      "clock":"23:00",
+      "score":"",
+      "live":false,
+      "state":"pre"
+    },
+    {
+      "id":"401893006",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-27T23:00:00+00:00",
+      "label":"Oilers – Blue Jackets",
+      "clock":"zítra 00:00",
+      "score":"",
+      "live":false,
+      "state":"pre"
+    },
+    {
+      "id":"401893008",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-28T00:00:00+00:00",
+      "label":"Stars – Canadiens",
+      "clock":"zítra 01:00",
+      "score":"",
+      "live":false,
+      "state":"pre"
+    },
+    {
+      "id":"401893009",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-28T00:00:00+00:00",
+      "label":"Bruins – Devils",
+      "clock":"zítra 01:00",
+      "score":"",
+      "live":false,
+      "state":"pre"
+    },
+    {
+      "id":"401893010",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-28T00:00:00+00:00",
+      "label":"Senators – Islanders",
+      "clock":"zítra 01:00",
+      "score":"",
+      "live":false,
+      "state":"pre"
+    },
+    {
+      "id":"401893011",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-28T01:00:00+00:00",
+      "label":"Avalanche – Ducks",
+      "clock":"zítra 02:00",
       "score":"",
       "live":false,
       "state":"pre"
