@@ -1,70 +1,10 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2026-12-28",
-  "generated_at":"2026-12-27T23:00:00+00:00",
+  "generated_at":"2026-12-28T06:00:00+00:00",
   "partial":false,
   "football":[],
   "nhl":[
-    {
-      "id":"401893006",
-      "kind":"nhl",
-      "league":"NHL",
-      "weight":0,
-      "date":"2026-12-27T23:00:00+00:00",
-      "label":"Oilers – Blue Jackets",
-      "clock":"ŽIVĚ",
-      "score":"1:1",
-      "live":true,
-      "state":"in"
-    },
-    {
-      "id":"401893008",
-      "kind":"nhl",
-      "league":"NHL",
-      "weight":0,
-      "date":"2026-12-28T00:00:00+00:00",
-      "label":"Stars – Canadiens",
-      "clock":"01:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
-    },
-    {
-      "id":"401893009",
-      "kind":"nhl",
-      "league":"NHL",
-      "weight":0,
-      "date":"2026-12-28T00:00:00+00:00",
-      "label":"Bruins – Devils",
-      "clock":"01:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
-    },
-    {
-      "id":"401893010",
-      "kind":"nhl",
-      "league":"NHL",
-      "weight":0,
-      "date":"2026-12-28T00:00:00+00:00",
-      "label":"Senators – Islanders",
-      "clock":"01:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
-    },
-    {
-      "id":"401893011",
-      "kind":"nhl",
-      "league":"NHL",
-      "weight":0,
-      "date":"2026-12-28T01:00:00+00:00",
-      "label":"Avalanche – Ducks",
-      "clock":"02:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
-    },
     {
       "id":"401893012",
       "kind":"nhl",
@@ -148,6 +88,66 @@
       "score":"",
       "live":false,
       "state":"pre"
+    },
+    {
+      "id":"401893006",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-27T23:00:00+00:00",
+      "label":"Oilers – Blue Jackets",
+      "clock":"KONEC",
+      "score":"3:4",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401893008",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-28T00:00:00+00:00",
+      "label":"Stars – Canadiens",
+      "clock":"KONEC",
+      "score":"3:2",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401893009",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-28T00:00:00+00:00",
+      "label":"Bruins – Devils",
+      "clock":"KONEC",
+      "score":"1:4",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401893010",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-28T00:00:00+00:00",
+      "label":"Senators – Islanders",
+      "clock":"KONEC",
+      "score":"2:1",
+      "live":false,
+      "state":"post"
+    },
+    {
+      "id":"401893011",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-28T01:00:00+00:00",
+      "label":"Avalanche – Ducks",
+      "clock":"KONEC",
+      "score":"4:3",
+      "live":false,
+      "state":"post"
     }
   ]
 }
