@@ -1,22 +1,47 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
-  "local_day":"2026-12-28",
-  "generated_at":"2026-12-28T17:00:00+00:00",
+  "local_day":"2026-12-29",
+  "generated_at":"2026-12-29T01:00:00+00:00",
   "partial":false,
-  "football":[],
-  "nhl":[
+  "football":[
     {
-      "id":"401893012",
-      "kind":"nhl",
-      "league":"NHL",
-      "weight":0,
-      "date":"2026-12-28T19:00:00+00:00",
-      "label":"Golden Knights – Wild",
-      "clock":"20:00",
+      "id":"401879190",
+      "kind":"football",
+      "league":"Premier League",
+      "weight":1,
+      "date":"2026-12-29T19:30:00+00:00",
+      "label":"Leeds – Hull",
+      "clock":"20:30",
       "score":"",
       "live":false,
       "state":"pre"
     },
+    {
+      "id":"401879186",
+      "kind":"football",
+      "league":"Premier League",
+      "weight":1,
+      "date":"2026-12-29T19:30:00+00:00",
+      "label":"Brighton – Spurs",
+      "clock":"20:30",
+      "score":"",
+      "live":false,
+      "state":"pre"
+    },
+    {
+      "id":"401879192",
+      "kind":"football",
+      "league":"Premier League",
+      "weight":1,
+      "date":"2026-12-29T20:15:00+00:00",
+      "label":"Man City – Everton",
+      "clock":"21:15",
+      "score":"",
+      "live":false,
+      "state":"pre"
+    }
+  ],
+  "nhl":[
     {
       "id":"401893013",
       "kind":"nhl",
@@ -24,10 +49,10 @@
       "weight":0,
       "date":"2026-12-29T00:00:00+00:00",
       "label":"Red Wings – Sabres",
-      "clock":"zítra 01:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"1:3",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401893014",
@@ -36,10 +61,10 @@
       "weight":0,
       "date":"2026-12-29T00:00:00+00:00",
       "label":"Predators – Panthers",
-      "clock":"zítra 01:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"1:1",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401893015",
@@ -48,10 +73,10 @@
       "weight":0,
       "date":"2026-12-29T00:00:00+00:00",
       "label":"Oilers – Capitals",
-      "clock":"zítra 01:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"2:2",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401893016",
@@ -60,10 +85,10 @@
       "weight":0,
       "date":"2026-12-29T00:00:00+00:00",
       "label":"Lightning – Hurricanes",
-      "clock":"zítra 01:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"5:1",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401893017",
@@ -72,10 +97,10 @@
       "weight":0,
       "date":"2026-12-29T01:00:00+00:00",
       "label":"Sharks – Jets",
-      "clock":"zítra 02:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"0:5",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401893018",
@@ -84,70 +109,142 @@
       "weight":0,
       "date":"2026-12-29T02:30:00+00:00",
       "label":"Kings – Canucks",
-      "clock":"zítra 03:30",
+      "clock":"03:30",
       "score":"",
       "live":false,
       "state":"pre"
     },
     {
-      "id":"401893006",
+      "id":"401893019",
       "kind":"nhl",
       "league":"NHL",
       "weight":0,
-      "date":"2026-12-27T23:00:00+00:00",
-      "label":"Oilers – Blue Jackets",
-      "clock":"KONEC",
-      "score":"3:4",
+      "date":"2026-12-30T00:00:00+00:00",
+      "label":"Blue Jackets – Canadiens",
+      "clock":"zítra 01:00",
+      "score":"",
       "live":false,
-      "state":"post"
+      "state":"pre"
     },
     {
-      "id":"401893008",
+      "id":"401893020",
       "kind":"nhl",
       "league":"NHL",
       "weight":0,
-      "date":"2026-12-28T00:00:00+00:00",
-      "label":"Stars – Canadiens",
-      "clock":"KONEC",
-      "score":"3:2",
+      "date":"2026-12-30T00:00:00+00:00",
+      "label":"Stars – Senators",
+      "clock":"zítra 01:00",
+      "score":"",
       "live":false,
-      "state":"post"
+      "state":"pre"
     },
     {
-      "id":"401893009",
+      "id":"401893021",
       "kind":"nhl",
       "league":"NHL",
       "weight":0,
-      "date":"2026-12-28T00:00:00+00:00",
-      "label":"Bruins – Devils",
-      "clock":"KONEC",
-      "score":"1:4",
+      "date":"2026-12-30T00:00:00+00:00",
+      "label":"Predators – Lightning",
+      "clock":"zítra 01:00",
+      "score":"",
       "live":false,
-      "state":"post"
+      "state":"pre"
     },
     {
-      "id":"401893010",
+      "id":"401893022",
       "kind":"nhl",
       "league":"NHL",
       "weight":0,
-      "date":"2026-12-28T00:00:00+00:00",
-      "label":"Senators – Islanders",
-      "clock":"KONEC",
-      "score":"2:1",
+      "date":"2026-12-30T00:00:00+00:00",
+      "label":"Red Wings – Rangers",
+      "clock":"zítra 01:00",
+      "score":"",
       "live":false,
-      "state":"post"
+      "state":"pre"
     },
     {
-      "id":"401893011",
+      "id":"401893023",
       "kind":"nhl",
       "league":"NHL",
       "weight":0,
-      "date":"2026-12-28T01:00:00+00:00",
-      "label":"Avalanche – Ducks",
-      "clock":"KONEC",
-      "score":"4:3",
+      "date":"2026-12-30T00:00:00+00:00",
+      "label":"Hurricanes – Penguins",
+      "clock":"zítra 01:00",
+      "score":"",
       "live":false,
-      "state":"post"
+      "state":"pre"
+    },
+    {
+      "id":"401893024",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-30T01:00:00+00:00",
+      "label":"Golden Knights – Blackhawks",
+      "clock":"zítra 02:00",
+      "score":"",
+      "live":false,
+      "state":"pre"
+    },
+    {
+      "id":"401893025",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-30T01:00:00+00:00",
+      "label":"Sharks – Flames",
+      "clock":"zítra 02:00",
+      "score":"",
+      "live":false,
+      "state":"pre"
+    },
+    {
+      "id":"401893026",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-30T02:00:00+00:00",
+      "label":"Blues – Avalanche",
+      "clock":"zítra 03:00",
+      "score":"",
+      "live":false,
+      "state":"pre"
+    },
+    {
+      "id":"401893027",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-30T02:00:00+00:00",
+      "label":"Devils – Mammoth",
+      "clock":"zítra 03:00",
+      "score":"",
+      "live":false,
+      "state":"pre"
+    },
+    {
+      "id":"401893028",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-30T02:40:00+00:00",
+      "label":"Flyers – Kraken",
+      "clock":"zítra 03:40",
+      "score":"",
+      "live":false,
+      "state":"pre"
+    },
+    {
+      "id":"401893029",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2026-12-30T03:00:00+00:00",
+      "label":"Maple Leafs – Ducks",
+      "clock":"zítra 04:00",
+      "score":"",
+      "live":false,
+      "state":"pre"
     }
   ]
 }
