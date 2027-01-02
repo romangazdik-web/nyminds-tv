@@ -1,7 +1,7 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2027-01-02",
-  "generated_at":"2027-01-01T23:00:00+00:00",
+  "generated_at":"2027-01-02T06:00:00+00:00",
   "partial":false,
   "football":[
     {
@@ -199,18 +199,6 @@
   ],
   "nhl":[
     {
-      "id":"401893046",
-      "kind":"nhl",
-      "league":"NHL",
-      "weight":0,
-      "date":"2027-01-01T23:00:00+00:00",
-      "label":"Wild – Penguins",
-      "clock":"ŽIVĚ",
-      "score":"2:1",
-      "live":true,
-      "state":"in"
-    },
-    {
       "id":"401893048",
       "kind":"nhl",
       "league":"NHL",
@@ -377,6 +365,18 @@
       "score":"",
       "live":false,
       "state":"pre"
+    },
+    {
+      "id":"401893046",
+      "kind":"nhl",
+      "league":"NHL",
+      "weight":0,
+      "date":"2027-01-01T23:00:00+00:00",
+      "label":"Wild – Penguins",
+      "clock":"KONEC",
+      "score":"2:5",
+      "live":false,
+      "state":"post"
     }
   ]
 }
