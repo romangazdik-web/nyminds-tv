@@ -1,7 +1,7 @@
 {
   "source":"ESPN scoreboards (public, unofficial API)",
   "local_day":"2027-01-02",
-  "generated_at":"2027-01-02T06:00:00+00:00",
+  "generated_at":"2027-01-02T13:00:00+00:00",
   "partial":false,
   "football":[
     {
@@ -11,10 +11,22 @@
       "weight":1,
       "date":"2027-01-02T12:30:00+00:00",
       "label":"Man Utd – Brighton",
-      "clock":"13:30",
-      "score":"",
-      "live":false,
-      "state":"pre"
+      "clock":"ŽIVĚ",
+      "score":"2:2",
+      "live":true,
+      "state":"in"
+    },
+    {
+      "id":"401882750",
+      "kind":"football",
+      "league":"La Liga",
+      "weight":2,
+      "date":"2027-01-02T13:00:00+00:00",
+      "label":"Atlético – Rayo",
+      "clock":"ŽIVĚ",
+      "score":"1:1",
+      "live":true,
+      "state":"in"
     },
     {
       "id":"401879185",
@@ -89,18 +101,6 @@
       "state":"pre"
     },
     {
-      "id":"401882750",
-      "kind":"football",
-      "league":"La Liga",
-      "weight":2,
-      "date":"2027-01-02T13:00:00+00:00",
-      "label":"Atlético – Rayo",
-      "clock":"14:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
-    },
-    {
       "id":"401882753",
       "kind":"football",
       "league":"La Liga",
@@ -132,18 +132,6 @@
       "date":"2027-01-02T20:00:00+00:00",
       "label":"Barcelona – Espanyol",
       "clock":"21:00",
-      "score":"",
-      "live":false,
-      "state":"pre"
-    },
-    {
-      "id":"401875057",
-      "kind":"football",
-      "league":"Serie A",
-      "weight":4,
-      "date":"2027-01-02T11:30:00+00:00",
-      "label":"Genoa – Cagliari",
-      "clock":"12:30",
       "score":"",
       "live":false,
       "state":"pre"
@@ -195,6 +183,18 @@
       "score":"",
       "live":false,
       "state":"pre"
+    },
+    {
+      "id":"401875057",
+      "kind":"football",
+      "league":"Serie A",
+      "weight":4,
+      "date":"2027-01-02T11:30:00+00:00",
+      "label":"Genoa – Cagliari",
+      "clock":"KONEC",
+      "score":"2:1",
+      "live":false,
+      "state":"post"
     }
   ],
   "nhl":[
